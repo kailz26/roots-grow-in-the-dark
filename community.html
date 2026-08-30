@@ -472,9 +472,13 @@
     line-height: 1.65;
   }
   .ct-zone-definition strong { color: var(--ink); font-weight: 500; }
+  /* These cards are illustrations, not live listings. They must never be
+     mistakable for real activity: people meet strangers through this site, and
+     replying to invented content would break trust badly. Hence the dashed
+     border and the loud tag below. */
   .ct-zone-listing {
     background: rgba(15, 13, 11, 0.5);
-    border: 1px solid var(--rule-mid);
+    border: 1px dashed var(--rule-mid);
     padding: 18px 22px;
     margin-bottom: 14px;
     transition: border-color 0.2s ease, background 0.2s ease;
@@ -483,16 +487,20 @@
     border-color: var(--gold-soft);
     background: rgba(15, 13, 11, 0.6);
   }
+  /* Was 8.5px dark-on-dark, which read as decoration next to a convincing
+     headline and a full comment thread. Now it is unmissable. */
   .ct-zone-listing-tag {
     display: inline-block;
     font-family: var(--font-caps);
-    font-size: 8.5px;
-    letter-spacing: 2px;
-    color: var(--oxblood-bright);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #1a0f0c;
+    background: var(--oxblood-bright);
     text-transform: uppercase;
     border: 1px solid var(--oxblood-bright);
-    padding: 2px 8px;
-    margin-bottom: 8px;
+    padding: 4px 10px;
+    margin-bottom: 10px;
     border-radius: 2px;
   }
   .ct-zone-listing h3 {
@@ -1165,7 +1173,7 @@
 
           <div class="ct-zone-listings">
             <div class="ct-zone-listing" data-state="wa">
-              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <span class="ct-zone-listing-tag">Example only, not a real listing</span>
               <h3>Basic car service for garden produce or fresh eggs</h3>
               <div class="ct-zone-listing-meta">SKILL SWAPS &middot; WELLARD, WA</div>
               <div class="ct-zone-swap">
@@ -1232,7 +1240,7 @@
 
           <div class="ct-zone-listings">
             <div class="ct-zone-listing" data-state="wa">
-              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <span class="ct-zone-listing-tag">Example only, not a real listing</span>
               <h3>Trailer to borrow this weekend for help loading my own gear</h3>
               <div class="ct-zone-listing-meta">TOOLS &middot; ROCKINGHAM, WA</div>
               <div class="ct-zone-swap">
@@ -1299,7 +1307,7 @@
 
           <div class="ct-zone-listings">
             <div class="ct-zone-listing" data-state="wa">
-              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <span class="ct-zone-listing-tag">Example only, not a real listing</span>
               <h3>Sourdough starter and weekly bread for sewing or alterations</h3>
               <div class="ct-zone-listing-meta">FOOD GROWING &middot; FREMANTLE, WA</div>
               <div class="ct-zone-swap">
@@ -1370,7 +1378,7 @@
 
           <div class="ct-zone-listings">
             <div class="ct-zone-listing" data-state="wa">
-              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <span class="ct-zone-listing-tag">Example only, not a real listing</span>
               <h3>Drafting a complaint letter to a real estate agent for fresh produce</h3>
               <div class="ct-zone-listing-meta">COMMUNITY ACTION &middot; GOSNELLS, WA</div>
               <div class="ct-zone-swap">
@@ -1437,7 +1445,7 @@
 
           <div class="ct-zone-listings">
             <div class="ct-zone-listing" data-state="wa">
-              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <span class="ct-zone-listing-tag">Example only, not a real listing</span>
               <h3>School run for a week in exchange for school run the next week</h3>
               <div class="ct-zone-listing-meta">EMERGENCY SUPPORT &middot; CANNING VALE, WA</div>
               <div class="ct-zone-swap">
@@ -1504,7 +1512,7 @@
 
           <div class="ct-zone-listings">
             <div class="ct-zone-listing" data-state="wa">
-              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <span class="ct-zone-listing-tag">Example only, not a real listing</span>
               <h3>Sit with you through a Centrelink appointment in exchange for cooked meals</h3>
               <div class="ct-zone-listing-meta">CITIZEN'S COMPANION &middot; ARMADALE, WA</div>
               <div class="ct-zone-swap">

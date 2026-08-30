@@ -52,6 +52,37 @@
      cover). Hotspots are placed by the script at the bottom of this page,
      which computes exactly where the cropped image is drawn, so hover
      zones land on the icons at every window size. */
+
+  /* Kayla 2026-08-30: living-roots effects merged in from the 5 Aug
+     fullscreen prototype. Ember particles + a root of light that grows
+     from the doorway to whichever branch you rest on. All of it is
+     skipped for reduced-motion visitors and on small screens. */
+  @keyframes rgitd-breathe {
+    0%, 100% { filter: brightness(1) saturate(1); }
+    50%      { filter: brightness(1.06) saturate(1.09); }
+  }
+  @media (min-width: 820px) and (prefers-reduced-motion: no-preference) {
+    body.page-home-full .home-hero-img { animation: rgitd-breathe 7s ease-in-out infinite; }
+  }
+  .home-fx-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; mix-blend-mode: screen; z-index: 4;
+  }
+  .home-hot { outline: none; -webkit-tap-highlight-color: transparent; }
+  .home-hot::before {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 170%; height: 280%; transform: translate(-50%, -50%) scale(.55);
+    border-radius: 50%; opacity: 0; transition: opacity .4s, transform .4s;
+    pointer-events: none;
+    background: radial-gradient(circle,
+      rgba(255,205,120,.45) 0%, rgba(255,150,40,.18) 42%, rgba(255,120,20,0) 70%);
+  }
+  .home-hot:hover::before, .home-hot:focus-visible::before {
+    opacity: 1; transform: translate(-50%, -50%) scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-hot::before { transition: none; }
+  }
   @media (min-width: 820px) {
     body.page-home-full .home-hero-container {
       width: 100%;
@@ -122,6 +153,8 @@
         <img class="home-hero-img"
              src="images/community/homepage-hero.webp"
              alt="A vast dark tree. Its silver-pewter branches loom nameless above a soil line. Below, a glowing golden root network fills the lower frame, cradling nine small vignettes: a small round door in the trunk (Home), an open book (Library), a rolled map (System Maps), two hands exchanging seeds and bread (Community Trade), a lit shopfront (Business Directory), two hands cupping a seedling (Ways to Contribute), a sealed letter (Get in Touch), a woman's profile in root lines (About), and a folded garment (Merch). At the centre, in gold serif: Roots Grow in the Dark.">
+
+          <canvas class="home-fx-canvas" id="home-fx" aria-hidden="true"></canvas>
 
           <!-- Kayla 2026-07-05 (round 2): each hotspot carries its centre and
                size in IMAGE pixels (the art is 1672x941). The script at the
@@ -364,6 +397,101 @@
   else img.addEventListener('load', place);
   // Late layout shifts (fonts, sticky topbar settling) - place once more.
   setTimeout(place, 300);
+})();
+</script>
+
+
+<script>
+// Living-roots canvas (merged from the 5 Aug prototype). Ember particles
+// drift upward; hovering a branch grows a root of light from the doorway
+// to it, with a small spark burst on arrival. Uses the same cover-crop
+// maths as the hotspot positioner so the light lands on the icons at any
+// window size. Skipped entirely on small screens and for reduced motion.
+(function () {
+  var IW = 1672, IH = 941, OX = 865, OY = 510; // origin: the doorway
+  var container = document.querySelector('.home-hero-container');
+  var cv = document.getElementById('home-fx');
+  if (!container || !cv || !cv.getContext) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.matchMedia && matchMedia('(max-width: 819px)').matches;
+  if (reduce || small) { cv.remove(); return; }
+  var ctx = cv.getContext('2d');
+  var W, H, DPR, S, OFX, OFY;
+  function size() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = container.clientWidth; H = container.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    S = Math.max(W / IW, H / IH);
+    OFX = (W - IW * S) / 2; OFY = (H - IH * S) / 2;
+  }
+  function SC(p) { return { x: OFX + p.x * S, y: OFY + p.y * S }; }
+  addEventListener('resize', size); size();
+
+  var P = [];
+  function newp(y) { return { x: Math.random() * W, y: y, r: Math.random() * 1.6 + 0.4,
+    v: Math.random() * 0.35 + 0.12, a: Math.random() * 0.5 + 0.2,
+    tw: Math.random() * 6.28, ts: Math.random() * 0.05 + 0.02 }; }
+  function seed() { P = []; for (var i = 0; i < 70; i++) P.push(newp(Math.random() * H)); }
+  seed(); addEventListener('resize', seed);
+
+  var targetPx = null, activeFlag = false, growT = 0, arrived = false, burst = [];
+  document.querySelectorAll('.home-hot[data-cx]').forEach(function (a) {
+    // no beam to the doorway itself (the Home hotspot)
+    if ((a.getAttribute('href') || '') === 'index.html') return;
+    function on() { targetPx = { x: +a.dataset.cx, y: +a.dataset.cy }; activeFlag = true; growT = 0; arrived = false; }
+    a.addEventListener('pointerenter', on);
+    a.addEventListener('focus', on);
+    a.addEventListener('pointerleave', function () { activeFlag = false; });
+    a.addEventListener('blur', function () { activeFlag = false; });
+  });
+
+  function bez(o, c1, c2, t2, u) { var k = 1 - u; return {
+    x: k*k*k*o.x + 3*k*k*u*c1.x + 3*k*u*u*c2.x + u*u*u*t2.x,
+    y: k*k*k*o.y + 3*k*k*u*c1.y + 3*k*u*u*c2.y + u*u*u*t2.y }; }
+  function path() { var o = SC({ x: OX, y: OY }), t2 = SC(targetPx);
+    return { o: o, t: t2,
+      c1: { x: o.x + (t2.x - o.x) * 0.16, y: o.y + (t2.y - o.y) * 0.55 },
+      c2: { x: o.x + (t2.x - o.x) * 0.7,  y: t2.y - (t2.y - o.y) * 0.1 } }; }
+  function drawRoot(frac, now) {
+    var pp = path(), o = pp.o, c1 = pp.c1, c2 = pp.c2, t2 = pp.t, N = 42;
+    for (var i = 0; i <= N; i++) { var u = i / N; if (u > frac) break;
+      var p = bez(o, c1, c2, t2, u);
+      var near = Math.max(0, 1 - Math.abs(u - frac) * 3.2);
+      var base = 0.06 + 0.05 * Math.sin(now * 0.004 + u * 8);
+      var rad = 22 + 14 * near, al = base + 0.16 * near;
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+      g.addColorStop(0, 'rgba(255,206,120,' + al + ')'); g.addColorStop(1, 'rgba(255,150,40,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, 7); ctx.fill(); }
+    var head = bez(o, c1, c2, t2, Math.min(frac, 1));
+    var hg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 18);
+    hg.addColorStop(0, 'rgba(255,246,210,0.85)'); hg.addColorStop(1, 'rgba(255,180,80,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(head.x, head.y, 18, 0, 7); ctx.fill();
+    if (frac >= 0.985) { var pulse = 0.55 + 0.45 * Math.sin(now * 0.006);
+      var bg = ctx.createRadialGradient(t2.x, t2.y, 0, t2.x, t2.y, 70);
+      bg.addColorStop(0, 'rgba(255,224,150,' + (0.30 * pulse) + ')'); bg.addColorStop(1, 'rgba(255,170,60,0)');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(t2.x, t2.y, 70, 0, 7); ctx.fill();
+      if (!arrived) { arrived = true; for (var j = 0; j < 16; j++) {
+        var an = Math.random() * 6.28, sp = Math.random() * 2 + 0.6;
+        burst.push({ x: t2.x, y: t2.y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 0.4, l: 1 }); } } }
+  }
+  function frame(now) { ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < P.length; i++) { var p = P[i];
+      p.y -= p.v; p.tw += p.ts; if (p.y < -4) { P[i] = newp(H + 4); p = P[i]; }
+      var al = p.a * (0.6 + 0.4 * Math.sin(p.tw));
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      g.addColorStop(0, 'rgba(255,210,130,' + al + ')'); g.addColorStop(1, 'rgba(255,150,40,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 7); ctx.fill(); }
+    if (activeFlag) growT = Math.min(1, growT + 0.05); else growT = Math.max(0, growT - 0.08);
+    if (growT > 0 && targetPx) drawRoot(growT, now);
+    for (var k = 0; k < burst.length; k++) { var s = burst[k];
+      s.x += s.vx; s.y += s.vy; s.vy += 0.03; s.l -= 0.022;
+      var g2 = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 3.2);
+      g2.addColorStop(0, 'rgba(255,244,205,' + Math.max(0, s.l) + ')'); g2.addColorStop(1, 'rgba(255,180,80,0)');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(s.x, s.y, 3.2, 0, 7); ctx.fill(); }
+    burst = burst.filter(function (s2) { return s2.l > 0; });
+    requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
 })();
 </script>
 
