@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search - Roots Grow in the Dark</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 12 L12 4 L21 12 M5 10 V20 H19 V10"/></svg>Home</a>
+      <a href="about.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8 V8.01 M12 12 V17"/></svg>About</a>
+      <a href="library.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 4 H18 V20 H6 Z M9 8 H15 M9 12 H15 M9 16 H13"/></svg>Library</a>
+      <a href="system-maps.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M7 7 L11 13 M17 7 L13 13 M11 15 L7 19 M13 15 L17 19"/></svg>System Maps</a>
+      <a href="merch.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 8 H18 V20 H6 Z M9 8 V6 Q9 4 12 4 Q15 4 15 6 V8"/></svg>Merch</a>
+    </nav>
+    <div class="sidebar-quote"><p>Information that is already public should be findable.</p></div>
+  </aside>
+
+  <main>
+
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+      <a href="signup.html" class="btn">
+        <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20 Q3 14 8 14 Q13 14 13 20 M11 20 Q11 14 16 14 Q21 14 21 20"/></svg>
+        Join the Roots
+      </a>
+    </div>
+
+    <section style="text-align:center; margin-bottom: 40px;">
+      <h1 class="hero-title" style="font-size: clamp(32px, 5vw, 52px); letter-spacing: 5px;">SEARCH</h1>
+      <div class="ornament">
+        <svg viewBox="0 0 60 16"><path d="M0 8 H22 M38 8 H60" stroke="#8a7a5c" stroke-width="0.6" fill="none"/><circle cx="30" cy="8" r="3" fill="#8a7a5c"/><path d="M30 4 Q33 8 30 12 Q27 8 30 4" fill="#5c1a1a"/></svg>
+      </div>
+      <p class="hero-subhead" style="margin-top: 20px;">Search public information that's already yours.</p>
+
+      <div class="search-row" style="margin-top: 30px;">
+        <div class="search-wrap" style="flex:1;">
+          <div class="search-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16 L21 21"/></svg>
+          </div>
+          <input class="search-input" id="searchInput" type="text" placeholder="Type to search titles, descriptions, clusters..." autofocus>
+        </div>
+      </div>
+      <p id="searchHint" style="margin-top: 16px; color: var(--ink-deep); font-size: 13px; font-style: italic;">Showing all 30 documents. Type to filter.</p>
+    </section>
+
+    <section>
+      <div class="doc-list" id="results"></div>
+      <p id="noResults" style="display:none; text-align:center; color: var(--ink-mute); font-style: italic; padding: 40px;">No documents match that search. Try different words, or <a href="library.html" style="color: var(--gold);">browse the full library</a>.</p>
+    </section>
+
+    <footer>
+      <div class="footer-meta">
+        <span>30 documents indexed</span>
+        <a href="about.html">About this project</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+const DOCS = [
+  { slug: 'citizens-companion',          cluster: 'Law & Rights',    title: "Citizen's Companion",        desc: "Your rights, complaints pathways, FOI templates, DV safety, NDB response." },
+  { slug: 'legal-framework',             cluster: 'Law & Rights',    title: 'Legal Framework',             desc: 'Privacy Act, surveillance Acts, TIA Act, SOCI Act, AML/CTF.' },
+  { slug: 'housing-and-rental',          cluster: 'Law & Rights',    title: 'Housing and Rental',          desc: 'Tenancy rights, bonds, evictions, landlord surveillance, neighbour disputes.' },
+  { slug: 'consumer-rights',             cluster: 'Law & Rights',    title: 'Consumer Rights',             desc: 'Australian Consumer Law, right to repair, telematics, mobile unlocking.' },
+  { slug: 'travel-rights',               cluster: 'Law & Rights',    title: 'Travel Rights',               desc: 'Flights, cruises, accommodation, travel insurance, passports.' },
+  { slug: 'austlii-guide',               cluster: 'Law & Rights',    title: 'AustLII Guide',               desc: 'How to research Australian law using the free AustLII database.' },
+  { slug: 'manipulation-and-gaslighting',cluster: 'Law & Rights',    title: 'Manipulation and Gaslighting',desc: 'Recognising manipulation in work, news, relationships, family.' },
+  { slug: 'political-mechanics',         cluster: 'Government',      title: 'Political Mechanics',         desc: 'How laws are made, voting, budgets, oversight, public submissions.' },
+  { slug: 'centrelink',                  cluster: 'Government',      title: 'Centrelink',                  desc: 'Payments, mutual obligations, social workers, ARO and ART appeals.' },
+  { slug: 'system-navigation',           cluster: 'Government',      title: 'System Navigation',           desc: 'Medicare, PBS, banking, insurance, telco - the things that bank on you not knowing.' },
+  { slug: 'cash-and-payment-privacy',    cluster: 'Finance',         title: 'Cash and Payment Privacy',    desc: 'Cash as the only unsurveilled payment, banking metadata, AUSTRAC reporting.' },
+  { slug: 'before-you-die',              cluster: 'Finance',         title: 'Before You Die',              desc: 'Digital legacy, wills, super, executor duties, the immediate aftermath.' },
+  { slug: 'data-centres',                cluster: 'Infrastructure',  title: 'Data Centres',                desc: 'Australian data centres, cloud sovereignty, IRAP certification, SOCI Act.' },
+  { slug: 'energy-grid-telemetry',       cluster: 'Infrastructure',  title: 'Energy Grid Telemetry',       desc: 'Smart meters, NMI, CDR Energy, DER register, AEMO.' },
+  { slug: 'surveillance-cameras',        cluster: 'Infrastructure',  title: 'Surveillance Cameras',        desc: 'CCTV, ANPR, body-worn cameras, facial recognition in public.' },
+  { slug: 'netzero-surveillance',        cluster: 'Infrastructure',  title: 'Net Zero and Climate Data',   desc: 'Clean Energy Regulator, NGER, ACCU, AASB S2 climate disclosure.' },
+  { slug: 'mental-health',               cluster: 'Health',          title: 'Mental Health',               desc: 'Crisis lines, Mental Health Treatment Plan, therapies, peer support.' },
+  { slug: 'body-literacy',               cluster: 'Health',          title: 'Body Literacy',               desc: 'TGA framework, herbal medicines, soil-food-body, mineral testing.' },
+  { slug: 'reproductive-hormonal',       cluster: 'Health',          title: 'Reproductive and Hormonal',   desc: "Endometriosis, menopause, PCOS, men's hormonal health. The under-served layer." },
+  { slug: 'foundations',                 cluster: 'Health',          title: 'Foundations',                 desc: 'Sleep, movement, sun, breath, connection. The compounding foundations.' },
+  { slug: 'food-growing',                cluster: 'Health',          title: 'Food Growing',                desc: 'Climate zones, native bush foods, soil safety, seed saving, backyard chickens.' },
+  { slug: 'food-system',                 cluster: 'Health',          title: 'Food System',                 desc: 'Supermarket navigation, labels, microplastics, hexane, meat ethics, duopoly.' },
+  { slug: 'grocery-cheat-sheet',         cluster: 'Health',          title: 'Grocery Cheat Sheet',         desc: 'Printable in-aisle reference for label reading and additive numbers.' },
+  { slug: 'identity',                    cluster: 'Technology',      title: 'Identity Layer',              desc: 'Digital ID Act, NDLFRS, FVS, TEx, state digital licence apps.' },
+  { slug: 'workplace-surveillance',      cluster: 'Technology',      title: 'Workplace Surveillance',      desc: 'NSW WSA, ACT WPA, M365 telemetry, biometric attendance.' },
+  { slug: 'cyber-security',              cluster: 'Technology',      title: 'Cyber Security',              desc: 'ACSC priority three, MFA, password managers, recovery contacts, breach response.' },
+  { slug: 'information-hygiene',         cluster: 'Technology',      title: 'Information Hygiene',         desc: 'Manipulation, propaganda, algorithmic amplification, media literacy.' },
+  { slug: 'community-action',            cluster: 'Society',         title: 'Community Action',            desc: 'Pooling resources, organising, mutual aid, advocacy groups, burnout prevention.' },
+  { slug: 'mutual-aid',                  cluster: 'Society',         title: 'Mutual Aid',                  desc: 'Skill swaps, tool libraries, time banking, information swapping, Buy Nothing.' },
+  { slug: 'emergency-preparedness',      cluster: 'Society',         title: 'Emergency Preparedness',      desc: 'Bushfire, flood, cyclone, heatwave, blackout. Australian disaster reality.' }
+];
+
+const input = document.getElementById('searchInput');
+const results = document.getElementById('results');
+const noResults = document.getElementById('noResults');
+const hint = document.getElementById('searchHint');
+
+function render(list) {
+  results.innerHTML = '';
+  if (list.length === 0) {
+    noResults.style.display = 'block';
+    hint.textContent = 'No matches.';
+    return;
+  }
+  noResults.style.display = 'none';
+  hint.textContent = 'Showing ' + list.length + ' of 30 documents.';
+  for (const d of list) {
+    const a = document.createElement('a');
+    a.href = 'doc.html?d=' + d.slug;
+    a.className = 'doc-item';
+    a.innerHTML =
+      '<div class="doc-title">' + d.title + '</div>' +
+      '<div class="doc-desc">' + d.desc + '</div>' +
+      '<div class="doc-meta">' + d.cluster + ' &middot; Verified May 2026</div>';
+    results.appendChild(a);
+  }
+}
+
+function doSearch(q) {
+  q = q.trim().toLowerCase();
+  if (!q) { render(DOCS); return; }
+  const terms = q.split(/\s+/).filter(Boolean);
+  const filtered = DOCS.filter(d => {
+    const hay = (d.title + ' ' + d.desc + ' ' + d.cluster + ' ' + d.slug).toLowerCase();
+    return terms.every(t => hay.includes(t));
+  });
+  render(filtered);
+}
+
+input.addEventListener('input', e => doSearch(e.target.value));
+
+// Honour ?q= in URL if present (e.g., from external link)
+const params = new URLSearchParams(window.location.search);
+const initial = params.get('q') || '';
+if (initial) input.value = initial;
+doSearch(initial);
+</script>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+</body>
+</html>

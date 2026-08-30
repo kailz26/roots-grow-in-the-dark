@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "title": "Australian Business Directory",
+    "description": "Independently owned, Australian-operated businesses that passed our vetting framework. No paid placement. Updated as new businesses apply and pass vetting.",
+    "last_updated": "2026-06-27",
+    "next_review": "2026-09-27"
+  },
+  "categories": [
+    {"slug": "trades-construction", "label": "Trades & Construction", "description": "Electricians, plumbers, builders, roofers, carpenters, painters, tilers"},
+    {"slug": "repair-services", "label": "Repair & Services", "description": "Mechanics, appliance repair, IT repair, locksmiths, sewing, shoe repair"},
+    {"slug": "food-produce", "label": "Food & Produce", "description": "Farms, butchers, bakers, market growers, honey producers, dairies"},
+    {"slug": "health-wellbeing", "label": "Health & Wellbeing", "description": "GPs, allied health, naturopaths, dental, physio, mental health, massage"},
+    {"slug": "education-learning", "label": "Education & Learning", "description": "Tutors, music teachers, RTOs, trade schools, apprentice trainers"},
+    {"slug": "hospitality-cafes", "label": "Hospitality & Cafés", "description": "Cafés, restaurants, B&Bs, pubs, venues"},
+    {"slug": "professional-services", "label": "Professional Services", "description": "Accountants, lawyers, financial counsellors, conveyancers, engineers"},
+    {"slug": "retail-specialty", "label": "Retail & Specialty", "description": "Independent shops, artisans, specialty makers, second-hand and salvage"}
+  ],
+  "listings": [
+    {
+      "name": "Mangles Bay Jerky Co",
+      "logo": "images/businesses/mangles-bay-jerky-co.webp",
+      "category": "food-produce",
+      "state": "WA",
+      "suburb": "Rockingham",
+      "what": "Premium small-batch beef jerky. Pinoy BBQ built different. No nitrates. No weak flavour. Wholesale welcome. Ships nationally via post to every state and internationally to UK, New Zealand, Iraq, and the Philippines.",
+      "website": "https://www.facebook.com/Manglesbayjerky/",
+      "phone": "0400 765 935",
+      "email": "manglesbayjerky@outlook.com",
+      "abn": "",
+      "licence": "",
+      "tags": ["regional", "wa-owned", "ships-nationally", "small-batch", "wholesale-available"],
+      "contact_name": "Jay",
+      "internal_notes": "Jay confirmed 20 June 2026. Logo, description, phone, and email received 28 June 2026. Facebook is primary digital presence. Awaiting ABN before full verified status.",
+      "verified": false,
+      "published": true,
+      "added": "2026-06-27"
+    }
+  ]
+}

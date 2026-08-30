@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your roots - Roots Grow in the Dark</title>
+<meta name="description" content="Your member dashboard. Profile, listings, exchanges, and settings.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .dash-wrap {
+    max-width: 920px;
+    margin: 40px auto;
+    padding: 0 24px;
+  }
+  .dash-greeting {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .dash-greeting .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .dash-greeting h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+  }
+  .dash-greeting .sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--ink-mute);
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .dash-badges {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .dash-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid var(--gold-soft);
+    color: var(--ink-soft);
+    background: rgba(15, 13, 11, 0.4);
+  }
+  .dash-badge.ok { color: var(--gold); border-color: var(--gold); }
+  .dash-badge.warn { color: #c97a7a; border-color: rgba(201, 122, 122, 0.6); }
+  .dash-section {
+    background: rgba(15, 13, 11, 0.5);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+  .dash-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin: 0 0 18px;
+    font-weight: 500;
+  }
+  .profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(138, 122, 92, 0.18);
+    gap: 24px;
+  }
+  .profile-row:last-of-type { border-bottom: none; }
+  .profile-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    min-width: 140px;
+    padding-top: 4px;
+  }
+  .profile-value {
+    flex: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .profile-value.empty { color: var(--ink-deep); font-style: italic; }
+  .profile-edit-btn {
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    color: var(--ink-soft);
+    padding: 6px 14px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .profile-edit-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .profile-form input, .profile-form select, .profile-form textarea {
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  .profile-form textarea { resize: vertical; min-height: 80px; }
+  .profile-form .field { margin-bottom: 16px; }
+  .profile-form .field label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .profile-form .hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .profile-save-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .profile-save {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .profile-cancel {
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    color: var(--ink-mute);
+    padding: 10px 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .profile-status {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    margin-top: 12px;
+    min-height: 18px;
+  }
+  .dash-empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--ink-mute);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .dash-empty a { color: var(--gold); }
+  .dash-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(138, 122, 92, 0.3);
+  }
+  .dash-link {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .dash-link:hover { color: var(--ink); }
+  .dash-signout {
+    background: transparent;
+    border: 1px solid rgba(122, 36, 36, 0.5);
+    color: #c97a7a;
+    padding: 8px 18px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .dash-signout:hover { border-color: var(--oxblood-bright); }
+  .dash-loading {
+    text-align: center;
+    padding: 80px 0;
+    color: var(--ink-mute);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .dash-host-banner {
+    background: rgba(92, 26, 26, 0.18);
+    border-left: 3px solid var(--oxblood-bright);
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink-soft);
+  }
+  .dash-host-banner a { color: var(--gold); margin-left: 8px; }
+  .dash-pay-banner {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px;
+    margin-bottom: 22px;
+    background: rgba(201, 169, 97, 0.06);
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink-soft);
+  }
+  .dash-pay-banner strong { color: var(--ink); font-weight: 500; }
+  .dash-pay-banner a { margin-left: auto; padding: 8px 16px; border: 1px solid var(--gold); color: var(--gold); font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; text-decoration: none; border-radius: 2px; flex-shrink: 0; }
+  .dash-pay-banner a:hover { background: rgba(201, 169, 97, 0.08); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <div class="dash-wrap">
+
+    <div id="dash-loading" class="dash-loading">Loading your dashboard…</div>
+
+    <div id="dash-content" style="display: none;">
+      <div id="host-banner" class="dash-host-banner" style="display: none;">
+        You are signed in as the host. <a href="host-dashboard.html">Open host dashboard →</a>
+      </div>
+
+      <div id="pay-banner" class="dash-pay-banner" style="display: none;">
+        <div><strong>You're signed in but not yet an active member.</strong> Posting and commenting unlock with a one-time $2 contribution.</div>
+        <a href="pay.html">PAY $2</a>
+      </div>
+
+      <div class="dash-greeting">
+        <div class="eyebrow">YOUR ROOTS</div>
+        <h1 id="dash-name">—</h1>
+        <div class="sub" id="dash-helpful">—</div>
+        <div class="dash-badges" id="dash-badges"></div>
+      </div>
+
+      <div id="dash-inbox" style="display:none; margin: 30px 0;"></div>
+
+      <section class="dash-quicknav" style="margin: 30px 0 40px;">
+        <div class="eyebrow" style="text-align:center; margin-bottom:16px;">WHERE TO NEXT</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
+          <a href="trade.html" class="dash-quicknav-card">
+            <div class="qn-icon">↔</div>
+            <div class="qn-label">Browse<br>Community Trade</div>
+          </a>
+          <a href="listing-new.html" class="dash-quicknav-card">
+            <div class="qn-icon">＋</div>
+            <div class="qn-label">Post a<br>Listing</div>
+          </a>
+          <a href="community.html" class="dash-quicknav-card">
+            <div class="qn-icon">☰</div>
+            <div class="qn-label">Community<br>Discussions</div>
+          </a>
+          <a href="library.html" class="dash-quicknav-card">
+            <div class="qn-icon">✎</div>
+            <div class="qn-label">Library<br>316 docs</div>
+          </a>
+          <a href="saved.html" class="dash-quicknav-card">
+            <div class="qn-icon">♥</div>
+            <div class="qn-label">Your<br>Saved Docs</div>
+          </a>
+          <a href="system-maps.html" class="dash-quicknav-card">
+            <div class="qn-icon">◈</div>
+            <div class="qn-label">System<br>Maps</div>
+          </a>
+        </div>
+        <style>
+          .dash-quicknav-card {
+            display: block;
+            padding: 18px 12px;
+            border: 1px solid var(--rule);
+            background: rgba(20,18,16,0.35);
+            text-decoration: none;
+            color: var(--ink-soft);
+            text-align: center;
+            border-radius: 3px;
+            transition: all 0.18s ease;
+          }
+          .dash-quicknav-card:hover {
+            border-color: var(--gold-soft);
+            background: rgba(30,26,20,0.5);
+            transform: translateY(-2px);
+          }
+          .dash-quicknav-card .qn-icon {
+            font-size: 26px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            line-height: 1;
+          }
+          .dash-quicknav-card .qn-label {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ink);
+            line-height: 1.5;
+          }
+        </style>
+      </section>
+
+      <section class="dash-section">
+        <h2>YOUR PROFILE</h2>
+        <div id="profile-view"></div>
+        <form id="profile-form" class="profile-form" style="display: none;">
+          <div class="field">
+            <label>Avatar (pick one)</label>
+            <input type="hidden" name="avatar" id="avatar-input">
+            <div id="avatar-picker" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;"></div>
+            <div class="hint">Shown next to your name on listings and comments.</div>
+          </div>
+          <div class="field">
+            <label>Display name</label>
+            <input type="text" name="display_name" autocomplete="nickname" id="display-name-input">
+            <div class="hint">How your name appears on your listings and comments. You'll be warned if someone else has chosen the same one.</div>
+            <div id="display-name-check" style="font-family:'Cormorant Garamond',serif; font-size:13px; margin-top:6px; min-height:18px;"></div>
+          </div>
+          <div class="field">
+            <label>State or territory</label>
+            <select name="state">
+              <option value="">Choose…</option>
+              <option>ACT</option><option>NSW</option><option>NT</option>
+              <option>QLD</option><option>SA</option><option>TAS</option>
+              <option>VIC</option><option>WA</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Suburb (optional)</label>
+            <input type="text" name="suburb" autocomplete="address-level2">
+            <div class="hint">Helps people nearby find your listings. Town or postcode is fine.</div>
+          </div>
+          <div class="field">
+            <label>Home postcode (4 digits) — powers "listings near me"</label>
+            <input type="text" name="postcode" pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="postal-code" id="dash-postcode-input" style="max-width:140px;">
+            <input type="hidden" name="latitude" id="dash-lat-input">
+            <input type="hidden" name="longitude" id="dash-lng-input">
+            <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+              <button type="button" id="dash-geo-btn" class="profile-edit-btn" style="font-family:'Cormorant Garamond',serif;">USE MY LOCATION</button>
+              <span id="dash-loc-status" style="font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--ink-mute); align-self:center;"></span>
+            </div>
+            <div class="hint">Never shown to other members. Only used to sort listings by distance from you.</div>
+          </div>
+          <div class="field">
+            <label>Default search radius (km)</label>
+            <select name="preferred_radius_km" style="max-width:200px;">
+              <option value="10">10 km — my suburb</option>
+              <option value="25">25 km — my city</option>
+              <option value="50" selected>50 km — my region</option>
+              <option value="150">150 km — my part of the state</option>
+              <option value="500">500 km — my state</option>
+              <option value="9999">Anywhere in Australia</option>
+            </select>
+            <div class="hint">Used when you first open the community trade page. You can still change it there.</div>
+          </div>
+          <div class="field">
+            <label>Skills (comma separated)</label>
+            <input type="text" name="skills" placeholder="e.g. mechanic, sourdough, sewing">
+            <div class="hint">When someone needs one of these, you can get a digest email.</div>
+          </div>
+          <div class="field">
+            <label>About you (optional)</label>
+            <textarea name="about" placeholder="A line or two so others know who they're trading with."></textarea>
+          </div>
+          <div class="profile-save-row">
+            <button type="submit" class="profile-save">SAVE</button>
+            <button type="button" class="profile-cancel" id="profile-cancel">CANCEL</button>
+          </div>
+          <div class="profile-status" id="profile-status"></div>
+        </form>
+      </section>
+
+      <section class="dash-section">
+        <h2>YOUR LISTINGS</h2>
+        <div id="my-listings">
+          <div class="dash-empty">
+            No listings yet. <a href="listing-new.html">Post your first one →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash-section">
+        <h2>YOUR EXCHANGES</h2>
+        <div class="dash-empty">
+          Nothing here yet. Once you respond to a listing or someone responds to yours, the exchange will appear here.
+        </div>
+      </section>
+
+      <section class="dash-section">
+        <h2>DIGEST &amp; NOTIFICATIONS</h2>
+        <div id="digest-view"></div>
+      </section>
+
+      <div class="dash-footer-actions">
+        <a class="dash-link" href="community.html">← BACK TO COMMUNITY</a>
+        <button class="dash-signout" id="signout-btn">SIGN OUT</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="member-layer.js"></script>
+<script>
+(async function(){
+  // Guard — must be signed in
+  const user = await window.RGITD_AUTH.requireAuth('member-dashboard.html');
+  if (!user) return;
+
+  const loading = document.getElementById('dash-loading');
+  const content = document.getElementById('dash-content');
+
+  let profile = await window.RGITD_AUTH.getProfile();
+  if (!profile) {
+    // Edge case: trigger should have made one — fall back to a fresh insert via update
+    profile = { display_name: user.email.split('@')[0] };
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
+
+  function renderHeader() {
+    const av = profile.avatar ? profile.avatar + ' ' : '';
+    document.getElementById('dash-name').textContent = av + (profile.display_name || user.email);
+    const hc = profile.helpful_count || 0;
+    document.getElementById('dash-helpful').textContent =
+      hc === 0 ? 'Welcome.' : (hc + ' ' + (hc === 1 ? 'neighbour' : 'neighbours') + ' have marked you helpful.');
+    const badges = document.getElementById('dash-badges');
+    badges.innerHTML = '';
+    badges.appendChild(makeBadge('EMAIL VERIFIED', 'ok'));
+    badges.appendChild(makeBadge(profile.paid_member ? 'ACTIVE MEMBER' : '$2 NOT YET', profile.paid_member ? 'ok' : 'warn'));
+    if (window.RGITD_AUTH.isHost(profile)) {
+      badges.appendChild(makeBadge('HOST', 'ok'));
+      document.getElementById('host-banner').style.display = 'block';
+    }
+    if (!profile.paid_member) {
+      document.getElementById('pay-banner').style.display = 'flex';
+    } else {
+      document.getElementById('pay-banner').style.display = 'none';
+    }
+  }
+
+  function makeBadge(text, kind) {
+    const b = document.createElement('span');
+    b.className = 'dash-badge ' + (kind || '');
+    b.textContent = text;
+    return b;
+  }
+
+  function renderProfileView() {
+    const v = document.getElementById('profile-view');
+    const skills = (profile.skills || []).join(', ');
+    const avatar = profile.avatar || '';
+    v.innerHTML = `
+      <div class="profile-row">
+        <div class="profile-label">AVATAR</div>
+        <div class="profile-value ${avatar ? '' : 'empty'}" style="font-size:24px; line-height:1;">${escapeHtml(avatar) || 'None'}</div>
+        <span></span>
+      </div>
+      <div class="profile-row">
+        <div class="profile-label">DISPLAY NAME</div>
+        <div class="profile-value ${profile.display_name ? '' : 'empty'}">${escapeHtml(profile.display_name) || 'Not set'}</div>
+        <button class="profile-edit-btn" id="edit-profile-btn">EDIT</button>
+      </div>
+      <div class="profile-row">
+        <div class="profile-label">STATE</div>
+        <div class="profile-value ${profile.state ? '' : 'empty'}">${escapeHtml(profile.state) || 'Not set'}</div>
+        <span></span>
+      </div>
+      <div class="profile-row">
+        <div class="profile-label">SUBURB</div>
+        <div class="profile-value ${profile.suburb ? '' : 'empty'}">${escapeHtml(profile.suburb) || 'Not set'}</div>
+        <span></span>
+      </div>
+      <div class="profile-row">
+        <div class="profile-label">POSTCODE</div>
+        <div class="profile-value ${profile.postcode ? '' : 'empty'}">${escapeHtml(profile.postcode) || 'Not set — listings won\'t sort by distance'}</div>
+        <span></span>
+      </div>
+      <div class="profile-row">
+        <div class="profile-label">SEARCH RADIUS</div>
+        <div class="profile-value">${profile.preferred_radius_km ? profile.preferred_radius_km + ' km' : '50 km (default)'}</div>
+        <span></span>
+      </div>
+      <div class="profile-row">
+        <div class="profile-label">SKILLS</div>
+        <div class="profile-value ${skills ? '' : 'empty'}">${escapeHtml(skills) || 'None added'}</div>
+        <span></span>
+      </div>
+      <div class="profile-row">
+        <div class="profile-label">ABOUT</div>
+        <div class="profile-value ${profile.about ? '' : 'empty'}">${escapeHtml(profile.about) || 'No bio yet'}</div>
+        <span></span>
+      </div>
+    `;
+    document.getElementById('edit-profile-btn').addEventListener('click', enterEditMode);
+  }
+
+  // Avatar choices — emojis that work cross-platform, lean to neutral / nature / household themes
+  const AVATAR_OPTIONS = [
+    '🌱','🌿','🌳','🌾','🌻','🌼','🌸','🍂','🍁','🍃','🪴','🌲','🌵','🪷','🌹',
+    '🐝','🦋','🪲','🐞','🐢','🦔','🦘','🦜','🐨','🦉','🐈','🐕','🐇','🐑','🐝',
+    '🌙','⭐','☀️','🔥','💧','🌊','⚡','🌈','🪨','🌍',
+    '🏡','🛖','⛺','🚲','🛠️','🧺','🧶','🪡','🎨','📚','🎸','🎻','🎼','📷',
+    '☕','🫖','🍞','🥕','🍅','🥬','🍯','🥚','🐟','🐓','🥛','🍓','🍎','🌶️'
+  ];
+
+  function renderAvatarPicker() {
+    const wrap = document.getElementById('avatar-picker');
+    const input = document.getElementById('avatar-input');
+    wrap.innerHTML = '';
+    AVATAR_OPTIONS.forEach(emoji => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = emoji;
+      btn.dataset.emoji = emoji;
+      btn.style.cssText = 'font-size:22px; line-height:1; padding:6px 8px; background:transparent; border:1px solid var(--rule-mid); border-radius:3px; cursor:pointer; transition:all 0.15s;';
+      btn.addEventListener('click', () => {
+        input.value = emoji;
+        wrap.querySelectorAll('button').forEach(b => { b.style.borderColor = 'var(--rule-mid)'; b.style.background = 'transparent'; });
+        btn.style.borderColor = 'var(--gold)';
+        btn.style.background = 'rgba(201,169,97,0.12)';
+      });
+      wrap.appendChild(btn);
+    });
+    // None option
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.textContent = '✕';
+    clear.title = 'No avatar';
+    clear.style.cssText = 'font-size:14px; line-height:1; padding:6px 10px; background:transparent; border:1px solid var(--rule-mid); border-radius:3px; cursor:pointer; color:var(--ink-mute);';
+    clear.addEventListener('click', () => {
+      input.value = '';
+      wrap.querySelectorAll('button').forEach(b => { b.style.borderColor = 'var(--rule-mid)'; b.style.background = 'transparent'; });
+    });
+    wrap.appendChild(clear);
+  }
+
+  // Duplicate display-name check
+  let nameCheckTimeout = null;
+  async function checkDisplayName(name) {
+    const out = document.getElementById('display-name-check');
+    out.textContent = '';
+    if (!name || name.trim().length < 2) return;
+    if (name.trim() === (profile.display_name || '').trim()) return; // unchanged
+    try {
+      const sb = await (await import('https://esm.sh/@supabase/supabase-js@2.45.0'))
+        .createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+      const { data } = await sb.from('profiles').select('id').ilike('display_name', name.trim()).neq('id', user.id).limit(1);
+      if (data && data.length > 0) {
+        out.textContent = '⚠ Someone else is already using this name. Yours will still work but people may confuse you with them. Add something to make it yours.';
+        out.style.color = '#f0b878';
+      } else {
+        out.textContent = '✓ That name is available.';
+        out.style.color = 'var(--gold)';
+      }
+    } catch (err) { /* silent — fail open */ }
+  }
+
+  function enterEditMode() {
+    document.getElementById('profile-view').style.display = 'none';
+    const form = document.getElementById('profile-form');
+    form.style.display = 'block';
+    form.display_name.value = profile.display_name || '';
+    form.state.value = profile.state || '';
+    form.suburb.value = profile.suburb || '';
+    form.postcode.value = profile.postcode || '';
+    document.getElementById('dash-lat-input').value = profile.latitude || '';
+    document.getElementById('dash-lng-input').value = profile.longitude || '';
+    form.preferred_radius_km.value = String(profile.preferred_radius_km || 50);
+    form.skills.value = (profile.skills || []).join(', ');
+    form.about.value = profile.about || '';
+    document.getElementById('avatar-input').value = profile.avatar || '';
+    renderAvatarPicker();
+    // Highlight current avatar in picker
+    if (profile.avatar) {
+      const wrap = document.getElementById('avatar-picker');
+      const btn = wrap.querySelector('button[data-emoji="' + profile.avatar + '"]');
+      if (btn) { btn.style.borderColor = 'var(--gold)'; btn.style.background = 'rgba(201,169,97,0.12)'; }
+    }
+    // Wire up the dup-name check
+    const nameInput = document.getElementById('display-name-input');
+    nameInput.addEventListener('input', () => {
+      clearTimeout(nameCheckTimeout);
+      nameCheckTimeout = setTimeout(() => checkDisplayName(nameInput.value), 400);
+    });
+
+    // Postcode -> lat/lng via Nominatim (OpenStreetMap)
+    const pcInput = document.getElementById('dash-postcode-input');
+    const latInput = document.getElementById('dash-lat-input');
+    const lngInput = document.getElementById('dash-lng-input');
+    const locStatus = document.getElementById('dash-loc-status');
+    if (pcInput && !pcInput.dataset.wired) {
+      pcInput.dataset.wired = '1';
+      pcInput.addEventListener('blur', async () => {
+        const pc = pcInput.value.trim();
+        if (!/^\d{4}$/.test(pc)) return;
+        // If the postcode is unchanged and lat/lng already set, skip.
+        if (pc === (profile.postcode || '') && profile.latitude && profile.longitude) {
+          latInput.value = profile.latitude;
+          lngInput.value = profile.longitude;
+          return;
+        }
+        locStatus.textContent = 'Looking up coordinates…';
+        locStatus.style.color = 'var(--ink-mute)';
+        try {
+          const r = await fetch(`https://nominatim.openstreetmap.org/search?postalcode=${encodeURIComponent(pc)}&country=Australia&format=json&limit=1`, {
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await r.json();
+          if (data && data.length) {
+            latInput.value = data[0].lat;
+            lngInput.value = data[0].lon;
+            locStatus.textContent = '✓ Location saved.';
+            locStatus.style.color = 'var(--gold)';
+          } else {
+            latInput.value = '';
+            lngInput.value = '';
+            locStatus.textContent = 'Postcode not recognised. Try USE MY LOCATION.';
+            locStatus.style.color = '#c97a7a';
+          }
+        } catch (e) {
+          locStatus.textContent = 'Lookup failed. You can still save without coordinates.';
+          locStatus.style.color = '#c97a7a';
+        }
+      });
+    }
+
+    const geoBtn = document.getElementById('dash-geo-btn');
+    if (geoBtn && !geoBtn.dataset.wired) {
+      geoBtn.dataset.wired = '1';
+      geoBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          locStatus.textContent = 'Your browser does not support geolocation.';
+          locStatus.style.color = '#c97a7a';
+          return;
+        }
+        locStatus.textContent = 'Asking your browser for your location…';
+        locStatus.style.color = 'var(--ink-mute)';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            latInput.value = pos.coords.latitude.toFixed(6);
+            lngInput.value = pos.coords.longitude.toFixed(6);
+            locStatus.textContent = '✓ Using your device location.';
+            locStatus.style.color = 'var(--gold)';
+          },
+          (err) => {
+            locStatus.textContent = 'Could not read your location: ' + (err.message || 'unknown error');
+            locStatus.style.color = '#c97a7a';
+          },
+          { maximumAge: 60000, timeout: 8000 }
+        );
+      });
+    }
+  }
+
+  function exitEditMode() {
+    document.getElementById('profile-form').style.display = 'none';
+    document.getElementById('profile-view').style.display = 'block';
+  }
+
+  document.getElementById('profile-cancel').addEventListener('click', exitEditMode);
+
+  document.getElementById('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const status = document.getElementById('profile-status');
+    status.textContent = 'Saving…';
+    status.style.color = 'var(--ink-mute)';
+    const skills = form.skills.value
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .slice(0, 12);
+    const latVal = document.getElementById('dash-lat-input').value;
+    const lngVal = document.getElementById('dash-lng-input').value;
+    const patch = {
+      display_name: form.display_name.value.trim() || null,
+      avatar: document.getElementById('avatar-input').value || null,
+      state: form.state.value || null,
+      suburb: form.suburb.value.trim() || null,
+      postcode: form.postcode.value.trim() || null,
+      latitude: latVal ? Number(latVal) : null,
+      longitude: lngVal ? Number(lngVal) : null,
+      preferred_radius_km: form.preferred_radius_km.value ? parseInt(form.preferred_radius_km.value, 10) : 50,
+      skills: skills.length ? skills : null,
+      about: form.about.value.trim() || null
+    };
+    try {
+      profile = await window.RGITD_AUTH.updateProfile(patch);
+      status.textContent = 'Saved.';
+      status.style.color = 'var(--gold)';
+      renderHeader();
+      renderProfileView();
+      setTimeout(exitEditMode, 600);
+    } catch (err) {
+      console.error(err);
+      status.textContent = 'Could not save. Please try again.';
+      status.style.color = '#c97a7a';
+    }
+  });
+
+  const ALL_CATS = [
+    { slug: 'skill-swaps',        label: 'Skill Swaps' },
+    { slug: 'tool-library',       label: 'Tool Library' },
+    { slug: 'food-growing',       label: 'Food & Growing' },
+    { slug: 'community-action',   label: 'Community Action' },
+    { slug: 'emergency-support',  label: 'Emergency Support' },
+    { slug: 'citizens-companion', label: "Citizen's Companion" }
+  ];
+  const ALL_STATES = ['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'];
+
+  function renderDigest() {
+    const v = document.getElementById('digest-view');
+    const selectedCats = profile.digest_categories || [];
+    const selectedStates = profile.digest_states || [];
+    v.innerHTML = `
+      <div class="profile-row">
+        <div class="profile-label">DAILY DIGEST</div>
+        <div class="profile-value">${profile.digest_enabled ? 'On — 7am AEST' : 'Off'}</div>
+        <button class="profile-edit-btn" id="digest-toggle-btn">${profile.digest_enabled ? 'TURN OFF' : 'TURN ON'}</button>
+      </div>
+      ${profile.digest_enabled ? `
+        <div class="profile-row" style="flex-direction: column; align-items: stretch;">
+          <div class="profile-label" style="margin-bottom: 10px;">CATEGORIES (UNSELECTED = ALL)</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            ${ALL_CATS.map(c => `
+              <button class="profile-edit-btn digest-cat-btn ${selectedCats.includes(c.slug) ? 'is-on' : ''}" data-cat="${c.slug}" style="${selectedCats.includes(c.slug) ? 'border-color: var(--gold); color: var(--gold);' : ''}">${c.label.toUpperCase()}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="profile-row" style="flex-direction: column; align-items: stretch;">
+          <div class="profile-label" style="margin-bottom: 10px;">STATES (UNSELECTED = ALL)</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            ${ALL_STATES.map(s => `
+              <button class="profile-edit-btn digest-state-btn ${selectedStates.includes(s) ? 'is-on' : ''}" data-state="${s}" style="${selectedStates.includes(s) ? 'border-color: var(--gold); color: var(--gold);' : ''}">${s}</button>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+    `;
+    document.getElementById('digest-toggle-btn').addEventListener('click', async () => {
+      profile = await window.RGITD_AUTH.updateProfile({ digest_enabled: !profile.digest_enabled });
+      renderDigest();
+    });
+    document.querySelectorAll('.digest-cat-btn').forEach(b => {
+      b.addEventListener('click', async () => {
+        const cat = b.dataset.cat;
+        const current = profile.digest_categories || [];
+        const next = current.includes(cat) ? current.filter(x => x !== cat) : [...current, cat];
+        profile = await window.RGITD_AUTH.updateProfile({ digest_categories: next.length ? next : null });
+        renderDigest();
+      });
+    });
+    document.querySelectorAll('.digest-state-btn').forEach(b => {
+      b.addEventListener('click', async () => {
+        const st = b.dataset.state;
+        const current = profile.digest_states || [];
+        const next = current.includes(st) ? current.filter(x => x !== st) : [...current, st];
+        profile = await window.RGITD_AUTH.updateProfile({ digest_states: next.length ? next : null });
+        renderDigest();
+      });
+    });
+  }
+
+  document.getElementById('signout-btn').addEventListener('click', () => window.RGITD_AUTH.signOut());
+
+  // -----------------------------------------------------------------
+  // YOUR LISTINGS — fetches the user's own listings and renders tabs:
+  //   ACTIVE (open/paused/in_progress/awaiting_confirmation)
+  //   COMPLETE
+  //   REMOVED (closed)
+  // Each tab shows a compact card with title, post_type, status, date.
+  // -----------------------------------------------------------------
+  const STATUS_LABEL = {
+    open: 'OPEN', paused: 'PAUSED', in_progress: 'IN PROGRESS',
+    awaiting_confirmation: 'AWAITING CONFIRMATION',
+    complete: 'COMPLETE', closed: 'REMOVED'
+  };
+  const POST_TYPE_LABEL = { offering: '↗ OFFERING', seeking: '↙ LOOKING FOR', swap: '↔ SWAP' };
+  let _myListings = [];
+  let _myListingsFilter = 'active';
+
+  async function loadMyListings() {
+    try {
+      const sb = await (await import('https://esm.sh/@supabase/supabase-js@2.45.0'))
+        .createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, {
+          auth: { persistSession: true }
+        });
+      // Restore session so RLS sees the logged-in user
+      const { data: sessData } = await sb.auth.getSession();
+      if (!sessData?.session) {
+        // fall through — RLS will return nothing which is fine
+      }
+      const { data, error } = await sb.from('trade_offers')
+        .select('id, title, post_type, status, category, created_at, expires_at, comment_count, view_count')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      _myListings = data || [];
+    } catch (err) {
+      console.warn('loadMyListings failed', err);
+      _myListings = [];
+    }
+    renderMyListings();
+  }
+
+  function timeAgo(iso) {
+    if (!iso) return '';
+    const sec = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+    if (sec < 60) return 'just now';
+    if (sec < 3600) return Math.floor(sec/60) + 'm ago';
+    if (sec < 86400) return Math.floor(sec/3600) + 'h ago';
+    if (sec < 2592000) return Math.floor(sec/86400) + 'd ago';
+    return new Date(iso).toLocaleDateString('en-AU', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function renderMyListings() {
+    const wrap = document.getElementById('my-listings');
+    if (!wrap) return;
+
+    const groups = {
+      active:   l => ['open','paused','in_progress','awaiting_confirmation'].includes(l.status),
+      complete: l => l.status === 'complete',
+      removed:  l => l.status === 'closed'
+    };
+    const counts = {
+      active: _myListings.filter(groups.active).length,
+      complete: _myListings.filter(groups.complete).length,
+      removed: _myListings.filter(groups.removed).length
+    };
+    const filtered = _myListings.filter(groups[_myListingsFilter] || (() => true));
+
+    const tabBtn = (key, label) => {
+      const active = _myListingsFilter === key;
+      const style = active
+        ? 'background:rgba(201,169,97,0.12); border:1px solid var(--gold); color:var(--gold); padding:8px 16px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;'
+        : 'background:transparent; border:1px solid var(--rule-mid); color:var(--ink-mute); padding:8px 16px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;';
+      const badge = active
+        ? `<span style="margin-left:6px; background:var(--gold); color:#0a0908; padding:1px 6px; border-radius:999px; font-size:9px;">${counts[key]}</span>`
+        : `<span style="margin-left:6px; opacity:0.7;">(${counts[key]})</span>`;
+      return `<button data-my-listings-tab="${key}" style="${style}">${label}${badge}</button>`;
+    };
+
+    const tabsHtml = `
+      <div style="display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;">
+        ${tabBtn('active',   'ACTIVE')}
+        ${tabBtn('complete', 'COMPLETE')}
+        ${tabBtn('removed',  'REMOVED')}
+      </div>`;
+
+    if (!filtered.length) {
+      const emptyMsg = _myListingsFilter === 'active'
+        ? `No active listings. <a href="listing-new.html" style="color:var(--gold);">Post one →</a>`
+        : _myListingsFilter === 'complete'
+        ? 'No completed exchanges yet. When you mark a listing complete it appears here.'
+        : 'No removed listings. When you take a listing down it appears here.';
+      wrap.innerHTML = tabsHtml + `<div class="dash-empty">${emptyMsg}</div>`;
+    } else {
+      wrap.innerHTML = tabsHtml + `<div style="display:flex; flex-direction:column; gap:10px;">${filtered.map(l => `
+        <a href="listing.html?id=${escapeHtml(l.id)}" style="display:block; padding:14px 16px; border:1px solid var(--rule); background:rgba(20,18,16,0.35); text-decoration:none; border-radius:2px; transition:border-color 0.15s;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px;">
+              <div style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; color:var(--gold-soft); margin-bottom:4px;">${escapeHtml(POST_TYPE_LABEL[l.post_type || 'swap'] || '')}</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--ink); margin-bottom:6px;">${escapeHtml(l.title || '(untitled)')}</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:13px; font-style:italic; color:var(--ink-mute);">${escapeHtml(STATUS_LABEL[l.status] || l.status)} · ${timeAgo(l.created_at)} · ${l.comment_count || 0} ${(l.comment_count === 1) ? 'comment' : 'comments'} · ${l.view_count || 0} views</div>
+            </div>
+          </div>
+        </a>`).join('')}</div>`;
+    }
+
+    wrap.querySelectorAll('[data-my-listings-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        _myListingsFilter = btn.getAttribute('data-my-listings-tab');
+        renderMyListings();
+      });
+    });
+  }
+
+  // -----------------------------------------------------------------
+  // COMMENT INBOX — surfaces recent comments on YOUR listings from
+  // OTHER people. Interim solution until email notifications are wired
+  // (Phase 3 Resend setup, host-side).
+  // -----------------------------------------------------------------
+  async function loadInbox() {
+    const box = document.getElementById('dash-inbox');
+    if (!box) return;
+    try {
+      const sb = await (await import('https://esm.sh/@supabase/supabase-js@2.45.0'))
+        .createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, {
+          auth: { persistSession: true }
+        });
+
+      // Get user's own listings first
+      const { data: mine } = await sb.from('trade_offers')
+        .select('id, title')
+        .eq('user_id', user.id);
+      if (!mine || !mine.length) return;
+      const listingIds = mine.map(l => l.id);
+      const titleMap = {};
+      mine.forEach(l => { titleMap[l.id] = l.title; });
+
+      // Fetch comments on those listings from OTHER users, last 30 days
+      const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+      const { data: recentComments } = await sb.from('listing_comments')
+        .select('id, listing_id, user_id, body, created_at')
+        .in('listing_id', listingIds)
+        .eq('is_owner', false)
+        .gte('created_at', cutoff)
+        .order('created_at', { ascending: false });
+      const inbox = recentComments || [];
+      if (!inbox.length) return;
+
+      // Group by listing
+      const groups = {};
+      inbox.forEach(c => {
+        if (!groups[c.listing_id]) groups[c.listing_id] = [];
+        groups[c.listing_id].push(c);
+      });
+      const totalCount = inbox.length;
+      const listingCount = Object.keys(groups).length;
+
+      const rowsHtml = Object.entries(groups).map(([lid, cmts]) => `
+        <a href="listing.html?id=${escapeHtml(lid)}" style="display:block; padding:12px 14px; border:1px solid var(--rule); border-radius:2px; text-decoration:none; color:var(--ink-soft); margin-bottom:8px; transition:border-color 0.15s;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--ink); margin-bottom:4px;">${escapeHtml(titleMap[lid] || 'Untitled listing')}</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:13px; font-style:italic; color:var(--gold);">${cmts.length} new ${cmts.length === 1 ? 'reply' : 'replies'} · latest ${timeAgo(cmts[0].created_at)}</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--ink-mute); margin-top:6px;">Latest: "${escapeHtml((cmts[0].body || '').slice(0, 100))}${(cmts[0].body || '').length > 100 ? '…' : ''}"</div>
+        </a>
+      `).join('');
+
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="padding: 20px 22px; border: 1px solid var(--gold-soft); background: rgba(201,169,97,0.06); border-radius: 3px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:2.5px; color:var(--gold); margin-bottom:4px;">NEW REPLIES · LAST 30 DAYS</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--ink);">${totalCount} new ${totalCount === 1 ? 'reply' : 'replies'} across ${listingCount} of your ${listingCount === 1 ? 'listing' : 'listings'}.</div>
+            </div>
+          </div>
+          ${rowsHtml}
+          <div style="margin-top:10px; font-family:'Cormorant Garamond',serif; font-size:13px; font-style:italic; color:var(--ink-mute);">Email alerts are coming (host must finish Resend setup). This inbox works today.</div>
+        </div>`;
+    } catch (err) {
+      console.warn('loadInbox failed', err);
+    }
+  }
+
+  // First render
+  renderHeader();
+  renderProfileView();
+  renderDigest();
+  loadMyListings();
+  loadInbox();
+  loading.style.display = 'none';
+  content.style.display = 'block';
+})();
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

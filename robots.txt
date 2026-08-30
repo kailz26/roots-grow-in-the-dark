@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /grove.html
+Disallow: /grove-security.html
+Disallow: /host-dashboard.html
+Disallow: /member-dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /pay.html
+Disallow: /saved.html
+Disallow: /digest-unsubscribe.html
+
+Sitemap: https://rootsgrowinthedark.org/sitemap.xml

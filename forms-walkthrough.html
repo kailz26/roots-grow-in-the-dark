@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Fill Out Specific Forms - Roots Grow in the Dark</title>
+<meta name="description" content="Walkthroughs for the most common Australian forms — JobSeeker, Tax Return, BAS, FOI, AFCA, Tenancy, Birth Registration, Will, NDIS, Medicare claims, more.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .fw-wrap { max-width: 1000px; margin: 0 auto; padding: 28px 22px 80px; }
+  .fw-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .fw-back:hover { color: var(--ink); }
+  .fw-top { text-align: center; margin-bottom: 30px; }
+  .fw-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .fw-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .fw-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 640px; margin: 0 auto; font-style: italic; }
+
+  .fw-pick {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  @media (min-width: 600px) { .fw-pick { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .fw-pick { grid-template-columns: 1fr 1fr 1fr; } }
+  .fw-card {
+    padding: 18px 20px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .fw-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .fw-card.active { border-color: var(--gold); background: rgba(201, 169, 97, 0.06); }
+  .fw-card h3 { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: var(--gold); margin: 0 0 6px; font-weight: 500; }
+  .fw-card p { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.45; margin: 0; }
+  .fw-card .form-no { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1px; color: var(--ink-mute); margin-top: 6px; display: block; }
+
+  .fw-panel { display: none; padding: 26px 28px; background: rgba(15,13,11,0.5); border: 1px solid var(--gold-soft); border-radius: 3px; margin-bottom: 28px; }
+  .fw-panel.active { display: block; }
+  .fw-panel h2 { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 2.5px; color: var(--gold); margin: 0 0 6px; font-weight: 500; }
+  .fw-panel .form-meta { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); font-style: italic; margin-bottom: 18px; }
+  .fw-step { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px dashed rgba(138, 122, 92, 0.3); }
+  .fw-step:last-child { border-bottom: none; }
+  .fw-step-num { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold); letter-spacing: 1px; padding-top: 2px; }
+  .fw-step-body { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.55; }
+  .fw-step-body strong { color: var(--ink); font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 1.5px; display: block; margin-bottom: 4px; }
+  .fw-step-body a { color: var(--gold); }
+  .fw-step-body .tip { display: block; margin-top: 6px; padding: 8px 12px; background: rgba(0,0,0,0.25); border-left: 2px solid var(--gold-soft); font-size: 14px; font-style: italic; color: var(--ink-mute); }
+  .fw-step-body .warn { display: block; margin-top: 6px; padding: 8px 12px; background: rgba(92, 26, 26, 0.10); border-left: 2px solid var(--oxblood-bright); font-size: 14px; color: var(--ink-soft); }
+  .fw-meta-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); }
+  .fw-meta-row span { color: var(--ink-mute); }
+  .fw-meta-row strong { color: var(--gold); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="fw-wrap">
+
+  <a href="guides.html" class="fw-back">&larr; GUIDES</a>
+
+  <div class="fw-top">
+    <div class="fw-eyebrow">FORM-BY-FORM WALKTHROUGHS</div>
+    <h1 class="fw-h1">How to fill it out, step by step</h1>
+    <p class="fw-intro">
+      The most common Australian forms, walked through line by line. What each field means, what to write, what NOT to write, and where to get help.
+    </p>
+  </div>
+
+  <div class="fw-pick" id="fw-pick"></div>
+
+  <div id="fw-panels"></div>
+
+</div>
+
+<script src="safety.js"></script>
+<script>
+const FORMS = [
+  {
+    id: 'jobseeker',
+    title: 'JOBSEEKER CLAIM',
+    formNo: 'via myGov + Services Australia',
+    desc: 'Apply for JobSeeker Payment when you\'ve lost work.',
+    meta: { time: '~30-60 min', cost: 'Free', deadline: 'Apply as soon as eligible — waiting periods apply' },
+    steps: [
+      {h: 'Before you start', b: 'Get your CRN if you don\'t have one (visit a Services Australia centre with ID). Have Medicare card, bank account, last 2 payslips, and the date you stopped work ready.'},
+      {h: 'Sign in to myGov', b: 'Go to <a href="https://my.gov.au" target="_blank">my.gov.au</a>. If Centrelink isn\'t linked, use the linking code Services Australia sends you (call 13 28 50 if you don\'t have one).', tip: 'Don\'t click links in unexpected emails claiming to be myGov — scams are common.'},
+      {h: 'Make a claim', b: 'Centrelink &rarr; Payments &rarr; Make a claim &rarr; JobSeeker. The system walks you through eligibility questions.'},
+      {h: 'Personal details', b: 'Verify your name, address, contact, bank account. The bank must be in your name for payments.'},
+      {h: 'Relationship status', b: 'If you have a partner, their income affects your payment. Be accurate — there are serious consequences for misreporting.'},
+      {h: 'Income and assets', b: 'List income from work in the period before claiming, any other income (rental, investment), and assets above the threshold. Vehicles, household items, your home are usually exempt.'},
+      {h: 'Mutual obligations', b: 'You\'ll be asked to look for work, attend appointments, accept suitable job offers. Exemptions exist for medical issues, caring responsibilities, etc.'},
+      {h: 'Submit', b: 'You\'ll get a confirmation receipt with a Claim ID. Save it.', warn: 'Claims can take 1-6 weeks to process. The first payment is backdated to your claim date if approved.'},
+      {h: 'If refused or you disagree', b: 'You can ask for an internal review by an Authorised Review Officer. Then external review at the Administrative Review Tribunal (free). Get free legal help from a Community Legal Centre. See <a href="letters.html">letter generator</a> for a Centrelink appeal template.'}
+    ]
+  },
+  {
+    id: 'tax-return',
+    title: 'INDIVIDUAL TAX RETURN',
+    formNo: 'via myGov + ATO myTax',
+    desc: 'Lodge your annual income tax return.',
+    meta: { time: '~30-90 min (simple returns)', cost: 'Free via myTax', deadline: '31 October each year (or May next year with a registered tax agent)' },
+    steps: [
+      {h: 'Before you start', b: 'Have your Tax File Number, employer details, bank account, and receipts for any deductions. Wait until late July — most income data is pre-filled by then.'},
+      {h: 'Sign in to myGov + ATO', b: '<a href="https://my.gov.au" target="_blank">my.gov.au</a> &rarr; Services &rarr; ATO &rarr; Lodge tax return.'},
+      {h: 'Check pre-filled income', b: 'myTax pre-fills salary, interest, dividends, share trades, super, government payments from ATO data. Verify against your own records. If something\'s missing, add it manually.'},
+      {h: 'Add deductions', b: 'Work-related: uniforms, tools, professional development, work-from-home (use cents-per-hour method for simplicity). Self-education if maintaining current job skills. Donations to DGRs. Tax agent fees from last year.', warn: 'Only claim what you can substantiate with receipts. ATO data-matches and audits.'},
+      {h: 'Capital gains', b: 'If you sold shares, crypto, or investment property — these go in the capital gains section. The Capital Gains Tax discount of 50% applies for assets held over 12 months.'},
+      {h: 'Investment property', b: 'Rental income, agent fees, repairs, depreciation, interest. Use the rental schedule. Get a depreciation schedule from a quantity surveyor (one-off fee).'},
+      {h: 'Estimate', b: 'myTax shows your estimated refund or amount payable as you fill it out.'},
+      {h: 'Lodge', b: 'Review carefully. Lodge electronically. Notice of Assessment usually arrives within 2-3 weeks.'},
+      {h: 'If you owe money', b: 'The Notice of Assessment will state the due date (usually 21 November for simple cases). Pay via BPAY, credit/debit card, or set up a payment plan via myGov.'}
+    ]
+  },
+  {
+    id: 'bas',
+    title: 'BAS — BUSINESS ACTIVITY STATEMENT',
+    formNo: 'via ATO online services',
+    desc: 'Quarterly GST + PAYG reporting for small business.',
+    meta: { time: '~30-60 min (with reconciled records)', cost: 'Free via ATO online', deadline: '28 days after end of quarter (longer with BAS agent)' },
+    steps: [
+      {h: 'Before you start', b: 'Reconcile your bank accounts for the period. Reconcile sales and purchases in your accounting software (Xero, MYOB, QuickBooks) OR have manual records totalled.'},
+      {h: 'Sign in to ATO Online', b: 'Via myGov (sole traders) or Business Portal (companies). Find the current BAS in the list — it\'s pre-loaded based on your registration.'},
+      {h: 'G1 Total sales', b: 'Total sales for the period INCLUDING GST. From your accounting records.'},
+      {h: '1A GST on sales', b: 'Usually 10% of G1 if everything you sell is GST-taxable. Your software calculates this automatically. Some sales are GST-free (basic food, exports) — exclude these.'},
+      {h: 'G10/G11 Purchases', b: 'G10 = capital purchases (equipment, vehicles); G11 = non-capital (everyday business expenses). Both include GST.'},
+      {h: '1B GST credits', b: '10% of taxable purchases. Excludes purchases without GST (wages, super, some financial services, residential rent, fees to non-registered suppliers).'},
+      {h: 'W1, W2 PAYG withholding', b: 'Skip if you have no employees. W1 = total gross wages paid in the period; W2 = total PAYG tax withheld from those wages.'},
+      {h: 'T1, T2 PAYG instalment', b: 'Your own income tax estimated payment. ATO usually pre-calculates a T1 amount based on last year\'s return; you can vary it if your income changed substantially.'},
+      {h: 'Net position', b: 'The form totals everything. You\'ll see whether you owe ATO or are owed a refund.', tip: 'Use our <a href="calculators.html">BAS calculator</a> to estimate before you lodge.'},
+      {h: 'Lodge and pay', b: 'Lodge electronically. Pay by BPAY, credit card, or direct debit. Late lodgement attracts penalties — even if you can\'t pay, lodge on time.'},
+      {h: 'If something\'s wrong', b: 'Small errors (under $5,000 GST in most cases) can be corrected in the next BAS. Larger errors require an amendment. Contact ATO early — penalties are usually reduced for self-disclosure.'}
+    ]
+  },
+  {
+    id: 'foi',
+    title: 'FOI REQUEST (FEDERAL)',
+    formNo: 'no standard form; written request',
+    desc: 'Request government documents under the Freedom of Information Act 1982.',
+    meta: { time: '~20-40 min to draft', cost: 'Free for personal information about yourself; charges may apply for other requests', deadline: 'Agency must respond within 30 days of receiving request' },
+    steps: [
+      {h: 'Identify the right agency', b: 'FOI is agency-specific — you apply to the agency that holds the records. If you don\'t know which agency, the Department of the Prime Minister and Cabinet or the OAIC may help direct you.'},
+      {h: 'Describe the documents clearly', b: 'The clearer your request, the better the response. Be specific: type of document, date range, subject, parties involved. Avoid vague language like \"any documents about X\" if you can narrow it.', tip: 'Use our <a href="letters.html">FOI letter template</a> as a starting point.'},
+      {h: 'State you\'re making an FOI request', b: 'In the letter, say: \"I am making this request under the Freedom of Information Act 1982 (Cth).\" This triggers the formal FOI process.'},
+      {h: 'Provide contact details', b: 'Name, address, email, phone. The agency needs to be able to respond.'},
+      {h: 'Send to the agency FOI officer', b: 'Most agencies have a dedicated FOI email address on their website. The agency must acknowledge receipt promptly.'},
+      {h: 'Negotiation', b: 'If the scope is wide or unclear, the agency may contact you to narrow it. Engage with this — it\'s usually a faster path to useful documents.'},
+      {h: 'Charges', b: 'Personal information about yourself is free. Other requests may attract processing charges. The agency must give you a charges estimate before doing the work.'},
+      {h: 'Decision', b: 'Within 30 days (extendable in some cases). You may receive full documents, redacted documents, or a refusal. Refusals must give reasons.'},
+      {h: 'If refused', b: 'You can ask for internal review (agency-level) first. Then external review by the OAIC (Office of the Australian Information Commissioner) — free. Then AAT/Administrative Review Tribunal as a last step.'}
+    ]
+  },
+  {
+    id: 'birth-registration',
+    title: 'BIRTH REGISTRATION',
+    formNo: 'state BDM Birth Registration Statement',
+    desc: 'Legally required registration of a newborn.',
+    meta: { time: '~15-30 min', cost: 'Free if registered in the first weeks; small fee later', deadline: 'Usually within 60 days of birth (varies by state)' },
+    steps: [
+      {h: 'Get the form', b: 'Hospitals usually provide it. If born at home, contact your state\'s BDM office directly (links via [public-records](doc.html?d=public-records) doc).'},
+      {h: 'Both parents\' details', b: 'Full names, dates of birth, places of birth, current addresses. If unmarried, both parents need to consent to being recorded as parents. Single mothers can register alone.'},
+      {h: 'Child\'s name', b: 'First, middle, surname. Surname options: father\'s, mother\'s, hyphenated, double-barrelled. Names can\'t be obscene, official titles, or excessively long (each state has its own rules).'},
+      {h: 'Other children', b: 'Some forms ask about siblings — for accurate vital statistics.'},
+      {h: 'Witness/declaration', b: 'Both parents sign. If you\'re registering after the deadline, declarations about why may be required.'},
+      {h: 'Submit', b: 'Post, drop off at BDM office, or (some states) online.'},
+      {h: 'Birth certificate', b: 'Registration itself is free. Buying a certified copy of the certificate costs $40-$70. You\'ll need certificates for passports, schools, Centrelink claims.'},
+      {h: 'Centrelink, Medicare', b: 'After registration, add the baby to your Medicare card and apply for Parenting Payment, FTB, and Newborn Upfront via myGov.'}
+    ]
+  },
+  {
+    id: 'medicare-claim',
+    title: 'MEDICARE CLAIM (NON-BULK-BILLED)',
+    formNo: 'via myGov, Express Plus, or paper DB-4',
+    desc: 'Claim a rebate after paying a doctor or specialist directly.',
+    meta: { time: '~5-15 min', cost: 'Free', deadline: 'Within 2 years of the service date' },
+    steps: [
+      {h: 'Get the receipt', b: 'You need an official itemised receipt from the provider showing: provider number, item number, amount paid, date of service.'},
+      {h: 'Sign in to myGov', b: '<a href="https://my.gov.au" target="_blank">my.gov.au</a> &rarr; Services &rarr; Medicare &rarr; Make a claim. Or use the Express Plus Medicare app on your phone.'},
+      {h: 'Enter the service', b: 'Date, provider, item number (from receipt), total fee paid.'},
+      {h: 'Upload the receipt', b: 'Take a photo. Make sure all details are readable.'},
+      {h: 'Confirm bank account', b: 'Rebate goes to your nominated bank account, usually within 1-3 business days.'},
+      {h: 'Track the claim', b: 'You can see claim status in myGov or the Medicare app.'},
+      {h: 'Safety Net', b: 'Your out-of-pocket spending accumulates toward the annual Safety Net thresholds. Once triggered, future claims attract a higher rebate. Track via myGov.'}
+    ]
+  },
+  {
+    id: 'will-poa',
+    title: 'WILL + POWER OF ATTORNEY',
+    formNo: 'state-specific; usually with a lawyer',
+    desc: 'Set up your basic estate documents.',
+    meta: { time: '~1-2 hours to think + lawyer time', cost: '$0 (DIY kits) to $400+ (with lawyer); pricier for complex situations', deadline: 'No deadline — but doing it before you need it is the point' },
+    steps: [
+      {h: 'Decide your circumstances', b: 'Simple = under $5M, no business, no overseas assets, straightforward family. Complex = blended family, business interests, special needs dependants, trusts, large super. Complex situations need a lawyer.'},
+      {h: 'Choose executor(s)', b: 'Usually 1-2 people who will administer your estate. Should be trustworthy, organised, and ideally younger than you. Tell them.'},
+      {h: 'Decide beneficiaries and shares', b: 'Who gets what. Be explicit. \"My estate to be divided equally between my children\" or specific amounts/items.'},
+      {h: 'Choose guardians for minor children', b: 'If you have kids under 18. Talk to the proposed guardians first.'},
+      {h: 'Write the will', b: 'Options: state Public Trustee (cheap), online services (LegalVision, NewWill, simple but limited), private solicitor (recommended for anything non-trivial).', warn: 'A handwritten or poorly-drafted will can be challenged or invalidated. The cost of doing it right once is small.'},
+      {h: 'Sign with witnesses', b: 'Must be signed by you in the presence of 2 adult witnesses who are not beneficiaries. They also sign.'},
+      {h: 'Store the original safely', b: 'Public Trustee will hold it free. Or your solicitor. Tell your executor where it is.'},
+      {h: 'Power of Attorney', b: 'Separate document. Lets someone act on your behalf if you can\'t. Enduring POA continues if you lose capacity. State-specific forms — get one when you do the will.'},
+      {h: 'Enduring Guardianship / Advance Health Directive', b: 'For medical and lifestyle decisions if you lose capacity. Often combined with POA in one appointment.'},
+      {h: 'Review every 5 years or after major change', b: 'Marriage usually invalidates old wills in most states. Divorce affects some provisions. Children, deaths, asset changes — review.'}
+    ]
+  },
+  {
+    id: 'ndis-access',
+    title: 'NDIS ACCESS REQUEST',
+    formNo: 'Access Request Form (ARF)',
+    desc: 'Apply for NDIS support.',
+    meta: { time: '~2-4 hours plus medical evidence gathering', cost: 'Free', deadline: 'No deadline; sooner is better' },
+    steps: [
+      {h: 'Check basic eligibility', b: 'Australian citizen, permanent resident, or Protected Special Category Visa holder. Aged under 65 at time of application (over 65 use My Aged Care). Have a permanent and significant disability.'},
+      {h: 'Get treating doctor/specialist evidence', b: 'NDIA needs medical evidence of permanent and significant impact. Your GP, specialist, or other treating practitioner completes the relevant section.', tip: 'List A conditions (e.g. cerebral palsy, intellectual disability, certain genetic conditions) get faster access. Other conditions need more detailed evidence.'},
+      {h: 'Complete the ARF', b: 'Available at <a href="https://www.ndis.gov.au" target="_blank">ndis.gov.au</a>. Identifying info, diagnosis, impact on daily activities, current supports, history.'},
+      {h: 'Submit', b: 'Email, post, or call NDIS (1800 800 110) to lodge.'},
+      {h: 'NDIA decision', b: 'Within 21 days of having all required information. Either: access granted (proceed to planning); access not granted with reasons; or request for more information.'},
+      {h: 'If access granted — planning meeting', b: 'NDIA Planner or LAC contacts you to discuss goals, needs, supports. Prepare: think about your goals, what supports you need, who provides them.'},
+      {h: 'Plan approved', b: 'You receive your first plan with budgets for specific support categories. Plan lasts 12 months typically; review cycle.'},
+      {h: 'If access not granted', b: 'You can request an internal review within 3 months. Then external review at the Administrative Review Tribunal. NDIS appeal rates are higher than many other government processes — appeals often succeed.'}
+    ]
+  },
+  {
+    id: 'tenancy-bond',
+    title: 'TENANCY BOND CLAIM',
+    formNo: 'state-specific Bond Claim Form',
+    desc: 'Get your bond back at end of tenancy.',
+    meta: { time: '~15-30 min', cost: 'Free', deadline: 'Usually 14 days after lease ends (varies by state)' },
+    steps: [
+      {h: 'Final inspection', b: 'Arrange a final property condition inspection with the landlord/agent. Bring your copy of the entry condition report. Take photos of everything before you hand back keys.'},
+      {h: 'Clean to entry condition', b: 'You\'re not required to leave it cleaner than when you moved in. Compare to entry condition report. Document with photos.'},
+      {h: 'Hand back keys', b: 'Get a receipt or signed acknowledgment of return.'},
+      {h: 'Get the bond claim form', b: 'NSW: NSW Fair Trading. VIC: Residential Tenancies Bond Authority (RTBA). QLD: RTA. WA: Bond Administrator. SA: Consumer and Business Services. TAS: MyBond. NT: Department of Trade, Business and Asset Development.'},
+      {h: 'Fill in tenant details', b: 'Names of all tenants on the lease. Bank account for refund.'},
+      {h: 'State refund split', b: 'If you and the landlord agree on the refund (e.g., full amount), tick that. If you disagree, you can lodge a partial claim or dispute through the relevant tribunal.'},
+      {h: 'Sign and submit', b: 'Most states have online portals now. Refund usually processed within 5-14 business days if uncontested.'},
+      {h: 'If landlord disputes', b: 'They must lodge a claim against your bond with evidence (photos, quotes for repairs, cleaning invoices). You can dispute their claim at the state tenancy tribunal (NCAT, VCAT, QCAT etc.). Free or low-cost.', tip: 'Tenants\' advocacy services exist in every state — free advice. See <a href="postcode.html">postcode lookup</a> for your local service.'}
+    ]
+  },
+  {
+    id: 'afca-complaint',
+    title: 'AFCA FINANCIAL COMPLAINT',
+    formNo: 'online via AFCA portal',
+    desc: 'Complain about a bank, insurer, super fund, or financial firm.',
+    meta: { time: '~30-60 min', cost: 'Free for consumers', deadline: 'Most matters within 6 years of the event' },
+    steps: [
+      {h: 'Internal Dispute Resolution first', b: 'Complain to the firm directly first. They have 30 days to respond (45 for super complex matters). AFCA generally requires this before it will accept your complaint.'},
+      {h: 'Sign in to AFCA portal', b: '<a href="https://www.afca.org.au" target="_blank">afca.org.au</a> &rarr; Make a complaint &rarr; Get started. Create an account if needed.'},
+      {h: 'Identify the firm', b: 'Search by name. AFCA covers most banks, insurers, super funds, financial advisers, credit providers, debt collectors.'},
+      {h: 'Describe what happened', b: 'Plain English. Dates, amounts, what was promised vs what happened. Use our <a href="letters.html">AFCA letter template</a> structure.'},
+      {h: 'Upload evidence', b: 'Contracts, emails, statements, the firm\'s IDR response. The more documented, the stronger your case.'},
+      {h: 'State what outcome you want', b: 'Refund? Loan restructure? Insurance claim paid? Apology? Compensation for stress? Be specific.'},
+      {h: 'Submit', b: 'You get a case reference. AFCA contacts the firm within days.'},
+      {h: 'AFCA process', b: 'Negotiation first. Then conciliation. Then formal determination. Most matters resolve through conciliation. AFCA determinations are binding on the firm if you accept them.'},
+      {h: 'If unhappy with outcome', b: 'You\'re not bound — you can still go to court. But the firm is bound if you accept AFCA\'s determination.'}
+    ]
+  }
+];
+
+const pick = document.getElementById('fw-pick');
+const panels = document.getElementById('fw-panels');
+
+FORMS.forEach((f, i) => {
+  const card = document.createElement('button');
+  card.className = 'fw-card' + (i === 0 ? ' active' : '');
+  card.dataset.id = f.id;
+  card.innerHTML = `<h3>${f.title}</h3><p>${f.desc}</p><span class="form-no">${f.formNo}</span>`;
+  pick.appendChild(card);
+
+  const panel = document.createElement('div');
+  panel.className = 'fw-panel' + (i === 0 ? ' active' : '');
+  panel.id = 'fwp-' + f.id;
+  const steps = f.steps.map((s, j) => `
+    <div class="fw-step">
+      <div class="fw-step-num">${String(j + 1).padStart(2, '0')}</div>
+      <div class="fw-step-body">
+        <strong>${s.h}</strong>${s.b}
+        ${s.tip ? '<span class="tip">' + s.tip + '</span>' : ''}
+        ${s.warn ? '<span class="warn">' + s.warn + '</span>' : ''}
+      </div>
+    </div>
+  `).join('');
+  panel.innerHTML = `
+    <h2>${f.title}</h2>
+    <div class="form-meta">${f.desc} &middot; ${f.formNo}</div>
+    ${steps}
+    <div class="fw-meta-row">
+      <span><strong>Time</strong>${f.meta.time}</span>
+      <span><strong>Cost</strong>${f.meta.cost}</span>
+      <span><strong>Deadline</strong>${f.meta.deadline}</span>
+    </div>
+  `;
+  panels.appendChild(panel);
+});
+
+document.querySelectorAll('.fw-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.fw-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.fw-panel').forEach(p => p.classList.remove('active'));
+    card.classList.add('active');
+    document.getElementById('fwp-' + card.dataset.id).classList.add('active');
+    window.scrollTo({top: panels.offsetTop - 20, behavior: 'smooth'});
+  });
+});
+</script>
+</body>
+</html>

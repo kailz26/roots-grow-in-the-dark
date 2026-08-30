@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "title": "Where this site has helped",
+    "description": "Short, real stories from people who used Roots Grow in the Dark to navigate something hard. Anonymous unless they asked otherwise. Approved by the host before publishing.",
+    "how_to_add": "Edit this file and add a new object to the 'stories' array. Rebuild and redeploy. (When site has volume, move to Supabase via stories table.)"
+  },
+  "stories": [
+    {
+      "name": "Anonymous",
+      "state": "WA",
+      "date": "2026-06",
+      "story": "Found the right ombudsman in under ten minutes. The bank had been ignoring me for weeks. AFCA picked it up the next day."
+    },
+    {
+      "name": "Anonymous",
+      "state": "NSW",
+      "date": "2026-05",
+      "story": "Sorted my Centrelink appeal using the letter template. I cried when it worked."
+    },
+    {
+      "name": "Maree",
+      "state": "QLD",
+      "date": "2026-04",
+      "story": "The PFAS doc told me what my GP would not. I drove forty minutes to a clinic that actually understood. I was not crazy after all."
+    }
+  ]
+}

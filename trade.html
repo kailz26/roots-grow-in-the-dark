@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse listings - Roots Grow in the Dark</title>
+<meta name="description" content="Skills, hours, tools, food, help — being swapped between Australians.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tr-wrap { max-width: 1180px; margin: 36px auto; padding: 0 24px; }
+  .tr-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 18px; margin-bottom: 28px; }
+  .tr-title-block { }
+  .tr-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 6px; }
+  .tr-title { font-family: 'Cinzel', serif; font-size: 26px; letter-spacing: 3px; color: var(--ink); margin: 0; font-weight: 500; }
+  .tr-sub { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-mute); margin-top: 6px; font-style: italic; }
+  .tr-post-btn { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 11px 22px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; text-decoration: none; border-radius: 2px; }
+  .tr-post-btn:hover { background: rgba(201, 169, 97, 0.08); }
+  .tr-filters { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 20px; background: rgba(15, 13, 11, 0.4); border: 1px solid var(--gold-soft); border-radius: 3px; margin-bottom: 22px; }
+  .tr-filter-group { display: flex; align-items: center; gap: 8px; }
+  .tr-filter-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); }
+  .tr-filter-pill { padding: 6px 14px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-soft); background: transparent; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; transition: all 0.15s; position: relative; }
+  .tr-filter-pill:hover { border-color: var(--gold-soft); color: var(--ink); }
+  .tr-filter-pill.active { color: var(--gold); border-color: var(--gold); background: rgba(201, 169, 97, 0.06); }
+  .tr-filter-pill[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute; left: 50%; bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+    background: #0a0908; color: var(--ink); border: 1px solid var(--gold-soft);
+    padding: 8px 12px; border-radius: 3px;
+    font-family: 'Cormorant Garamond', serif; font-size: 14px; font-style: italic;
+    letter-spacing: 0; text-transform: none; line-height: 1.4;
+    white-space: normal; width: max-content; max-width: 240px;
+    pointer-events: none; z-index: 100;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.6);
+  }
+  .tr-filter-pill[data-tooltip]:hover::before {
+    content: ''; position: absolute; left: 50%; bottom: calc(100% + 2px);
+    transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: var(--gold-soft);
+    z-index: 100;
+  }
+  .tr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .tr-card { padding: 22px 24px; background: var(--bg-card); border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; min-height: 220px; }
+  .tr-card:hover { border-color: var(--gold-soft); background: var(--bg-card-hover); }
+  .tr-card.sensitive { border-left: 3px solid var(--oxblood-bright); }
+  .tr-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .tr-card-cat { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: var(--gold); }
+  .tr-card-loc { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: var(--ink-mute); }
+  .tr-card-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--ink); margin: 0 0 14px; line-height: 1.35; font-weight: 500; }
+  .tr-card-pair { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .tr-card-pair > div { margin-bottom: 8px; }
+  .tr-card-pair strong { color: var(--gold-soft); font-weight: 500; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Cinzel', serif; display: block; margin-bottom: 2px; }
+  .tr-card-single { padding: 10px 12px; border-left: 2px solid var(--gold-soft); background: rgba(201,169,97,0.04); border-radius: 2px; }
+  .tr-card-badge { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold); margin-bottom: 6px; display: block; }
+  .tr-card-badge-seek { color: #d4a878; }
+  .tr-card-body { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .tr-card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(138, 122, 92, 0.18); display: flex; justify-content: space-between; align-items: center; }
+  .tr-card-by { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); font-style: italic; }
+  .tr-card-when { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: var(--ink-mute); }
+  .tr-status-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; }
+  .tr-status-open { color: var(--gold); border: 1px solid var(--gold-soft); }
+  .tr-status-in_progress { color: var(--ink-soft); border: 1px solid var(--ink-mute); }
+  .tr-status-awaiting_confirmation { color: #c9a961; border: 1px solid #c9a961; }
+  .tr-status-complete { color: var(--ink-mute); border: 1px solid var(--rule); opacity: 0.7; }
+  .tr-loading { text-align: center; padding: 80px 0; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .tr-empty { text-align: center; padding: 80px 30px; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; line-height: 1.7; }
+  .tr-empty a { color: var(--gold); }
+  .tr-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .tr-back:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <div class="tr-wrap">
+    <a href="community.html" class="tr-back">← BACK TO COMMUNITY</a>
+
+    <div class="tr-head">
+      <div class="tr-title-block">
+        <div class="tr-eyebrow">COMMUNITY TRADE</div>
+        <h1 class="tr-title">CURRENT LISTINGS</h1>
+        <div class="tr-sub">Skills. Hours. Tools. Food. Help.</div>
+      </div>
+      <a href="listing-new.html" class="tr-post-btn">POST A LISTING</a>
+    </div>
+
+    <nav style="display:flex; flex-wrap:wrap; gap:10px; margin: 8px 0 26px; padding:14px 16px; background:rgba(15,13,11,0.5); border:1px solid var(--gold-soft); border-radius:3px; align-items:center;">
+      <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-right:6px;">ALSO IN COMMUNITY:</span>
+      <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--gold); border:1px solid var(--gold); padding:6px 12px; border-radius:2px; background:rgba(201,169,97,0.10); cursor:default;">COMMUNITY TRADE</span>
+      <a href="directory.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">BUSINESS DIRECTORY</a>
+      <a href="producers.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">LOCAL PRODUCERS &amp; FARMERS</a>
+      <a href="events.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY EVENTS</a>
+      <a href="vetting-framework.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">VETTING</a>
+    </nav>
+
+    <!-- Kayla 2026-06-30 Phase 1: search + radius + sort. Fixes the
+         "state is too big" problem (Port Hedland vs Perth) by adding
+         a proper radius filter around the user's home postcode. -->
+    <div class="tr-filters" style="flex-direction:column; align-items:stretch; gap:14px;">
+      <div class="tr-filter-group" style="width:100%; gap:10px;">
+        <input id="tr-search" type="search" placeholder="Search listings — keywords, categories, suburbs..." style="flex:1; padding:8px 12px; background:transparent; border:1px solid var(--gold-soft); border-radius:2px; color:var(--ink); font-family:'Cormorant Garamond',serif; font-size:15px;">
+        <select id="tr-sort" style="padding:7px 10px; background:rgba(15,13,11,0.6); border:1px solid var(--gold-soft); border-radius:2px; color:var(--ink-soft); font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px;">
+          <option value="newest">SORT: NEWEST</option>
+          <option value="closest">SORT: CLOSEST</option>
+          <option value="expiring">SORT: EXPIRING SOON</option>
+        </select>
+      </div>
+      <div class="tr-filter-group" id="tr-posttype-filters">
+        <span class="tr-filter-label">SHOW:</span>
+        <button class="tr-filter-pill active" data-filter="postType" data-value="all" title="All post types">EVERYTHING</button>
+        <button class="tr-filter-pill" data-filter="postType" data-value="offering" title="People giving away something without expecting anything back">↗ PEOPLE OFFERING</button>
+        <button class="tr-filter-pill" data-filter="postType" data-value="seeking" title="People asking for something they need">↙ PEOPLE ASKING</button>
+        <button class="tr-filter-pill" data-filter="postType" data-value="swap" title="Two-way trades">↔ SWAPS</button>
+      </div>
+      <div class="tr-filter-group" id="tr-radius-filters" style="display:none;">
+        <span class="tr-filter-label">NEAR ME:</span>
+        <button class="tr-filter-pill" data-filter="radius" data-value="10">10 KM</button>
+        <button class="tr-filter-pill" data-filter="radius" data-value="25">25 KM</button>
+        <button class="tr-filter-pill active" data-filter="radius" data-value="50">50 KM</button>
+        <button class="tr-filter-pill" data-filter="radius" data-value="100">100 KM</button>
+        <button class="tr-filter-pill" data-filter="radius" data-value="all">STATEWIDE</button>
+        <span id="tr-radius-hint" style="font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--ink-mute); font-style:italic; margin-left:8px;"></span>
+      </div>
+      <div class="tr-filter-group" id="tr-no-postcode-hint" style="display:none; font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--ink-mute); font-style:italic;">
+        Set your home postcode in <a href="member-dashboard.html" style="color:var(--gold);">your profile</a> to filter by distance.
+      </div>
+      <div class="tr-filter-group" id="tr-cat-filters">
+        <span class="tr-filter-label">CATEGORY:</span>
+        <button class="tr-filter-pill active" data-filter="category" data-value="all" data-tooltip="Show every listing — no category filter." title="Show every listing — no category filter.">ALL</button>
+      </div>
+      <div class="tr-filter-group" id="tr-state-filters">
+        <span class="tr-filter-label">STATE:</span>
+        <button class="tr-filter-pill active" data-filter="state" data-value="all" data-tooltip="Listings from anywhere in Australia." title="Listings from anywhere in Australia.">ALL</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="ACT" data-tooltip="Australian Capital Territory" title="Australian Capital Territory">ACT</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="NSW" data-tooltip="New South Wales" title="New South Wales">NSW</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="NT" data-tooltip="Northern Territory" title="Northern Territory">NT</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="QLD" data-tooltip="Queensland" title="Queensland">QLD</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="SA" data-tooltip="South Australia" title="South Australia">SA</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="TAS" data-tooltip="Tasmania" title="Tasmania">TAS</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="VIC" data-tooltip="Victoria" title="Victoria">VIC</button>
+        <button class="tr-filter-pill" data-filter="state" data-value="WA" data-tooltip="Western Australia" title="Western Australia">WA</button>
+      </div>
+    </div>
+
+    <div id="tr-grid" class="tr-grid"></div>
+    <div id="tr-loading" class="tr-loading">Loading listings…</div>
+    <div id="tr-empty" class="tr-empty" style="display: none;">
+      No listings match yet. <a href="listing-new.html">Be the first to post →</a>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+
+  const cfg = window.RGITD_CONFIG;
+  const grid = document.getElementById('tr-grid');
+  const loading = document.getElementById('tr-loading');
+  const empty = document.getElementById('tr-empty');
+
+  let listings = [];
+  let categories = [];
+  let filters = { postType: 'all', category: 'all', state: 'all', radius: 50, search: '', sort: 'newest' };
+  // User's home coordinates, loaded from their profile if signed in.
+  // If null, radius filter is hidden.
+  let userHome = { lat: null, lng: null, postcode: null, suburb: null };
+
+  function escape(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  // Haversine distance in km between two lat/lng points.
+  function distKm(lat1, lng1, lat2, lng2) {
+    if (lat1 == null || lng1 == null || lat2 == null || lng2 == null) return null;
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 +
+              Math.cos(lat1 * Math.PI/180) * Math.cos(lat2 * Math.PI/180) *
+              Math.sin(dLng/2)**2;
+    return R * 2 * Math.asin(Math.sqrt(a));
+  }
+
+  function timeAgo(iso) {
+    if (!iso) return '';
+    const sec = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+    if (sec < 60) return 'JUST NOW';
+    if (sec < 3600) return Math.floor(sec / 60) + 'M AGO';
+    if (sec < 86400) return Math.floor(sec / 3600) + 'H AGO';
+    if (sec < 604800) return Math.floor(sec / 86400) + 'D AGO';
+    return new Date(iso).toLocaleDateString('en-AU', { month: 'short', day: 'numeric' }).toUpperCase();
+  }
+
+  function renderCardBody(l) {
+    const pt = l.post_type || 'swap';
+    if (pt === 'offering') {
+      return `<div class="tr-card-pair tr-card-single">
+        <div class="tr-card-badge tr-card-badge-offer">↗ OFFERING</div>
+        <div class="tr-card-body">${escape(l.i_offer)}</div>
+      </div>`;
+    }
+    if (pt === 'seeking') {
+      return `<div class="tr-card-pair tr-card-single">
+        <div class="tr-card-badge tr-card-badge-seek">↙ LOOKING FOR</div>
+        <div class="tr-card-body">${escape(l.i_want)}</div>
+      </div>`;
+    }
+    // swap (default)
+    return `<div class="tr-card-pair">
+      <div><strong>Offering</strong>${escape(l.i_offer)}</div>
+      <div><strong>Looking for</strong>${escape(l.i_want)}</div>
+    </div>`;
+  }
+
+  function render() {
+    const q = (filters.search || '').trim().toLowerCase();
+    // Compute distance per listing (if user has home coords)
+    const withDist = listings.map(l => {
+      const d = distKm(userHome.lat, userHome.lng, l.latitude, l.longitude);
+      return { ...l, _dist: d };
+    });
+
+    let filtered = withDist.filter(l => {
+      // Post type
+      if (filters.postType && filters.postType !== 'all' && (l.post_type || 'swap') !== filters.postType) return false;
+      // Category
+      if (filters.category !== 'all' && l.category !== filters.category) return false;
+      // State
+      if (filters.state !== 'all' && l.state !== filters.state) return false;
+      // Radius (only applies if user has home coords and listing has coords)
+      if (filters.radius !== 'all' && userHome.lat != null && l._dist != null) {
+        if (l._dist > filters.radius) return false;
+      }
+      // Search
+      if (q) {
+        const hay = ((l.title || '') + ' ' + (l.i_offer || '') + ' ' + (l.i_want || '') + ' ' +
+                     (l.category || '') + ' ' + (l.suburb || '') + ' ' + (l.state || '')).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    // Sort
+    if (filters.sort === 'closest' && userHome.lat != null) {
+      filtered.sort((a, b) => (a._dist == null ? 1e9 : a._dist) - (b._dist == null ? 1e9 : b._dist));
+    } else if (filters.sort === 'expiring') {
+      filtered.sort((a, b) => {
+        const ax = a.expires_at ? new Date(a.expires_at).getTime() : 8e15;
+        const bx = b.expires_at ? new Date(b.expires_at).getTime() : 8e15;
+        return ax - bx;
+      });
+    } else {
+      // newest
+      filtered.sort((a, b) => new Date(b.last_activity_at) - new Date(a.last_activity_at));
+    }
+
+    if (!filtered.length) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    grid.innerHTML = filtered.map(l => {
+      const cat = categories.find(c => c.slug === l.category);
+      const catLabel = cat ? cat.label : (l.category || '');
+      const sensClass = (l.sensitive || (cat && cat.is_sensitive)) ? ' sensitive' : '';
+      const statusKey = l.status === 'open' ? 'open' : l.status;
+      const distBadge = (l._dist != null)
+        ? `<span class="tr-card-dist" style="color:var(--gold); font-size:11px; letter-spacing:1px; margin-left:6px;">${Math.round(l._dist)} KM</span>`
+        : '';
+      const loc = [l.suburb, l.state].filter(Boolean).join(' · ');
+      return `
+        <a class="tr-card${sensClass}" href="listing.html?id=${escape(l.id)}">
+          <div class="tr-card-top">
+            <span class="tr-card-cat">${escape(catLabel)}</span>
+            <span class="tr-card-loc">${escape(loc)}${distBadge}</span>
+          </div>
+          <h3 class="tr-card-title">${escape(l.title)}</h3>
+          ${renderCardBody(l)}
+          <div class="tr-card-foot">
+            <span class="tr-card-by">by ${escape(l.owner_name || 'a member')}</span>
+            <span class="tr-card-when"><span class="tr-status-tag tr-status-${statusKey}">${escape(statusKey.replace(/_/g, ' '))}</span> · ${timeAgo(l.last_activity_at)}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  // Fallback tooltips for the standard categories. If the DB row has a description
+  // we use that instead; this map covers the case where the DB column is empty.
+  const CATEGORY_TOOLTIPS = {
+    'skill-swaps':       'Teaching, mentoring, knowledge exchange. Skills offered in return for skills.',
+    'tool-library':      'Lend or borrow tools, equipment, machinery. Saves money and storage.',
+    'food-growing':      'Seeds, seedlings, produce swaps, gardening help, preserving knowledge.',
+    'community-action':  'Organising, campaigns, advocacy, working bees, mutual aid projects.',
+    'emergency-support': 'Urgent help — rent, food, transport, crisis assistance, lifts to appointments.',
+    'citizens-companion':'Help navigating Centrelink, court forms, FOI requests, official letters, complaints.',
+  };
+
+  function buildCategoryFilters() {
+    const wrap = document.getElementById('tr-cat-filters');
+    categories.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'tr-filter-pill';
+      b.dataset.filter = 'category';
+      b.dataset.value = c.slug;
+      b.textContent = c.label.toUpperCase();
+      const tip = c.description || CATEGORY_TOOLTIPS[c.slug] || c.label;
+      b.setAttribute('data-tooltip', tip);
+      b.setAttribute('title', tip);
+      wrap.appendChild(b);
+    });
+  }
+
+  document.body.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tr-filter-pill');
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    let v = btn.dataset.value;
+    // Radius values come from data-value as strings; keep 'all' as string, numbers as numbers
+    if (f === 'radius' && v !== 'all') v = parseInt(v, 10);
+    filters[f] = v;
+    document.querySelectorAll(`.tr-filter-pill[data-filter="${f}"]`).forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+
+  // Search input (debounced-ish via input event)
+  document.getElementById('tr-search').addEventListener('input', (e) => {
+    filters.search = e.target.value;
+    render();
+  });
+
+  // Sort dropdown
+  document.getElementById('tr-sort').addEventListener('change', (e) => {
+    filters.sort = e.target.value;
+    render();
+  });
+
+  // If user is signed in and has a home postcode saved in profile, load
+  // their lat/lng so radius filter and distance display can work.
+  async function loadUserHome(sb) {
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) {
+        // Signed out — hide radius filter, show hint
+        document.getElementById('tr-radius-filters').style.display = 'none';
+        document.getElementById('tr-no-postcode-hint').style.display = 'flex';
+        return;
+      }
+      const { data: profile } = await sb.from('profiles')
+        .select('postcode, suburb, latitude, longitude, preferred_radius_km')
+        .eq('id', user.id).maybeSingle();
+      if (profile && profile.latitude != null && profile.longitude != null) {
+        userHome = {
+          lat: Number(profile.latitude),
+          lng: Number(profile.longitude),
+          postcode: profile.postcode,
+          suburb: profile.suburb
+        };
+        // Show radius filter, hide the "set postcode" hint
+        document.getElementById('tr-radius-filters').style.display = 'flex';
+        document.getElementById('tr-no-postcode-hint').style.display = 'none';
+        const hint = document.getElementById('tr-radius-hint');
+        if (hint) hint.textContent = `from ${profile.suburb || profile.postcode || 'your home'}`;
+        // Apply user's preferred radius as default
+        if (profile.preferred_radius_km) {
+          filters.radius = profile.preferred_radius_km;
+          document.querySelectorAll('.tr-filter-pill[data-filter="radius"]').forEach(p => {
+            p.classList.toggle('active', String(p.dataset.value) === String(profile.preferred_radius_km));
+          });
+        }
+      } else {
+        // Signed in but no postcode — show the hint
+        document.getElementById('tr-radius-filters').style.display = 'none';
+        document.getElementById('tr-no-postcode-hint').style.display = 'flex';
+      }
+    } catch (e) {
+      console.warn('loadUserHome failed:', e);
+    }
+  }
+
+  async function load() {
+    if (!cfg.IS_LIVE) {
+      loading.textContent = 'Backend is being wired up. Once it is, listings will appear here.';
+      return;
+    }
+    try {
+      const sb = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+      // Load user's home coords in parallel with categories + listings.
+      // Failure here isn't fatal — page still works without radius filter.
+      await loadUserHome(sb).catch(() => {});
+      const [catRes, listRes] = await Promise.all([
+        sb.from('listing_categories').select('*').order('sort_order'),
+        sb.from('listings_public').select('*').order('last_activity_at', { ascending: false }).limit(200)
+      ]);
+      categories = catRes.data || [];
+      listings = listRes.data || [];
+      buildCategoryFilters();
+      loading.style.display = 'none';
+      render();
+    } catch (err) {
+      console.error(err);
+      loading.textContent = 'Could not load listings. Refresh to try again.';
+    }
+  }
+
+  load();
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

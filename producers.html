@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Farmers and Producers - Roots Grow in the Dark</title>
+<meta name="description" content="Australian-owned, locally operated farmers and producers — eggs, meat, vegetables, fruit, honey, dairy. Submitted by the community, no paid placement.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .pr-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 22px 80px; }
+  .pr-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .pr-back:hover { color: var(--ink); }
+
+  .pr-top { text-align: center; margin-bottom: 30px; }
+  .pr-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .pr-h1 { font-family: 'Cinzel', serif; font-size: 32px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .pr-intro { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink-mute); line-height: 1.55; max-width: 650px; margin: 0 auto; font-style: italic; }
+
+  .pr-promise {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 26px 0;
+  }
+  @media (min-width: 700px) { .pr-promise { grid-template-columns: 1fr 1fr 1fr; } }
+  .pr-promise-card {
+    padding: 16px 18px;
+    background: rgba(15,13,11,0.4);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .pr-promise-card h3 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--gold); margin: 0 0 8px; font-weight: 500; }
+  .pr-promise-card p { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0; }
+
+  .pr-controls {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 28px 0 22px;
+    padding: 16px 18px;
+    background: rgba(15,13,11,0.5);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .pr-controls input, .pr-controls select {
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    padding: 9px 12px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    flex: 1 1 180px;
+    box-sizing: border-box;
+  }
+  .pr-controls input:focus, .pr-controls select:focus { outline: none; border-color: var(--gold); }
+
+  .pr-category { margin-top: 32px; }
+  .pr-category h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin: 0 0 8px;
+    font-weight: 500;
+  }
+  .pr-category-desc { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-style: italic; color: var(--ink-mute); margin: 0 0 14px; }
+
+  .pr-listings { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 700px) { .pr-listings { grid-template-columns: 1fr 1fr; } }
+
+  .pr-producer {
+    padding: 18px 20px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    transition: border-color 0.15s;
+  }
+  .pr-producer:hover { border-color: var(--gold); }
+  .pr-producer h3 { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 1.5px; color: var(--ink); margin: 0 0 6px; font-weight: 500; }
+  .pr-producer .where { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--gold); margin: 0 0 8px; letter-spacing: 1px; }
+  .pr-producer .what { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 10px; }
+  .pr-producer .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .pr-producer .tag { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1px; color: var(--ink-mute); padding: 3px 8px; background: rgba(0,0,0,0.2); border: 1px solid var(--rule); border-radius: 2px; }
+  .pr-producer .tag.vetting-submitted { color: var(--ink-mute); border-color: var(--rule); }
+  .pr-producer .tag.vetting-verified { color: var(--gold); border-color: var(--gold-soft); background: rgba(201, 169, 97, 0.06); }
+  .pr-producer .tag.vetting-vetted-plus { color: #b9d987; border-color: #5a7a3a; background: rgba(90, 122, 58, 0.08); }
+  .pr-producer .contact { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(138, 122, 92, 0.25); }
+  .pr-producer .contact a { color: var(--gold); }
+
+  .pr-empty {
+    padding: 22px 24px;
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    grid-column: 1 / -1;
+  }
+  .pr-empty a { color: var(--gold); }
+
+  .pr-submit {
+    margin-top: 50px;
+    padding: 28px 30px;
+    background: rgba(92, 26, 26, 0.10);
+    border-left: 3px solid var(--oxblood-bright);
+    border-radius: 2px;
+    text-align: center;
+  }
+  .pr-submit h2 { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 3px; color: var(--gold); margin: 0 0 14px; font-weight: 500; }
+  .pr-submit p { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 14px; }
+  .pr-submit a.btn {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    margin: 6px;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .pr-submit a.btn:hover { background: rgba(201, 169, 97, 0.08); }
+
+  .pr-vetting-note {
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: rgba(0,0,0,0.25);
+    border-left: 3px solid var(--gold-soft);
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--ink-mute);
+    line-height: 1.6;
+  }
+  .pr-vetting-note strong { color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="pr-wrap">
+
+  <a href="community.html" style="display:inline-block; margin-bottom:20px; font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; color:var(--ink-mute); text-decoration:none;">&larr; BACK TO COMMUNITY</a>
+
+  <div class="pr-top">
+    <div class="pr-eyebrow">LOCAL FARMERS &amp; PRODUCERS</div>
+    <h1 class="pr-h1">Where your food can come from</h1>
+    <p class="pr-intro">
+      Australian-owned, locally operated farmers and small food producers.
+      Submitted by the community. No paid placement. The list grows as people send in producers they vouch for.
+    </p>
+  </div>
+
+    <nav style="display:flex; flex-wrap:wrap; gap:10px; margin: 8px 0 26px; padding:14px 16px; background:rgba(15,13,11,0.5); border:1px solid var(--gold-soft); border-radius:3px; align-items:center;">
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-right:6px;">ALSO IN COMMUNITY:</span>
+    <a href="trade.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY TRADE</a>
+    <a href="directory.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">BUSINESS DIRECTORY</a>
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--gold); border:1px solid var(--gold); padding:6px 12px; border-radius:2px; background:rgba(201,169,97,0.10); cursor:default;">LOCAL PRODUCERS & FARMERS</span>
+    <a href="events.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY EVENTS</a>
+    <a href="vetting-framework.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">VETTING</a>
+    </nav>
+
+
+  <div class="pr-promise">
+    <div class="pr-promise-card">
+      <h3>AUSTRALIAN-OWNED</h3>
+      <p>Producers owned and operated by Australian residents. Verified before listing wherever possible.</p>
+    </div>
+    <div class="pr-promise-card">
+      <h3>NO PAID PLACEMENT</h3>
+      <p>We don't sell ranking. Listings are alphabetical within category and added as submissions come in.</p>
+    </div>
+    <div class="pr-promise-card">
+      <h3>YOU VOUCH, WE CHECK</h3>
+      <p>Most listings start from a member submission. We verify website, ownership, ABN where applicable.</p>
+    </div>
+  </div>
+
+  <div class="pr-controls">
+    <input type="search" id="pr-q" placeholder="Search by name, suburb, or tag">
+    <select id="pr-state">
+      <option value="">All states</option>
+      <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option>
+      <option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
+    </select>
+    <select id="pr-cat">
+      <option value="">All categories</option>
+    </select>
+  </div>
+
+  <div id="pr-content"></div>
+
+  <div class="pr-vetting-note">
+    <strong>Vetting status:</strong>
+    <span style="color:var(--ink-mute);">SUBMITTED</span> = community-submitted, awaiting full check.
+    <span style="color:var(--gold);">VERIFIED</span> = ABN active, Australian ownership confirmed, website live.
+    <span style="color:#b9d987;">VETTED+</span> = verified plus checked ethical/regenerative claims.
+  </div>
+
+  <div class="pr-submit">
+    <h2>KNOW A LOCAL PRODUCER WORTH ADDING?</h2>
+    <p>The directory is community-built. Send us the name, website, state, and what they produce. We verify and add them, usually within two weeks.</p>
+    <p style="font-size: 14px; color: var(--ink-mute);">Producers must be Australian-owned and locally operated. No commercial multi-nationals.</p>
+    <a href="mailto:hello@rootsgrowinthedark.org?subject=Producer%20Submission" class="btn">SUBMIT A PRODUCER</a>
+    <a href="vetting-framework.html" class="btn">SEE OUR VETTING</a>
+  </div>
+
+</div>
+
+<script src="safety.js"></script>
+<script>
+(async function(){
+  let data;
+  try {
+    data = await (await fetch('content/producers.json')).json();
+  } catch (err) {
+    document.getElementById('pr-content').innerHTML = '<p style="text-align:center;color:var(--ink-mute);font-family:Cormorant Garamond,serif;padding:40px 0;">Could not load directory. Try refreshing.</p>';
+    return;
+  }
+
+  const catSelect = document.getElementById('pr-cat');
+  data.categories.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.slug; opt.textContent = c.label;
+    catSelect.appendChild(opt);
+  });
+
+  function render() {
+    const q = document.getElementById('pr-q').value.toLowerCase().trim();
+    const stateF = document.getElementById('pr-state').value;
+    const catF = catSelect.value;
+    const root = document.getElementById('pr-content');
+    root.innerHTML = '';
+
+    const cats = catF ? data.categories.filter(c => c.slug === catF) : data.categories;
+
+    cats.forEach(cat => {
+      const listings = (data.producers || [])
+        .filter(p => p.category === cat.slug)
+        .filter(p => !stateF || p.state === stateF)
+        .filter(p => !q || (p.name + ' ' + (p.tags||[]).join(' ') + ' ' + (p.suburb || '') + ' ' + (p.what || '')).toLowerCase().includes(q))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      const section = document.createElement('section');
+      section.className = 'pr-category';
+      section.innerHTML = `
+        <h2>${cat.label}</h2>
+        <p class="pr-category-desc">${cat.description}</p>
+        <div class="pr-listings" id="cat-${cat.slug}"></div>
+      `;
+      const grid = section.querySelector('#cat-' + cat.slug);
+
+      if (!listings.length) {
+        grid.innerHTML = `<div class="pr-empty">No producers here yet. <a href="mailto:hello@rootsgrowinthedark.org?subject=Producer%20Submission%20-%20${encodeURIComponent(cat.label)}">Send us a ${cat.label.toLowerCase()} producer to add &rarr;</a></div>`;
+      } else {
+        listings.forEach(p => {
+          const tags = (p.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+          const vettingTag = p.vetting_status ? `<span class="tag vetting-${p.vetting_status}">${p.vetting_status.toUpperCase().replace(/-/g, ' ')}</span>` : '';
+          const contact = [
+            p.website ? `<a href="${p.website}" target="_blank" rel="noopener">Website &rarr;</a>` : '',
+            p.phone ? `<a href="tel:${p.phone}">${p.phone}</a>` : '',
+            p.email ? `<a href="mailto:${p.email}">${p.email}</a>` : ''
+          ].filter(Boolean).join(' &middot; ');
+          const card = document.createElement('article');
+          card.className = 'pr-producer';
+          card.innerHTML = `
+            <h3>${p.name}</h3>
+            <div class="where">${p.suburb}${p.suburb ? ', ' : ''}${p.state}</div>
+            <p class="what">${p.what}</p>
+            <div class="tags">${vettingTag}${tags}</div>
+            ${contact ? `<div class="contact">${contact}</div>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+      }
+      root.appendChild(section);
+    });
+  }
+
+  document.getElementById('pr-q').addEventListener('input', render);
+  document.getElementById('pr-state').addEventListener('change', render);
+  catSelect.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

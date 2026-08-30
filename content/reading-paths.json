@@ -1,0 +1,144 @@
+{
+  "_meta": {
+    "title": "Curated Reading Paths",
+    "description": "When you don't know where to start, start here. Each path is a sequence of docs for a specific life moment, ordered by urgency."
+  },
+  "paths": [
+    {
+      "id": "lost-job",
+      "title": "I just lost my job",
+      "subtitle": "First 30 days",
+      "intro": "Income first, then everything else. The order matters because some claims have time limits.",
+      "steps": [
+        {"slug": "fair-work", "why": "Was the dismissal lawful? Was your notice and final pay correct?"},
+        {"slug": "centrelink", "why": "Apply for JobSeeker as soon as possible. There can be waiting periods."},
+        {"slug": "centrelink-crn", "why": "If you don't have a CRN yet, here's how to get one fast."},
+        {"slug": "mortgages-credit", "why": "Talk to your bank about hardship before missing a payment."},
+        {"slug": "concession-cards", "why": "Health Care Card may help with utilities, scripts, transport."},
+        {"slug": "ato", "why": "Update your tax position. Income protection insurance may apply."}
+      ]
+    },
+    {
+      "id": "leaving-relationship",
+      "title": "I'm leaving a relationship",
+      "subtitle": "First 90 days",
+      "intro": "Safety first. Money and law second. Move at your own pace, but keep records of everything.",
+      "steps": [
+        {"slug": "manipulation-and-gaslighting", "why": "Name what's happening before anything else. You're not crazy."},
+        {"slug": "family-law", "why": "What the Family Law Act covers. Property, kids, support."},
+        {"slug": "legal-aid-clc", "why": "Free legal help if you can't afford a private lawyer."},
+        {"slug": "centrelink", "why": "Parenting Payment, Crisis Payment, Special Benefit."},
+        {"slug": "housing-and-rental", "why": "If you're leaving the home. Tenancy rights, bond, urgent housing."},
+        {"slug": "child-support", "why": "If kids are involved. Apply before agreements are finalised."}
+      ]
+    },
+    {
+      "id": "house-at-risk",
+      "title": "I might lose my home",
+      "subtitle": "Acting before the eviction notice",
+      "intro": "The bank, the landlord, or Centrelink — different paths but the principles are the same: open the letter, write back in writing, ask for hardship.",
+      "steps": [
+        {"slug": "housing-and-rental", "why": "Your rights as a renter, what the landlord can and can't do."},
+        {"slug": "mortgages-credit", "why": "Hardship variations under the National Credit Code. Pause before default."},
+        {"slug": "afca", "why": "If your bank or insurer won't help, AFCA is your free escalation."},
+        {"slug": "bankruptcy", "why": "Last resort but understand it before you fear it."},
+        {"slug": "public-housing", "why": "Social housing, transitional housing, emergency accommodation."},
+        {"slug": "concession-cards", "why": "What you qualify for that takes pressure off other bills."}
+      ]
+    },
+    {
+      "id": "centrelink-issue",
+      "title": "Centrelink is investigating me",
+      "subtitle": "Or has cut, reduced, or raised a debt",
+      "intro": "Don't panic. The system has formal review pathways, and they are independent of the original decision-maker.",
+      "steps": [
+        {"slug": "centrelink", "why": "How the agency actually works. Knowing this changes how you respond."},
+        {"slug": "centrelink-crn", "why": "Keep your CRN to hand. You'll need it for everything."},
+        {"slug": "ombudsmen-navigator", "why": "Commonwealth Ombudsman handles maladministration complaints."},
+        {"slug": "art-navigator", "why": "Administrative Review Tribunal is the external appeal."},
+        {"slug": "legal-aid-clc", "why": "Free help with appeals. Welfare Rights Centres specialise in this."}
+      ]
+    },
+    {
+      "id": "new-baby",
+      "title": "I just had a baby",
+      "subtitle": "Or am about to",
+      "intro": "Register the birth first. Then payments, then the rest. Some claims have small windows.",
+      "steps": [
+        {"slug": "fertility-postnatal", "why": "What's normal in pregnancy and postpartum. What to ask about."},
+        {"slug": "birth-death-registration", "why": "Birth registration is the legal first step. Free in the early weeks."},
+        {"slug": "medicare", "why": "Newborn enrolment, Medicare card additions."},
+        {"slug": "centrelink", "why": "Parenting Payment, FTB, Newborn Upfront."},
+        {"slug": "childcare-subsidy", "why": "Apply before you need it. CCS estimates take time."},
+        {"slug": "fair-work", "why": "Parental Leave Pay, return to work, your protections."}
+      ]
+    },
+    {
+      "id": "caring-elder",
+      "title": "I'm caring for an ageing parent",
+      "subtitle": "Or getting ready to",
+      "intro": "Aged Care Australia is a maze. These docs map the doors.",
+      "steps": [
+        {"slug": "aged-care", "why": "The aged care system overview."},
+        {"slug": "wills-poa", "why": "Power of Attorney, Enduring Guardianship — get these in place EARLY."},
+        {"slug": "carer-payment", "why": "Carer Payment, Carer Allowance, Carer Supplement — what you qualify for."},
+        {"slug": "before-you-die", "why": "Digital legacy, end-of-life planning, what executors actually do."},
+        {"slug": "concession-cards", "why": "Pensioner Concession Card, Commonwealth Seniors Health Card."},
+        {"slug": "medicare", "why": "MBS items for older people, mental health access, telehealth."}
+      ]
+    },
+    {
+      "id": "after-death",
+      "title": "Someone I love just died",
+      "subtitle": "Practical only — grief is its own doc",
+      "intro": "There is no rush except where the law requires it. This is a checklist not a schedule.",
+      "steps": [
+        {"slug": "grief", "why": "Read this first. Permission to be where you are."},
+        {"slug": "birth-death-registration", "why": "Death registration. Death certificate. Usually arranged by the funeral director."},
+        {"slug": "wills-poa", "why": "Whether there's a will. Probate. Who has authority to act."},
+        {"slug": "before-you-die", "why": "Closing accounts, paused payments, digital legacy."},
+        {"slug": "centrelink", "why": "Bereavement Payment, Bereavement Allowance, what to tell Services Australia."}
+      ]
+    },
+    {
+      "id": "starting-business",
+      "title": "I want to start a business",
+      "subtitle": "Or already did and don't quite know what I'm doing",
+      "intro": "The order is: structure, register, comply, scale. Skipping a step costs more later.",
+      "steps": [
+        {"slug": "abn-business", "why": "Sole trader, partnership, company, trust — what you actually need."},
+        {"slug": "asic", "why": "If you're forming a company. What ASIC actually does."},
+        {"slug": "ato", "why": "GST registration threshold, PAYG, BAS rhythm."},
+        {"slug": "fair-work", "why": "If you'll hire anyone. Award compliance, super, payroll tax."},
+        {"slug": "accc-consumer", "why": "The Australian Consumer Law applies to everyone selling anything."},
+        {"slug": "family-trusts", "why": "Why a trust may (or may not) suit your situation."}
+      ]
+    },
+    {
+      "id": "mental-health-crisis",
+      "title": "I'm not coping",
+      "subtitle": "When mental health is the thing",
+      "intro": "Read in order. The phone numbers in the first one are for now. The rest are for after the first call.",
+      "steps": [
+        {"slug": "mental-health", "why": "Crisis numbers. What different services actually do."},
+        {"slug": "medicare", "why": "Mental Health Care Plan, MBS-funded sessions, telehealth."},
+        {"slug": "burnout", "why": "If it's work-driven. Workers' comp, leave entitlements."},
+        {"slug": "concession-cards", "why": "Free or cheaper medications under PBS Safety Net."},
+        {"slug": "fair-work", "why": "Personal/Carer's Leave, flexible work requests, accommodations."}
+      ]
+    },
+    {
+      "id": "facing-debt",
+      "title": "I owe money I can't pay",
+      "subtitle": "Bills, fines, debts, all of it",
+      "intro": "Free help exists. Free help is usually better than paying a debt-management company.",
+      "steps": [
+        {"slug": "consumer-rights", "why": "What the National Credit Code requires of lenders."},
+        {"slug": "afca", "why": "Free, fast, binding on the financial firm. Use this before lawyers."},
+        {"slug": "bankruptcy", "why": "Understand it as an option, not a failure. Know the alternatives too."},
+        {"slug": "centrelink", "why": "Income support if you qualify. Concession card downstream."},
+        {"slug": "legal-aid-clc", "why": "Free legal help. Some CLCs specialise in consumer debt."}
+      ]
+    }
+  ]
+}

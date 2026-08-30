@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Trade - Roots Grow in the Dark</title>
+<meta name="description" content="Skill swaps, tool sharing, food growing, and mutual aid. A community trade for ordinary Australians who would rather build the network than buy the service.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  /* ==== CUSTOM COMMUNITY-PAGE SIDEBAR ==== */
+  .ct-sidebar {
+    padding: 28px 14px 24px;
+    text-align: center;
+  }
+  .ct-sidebar-heart {
+    display: block;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px;
+    color: var(--gold);
+    opacity: 0.95;
+  }
+  .ct-sidebar-heart img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ct-sidebar-brand {
+    font-family: var(--font-caps);
+    font-size: 7.5px;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 26px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.4;
+    opacity: 0.85;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .ct-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  /* Match the site-wide short-viewport rule in styles.css (.sidebar-quote,
+     max-height: 760px) so this page's sidebar stops needing its own
+     scrollbar on ordinary laptop screens. */
+  @media (max-height: 760px) {
+    .ct-sidebar-quote { display: none; }
+    .ct-sidebar-nav { gap: 8px; }
+    .ct-sidebar-heart { width: 60px; height: 60px; margin-bottom: 8px; }
+    .ct-sidebar-brand { margin-bottom: 14px; padding-bottom: 10px; }
+  }
+  .ct-symbol-link {
+    display: block;
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: opacity 0.2s, transform 0.2s;
+    opacity: 0.85;
+  }
+  .ct-symbol-link:hover,
+  .ct-symbol-link:focus-visible {
+    opacity: 1;
+    transform: translateX(2px);
+    outline: none;
+  }
+  .ct-symbol-link img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 6px;
+  }
+  .ct-symbol-link span {
+    display: block;
+    font-family: var(--font-caps);
+    font-size: 8.5px;
+    letter-spacing: 2.2px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .ct-symbol-link:hover span,
+  .ct-symbol-link:focus-visible span { color: var(--gold); }
+  .ct-home-link {
+    display: block;
+    text-decoration: none;
+    color: var(--ink-mute);
+    padding: 14px 0 4px;
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+    transition: color 0.2s;
+  }
+  .ct-home-link:hover,
+  .ct-home-link:focus-visible {
+    color: var(--gold);
+    outline: none;
+  }
+  .ct-home-link svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.4;
+    display: block;
+    margin: 0 auto 4px;
+  }
+  .ct-home-link img {
+    width: 56px;
+    height: 56px;
+    /* cover, not contain: the home art is landscape, so contain left it as
+       a skinny letterboxed strip among the square icons. Cover crops it to
+       the same square footprint as every other sidebar symbol. */
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 6px;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .ct-home-link:hover img,
+  .ct-home-link:focus-visible img { opacity: 1; }
+  .ct-home-link span {
+    font-family: var(--font-caps);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .ct-sidebar-quote {
+    margin-top: 24px;
+    padding: 14px 8px 0;
+    border-top: 1px solid var(--rule);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    line-height: 1.5;
+  }
+
+  /* ==== FIXED LANDSCAPE BACKGROUND + STILL ALLOW HERO INLINE IMG IF WANTED ==== */
+  .ct-bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: #0a0908;
+    overflow: hidden;
+  }
+  .ct-bg-layer img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 100%;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+    pointer-events: none;
+  }
+  .ct-bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(10, 9, 8, 0.25) 0%, rgba(10, 9, 8, 0.55) 35%, rgba(10, 9, 8, 0.92) 70%, rgba(10, 9, 8, 0.96) 100%);
+    pointer-events: none;
+  }
+
+  /* Reading card backgrounds for any "floating" content sections */
+  body.community-bg .ct-section {
+    background: rgba(10, 9, 8, 0.78);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 30px 32px;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  body.community-bg .ct-roots-us {
+    background: rgba(10, 9, 8, 0.62);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  body.community-bg .ct-zone-content {
+    background: rgba(10, 9, 8, 0.70);
+    padding: 20px 22px;
+    border-radius: 2px;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  body.community-bg .ct-hero-text {
+    background: rgba(10, 9, 8, 0.20);
+    padding: 50px 40px;
+    border-radius: 2px;
+  }
+  body.community-bg footer {
+    background: rgba(10, 9, 8, 0.80);
+    padding: 22px 26px;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  body.community-bg { background: transparent !important; }
+  body.community-bg .app { background: transparent !important; }
+  body.community-bg .sidebar {
+    background: rgba(10, 9, 8, 0.70) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* Hero img is no longer needed because the background carries the visual */
+  .ct-hero-art { display: none; }
+
+  /* ==== HERO TEXT (image is now the page background) ==== */
+  .ct-hero-text {
+    max-width: 760px;
+    margin: 80px auto 60px;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .ct-hero-caption {
+    font-family: var(--font-caps);
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0 0 20px;
+  }
+  .ct-hero-mantra {
+    font-family: var(--font-body);
+    font-size: clamp(36px, 6vw, 60px);
+    letter-spacing: 5px;
+    color: var(--ink);
+    margin: 0 0 24px;
+    font-weight: 500;
+    line-height: 1.15;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+  }
+  .ct-hero-sub {
+    max-width: 640px;
+    margin: 20px auto 0;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.7;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  /* Screen-reader-only fallback (kept for backward compatibility) */
+  .ct-hero-sr {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ==== ROOTS-ARE-US WITH MASTER ART ==== */
+  .ct-roots-us {
+    max-width: 820px;
+    margin: 60px auto;
+    padding: 40px 32px 36px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .ct-master-art {
+    display: block;
+    width: 200px;
+    height: auto;
+    margin: 0 auto 24px;
+    opacity: 0.95;
+  }
+  .ct-roots-us p {
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0 0 16px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .ct-roots-us .ct-tagline {
+    font-family: var(--font-caps);
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 22px;
+    margin-bottom: 0;
+  }
+  .ct-roots-us .ct-quiet {
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-mute);
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ==== PHILOSOPHY BLOCK ==== */
+  .ct-philosophy {
+    max-width: 760px;
+    margin: 40px auto 60px;
+    padding: 30px 32px;
+    background: rgba(15, 13, 11, 0.5);
+    border-left: 3px solid var(--gold);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .ct-philosophy strong { color: var(--ink); font-weight: 500; }
+  .ct-philo-icons {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    gap: 18px;
+    margin: 26px auto 0;
+    flex-wrap: wrap;
+    max-width: 720px;
+  }
+  .ct-philo-step { flex: 1 1 130px; text-align: center; position: relative; }
+  .ct-philo-icon {
+    width: 52px; height: 52px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    background: rgba(15, 13, 11, 0.4);
+  }
+  .ct-philo-icon svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+  .ct-philo-label {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .ct-philo-roots {
+    display: block;
+    width: 60%;
+    height: 28px;
+    margin: 8px auto 0;
+    opacity: 0.55;
+  }
+  .ct-philo-arrow {
+    position: absolute;
+    top: 26px; right: -10px;
+    color: var(--gold-soft);
+    font-size: 18px;
+    display: none;
+  }
+  @media (min-width: 720px) {
+    .ct-philo-step:not(:last-child) .ct-philo-arrow { display: block; }
+  }
+
+  /* ==== EXAMPLES TABLE ==== */
+  .ct-section { max-width: 980px; margin: 0 auto 60px; }
+  .ct-section h2 {
+    font-family: var(--font-body);
+    font-size: 28px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--gold-soft);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+  }
+  .ct-section h3 {
+    font-family: var(--font-body);
+    font-size: 19px;
+    color: var(--ink);
+    font-weight: 500;
+    margin: 26px 0 10px;
+  }
+  .ct-section p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.65; }
+  .ct-examples-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0 18px;
+    font-size: 14px;
+  }
+  .ct-examples-table th,
+  .ct-examples-table td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ct-examples-table th {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    border-bottom-color: var(--gold-soft);
+  }
+  .ct-examples-table td { color: var(--ink-soft); }
+
+  /* ==== SIX CATEGORY ZONES ==== */
+  .ct-category-zone {
+    max-width: 1040px;
+    margin: 0 auto 80px;
+    scroll-margin-top: 30px;
+    padding: 36px 0 0;
+    border-top: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .ct-category-zone.ct-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ct-category-zone {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  .ct-zone-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) 1fr;
+    gap: 36px;
+    align-items: start;
+    padding: 0 24px;
+  }
+  @media (max-width: 720px) {
+    .ct-zone-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      text-align: center;
+    }
+  }
+  /* Category art panels — clean web versions are already symbol-only, no cropping needed */
+  .ct-zone-art {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--gold-soft);
+    opacity: 0.95;
+    background: #0a0908;
+  }
+  .ct-zone-content { min-width: 0; }
+  .ct-zone-label {
+    font-family: var(--font-caps);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .ct-zone-content h2 {
+    font-family: var(--font-body);
+    font-size: clamp(26px, 3.5vw, 34px);
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    margin: 0 0 14px;
+    border: none;
+    padding: 0;
+  }
+  .ct-zone-definition {
+    background: rgba(15, 13, 11, 0.5);
+    border-left: 2px solid var(--gold);
+    padding: 16px 20px;
+    margin: 0 0 24px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .ct-zone-definition strong { color: var(--ink); font-weight: 500; }
+  .ct-zone-listing {
+    background: rgba(15, 13, 11, 0.5);
+    border: 1px solid var(--rule-mid);
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .ct-zone-listing:hover {
+    border-color: var(--gold-soft);
+    background: rgba(15, 13, 11, 0.6);
+  }
+  .ct-zone-listing-tag {
+    display: inline-block;
+    font-family: var(--font-caps);
+    font-size: 8.5px;
+    letter-spacing: 2px;
+    color: var(--oxblood-bright);
+    text-transform: uppercase;
+    border: 1px solid var(--oxblood-bright);
+    padding: 2px 8px;
+    margin-bottom: 8px;
+    border-radius: 2px;
+  }
+  .ct-zone-listing h3 {
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: var(--ink);
+    margin: 0 0 6px;
+    font-weight: 500;
+  }
+  .ct-zone-listing-meta {
+    font-family: var(--font-caps);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .ct-zone-swap {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: start;
+    margin: 10px 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .ct-zone-side { font-size: 14px; color: var(--ink-soft); }
+  .ct-zone-side .label {
+    font-family: var(--font-caps);
+    font-size: 8.5px;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .ct-zone-arrow { align-self: center; color: var(--gold-soft); font-size: 18px; }
+  .ct-zone-listing-contact {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 8px;
+    font-style: italic;
+  }
+  @media (max-width: 540px) {
+    .ct-zone-swap { grid-template-columns: 1fr; }
+    .ct-zone-arrow { display: none; }
+  }
+
+  /* Comment thread inside zone */
+  .ct-comments {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--rule-mid);
+  }
+  .ct-comments-label {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-caps);
+    font-size: 9.5px;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .ct-comments-label svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .ct-comment {
+    background: rgba(15, 13, 11, 0.35);
+    border-left: 2px solid var(--rule-mid);
+    padding: 10px 14px;
+    margin-bottom: 8px;
+  }
+  .ct-comment-host {
+    border-left-color: var(--gold-soft);
+    background: rgba(201, 169, 97, 0.04);
+  }
+  .ct-comment-meta {
+    font-size: 11.5px;
+    color: var(--ink-mute);
+    margin-bottom: 4px;
+    font-family: var(--font-caps);
+    letter-spacing: 0.5px;
+  }
+  .ct-comment-meta strong { color: var(--ink); font-weight: 500; }
+  .ct-comment p { color: var(--ink-soft); font-size: 14px; line-height: 1.55; margin: 0; }
+  .ct-comment-prompt {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border: 1px dashed var(--rule-mid);
+    color: var(--ink-mute);
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* Zone state filter */
+  .ct-zone-state-pills {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 14px;
+  }
+  .ct-zone-state-pill {
+    font-family: var(--font-caps);
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--rule-mid);
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .ct-zone-state-pill:hover,
+  .ct-zone-state-pill:focus-visible {
+    border-color: var(--gold-soft);
+    color: var(--ink);
+    outline: none;
+  }
+  .ct-zone-state-pill.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201, 169, 97, 0.08);
+  }
+  .ct-zone-empty {
+    padding: 20px;
+    text-align: center;
+    background: rgba(15, 13, 11, 0.35);
+    border: 1px dashed var(--rule-mid);
+    color: var(--ink-mute);
+    font-style: italic;
+    font-size: 14px;
+  }
+  .ct-zone-empty strong { color: var(--gold); font-style: normal; font-weight: 500; }
+  .ct-zone-empty a { text-decoration: none; }
+  .ct-zone-empty a:hover strong { text-decoration: underline; }
+
+  /* ==== WHY COMMUNITY TRADE (4-COLUMN THESIS) ==== */
+  .ct-why {
+    max-width: 980px;
+    margin: 0 auto 60px;
+    padding: 36px 32px;
+    background: rgba(15, 13, 11, 0.4);
+    border: 1px solid var(--rule-mid);
+  }
+  .ct-why-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.35;
+    color: var(--ink);
+    text-align: center;
+    margin: 0 0 30px;
+    font-weight: 400;
+  }
+  .ct-why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+  }
+  .ct-why-col { text-align: center; }
+  .ct-why-col-icon { width: 44px; height: 44px; margin: 0 auto 12px; color: var(--gold); }
+  .ct-why-col-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.3; }
+  .ct-why-col p { color: var(--ink-soft); font-size: 14px; line-height: 1.55; margin: 0; font-style: italic; }
+  .ct-why-thesis {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  /* ==== HOW IT WORKS BLOCK ==== */
+  .ct-how {
+    max-width: 880px;
+    margin: 0 auto 60px;
+    background: rgba(15, 13, 11, 0.4);
+    border: 1px solid var(--rule-mid);
+    padding: 28px 32px;
+  }
+  .ct-how h2 {
+    font-family: var(--font-body);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--gold-soft);
+    padding-bottom: 8px;
+  }
+  .ct-how ul { color: var(--ink-soft); padding-left: 20px; font-size: 15px; line-height: 1.6; }
+  .ct-how li { margin-bottom: 10px; }
+  .ct-how strong { color: var(--gold); font-weight: 500; }
+
+  /* ==== PROMISES ==== */
+  .ct-promises {
+    max-width: 880px;
+    margin: 0 auto 60px;
+    padding: 32px 32px 28px;
+    background: rgba(15, 13, 11, 0.4);
+    border: 1px solid var(--gold-soft);
+  }
+  .ct-promises-label {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .ct-promises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .ct-promise {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--ink);
+    font-size: 15px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .ct-promise svg { flex-shrink: 0; width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+  /* ==== SAFETY PANEL ==== */
+  .ct-safety {
+    max-width: 880px;
+    margin: 0 auto 60px;
+    padding: 32px 32px 28px;
+    background: #15110e;
+    border: 1px solid var(--oxblood-bright);
+    border-radius: 3px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  .ct-safety-label {
+    font-family: var(--font-caps);
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #ff8a6a;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .ct-safety h2 {
+    font-family: var(--font-body);
+    font-size: 26px;
+    color: #fff8e8;
+    font-weight: 500;
+    text-align: center;
+    margin: 0 0 20px;
+  }
+  .ct-safety-intro {
+    color: #ded4c0;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0 auto 22px;
+    max-width: 620px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .ct-safety-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: grid;
+    gap: 12px;
+  }
+  .ct-safety-list li {
+    color: #ded4c0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    padding-left: 28px;
+    position: relative;
+  }
+  .ct-safety-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+  }
+  .ct-safety-list li::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .ct-safety strong { color: #fff8e8; font-weight: 600; }
+  .ct-safety-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(245, 232, 216, 0.18);
+    text-align: center;
+    color: #c4baa6;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .ct-safety-footer a { color: var(--gold); }
+
+  /* ==== GATE ==== */
+  .ct-gate {
+    max-width: 720px;
+    margin: 60px auto 40px;
+    padding: 36px 32px;
+    background: linear-gradient(180deg, rgba(92, 26, 26, 0.10), rgba(15, 13, 11, 0.4));
+    border: 1px solid var(--oxblood-bright);
+    text-align: center;
+  }
+  .ct-gate-label {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--oxblood-bright);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .ct-gate h2 {
+    font-family: var(--font-body);
+    font-size: 24px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .ct-gate p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto 18px;
+  }
+
+  /* ==== CLOSING WHISPER ==== */
+  .ct-closing-whisper {
+    max-width: 720px;
+    margin: 70px auto 30px;
+    text-align: center;
+  }
+  .ct-closing-whisper-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.4vw, 22px);
+    color: var(--ink);
+    font-style: italic;
+    margin: 24px 0 0;
+  }
+  .ct-closing-whisper svg.tree-mark {
+    width: 36px; height: 36px;
+    color: var(--gold);
+    opacity: 0.75;
+  }
+
+  /* ==== CATEGORY DEEP LINKS ==== */
+  .ct-zone-deeper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .ct-zone-deeper:hover { text-decoration: underline; }
+
+  /* ==== MOBILE NOTES ==== */
+  @media (max-width: 600px) {
+    .ct-master-art { width: 140px; }
+    .ct-roots-us { padding: 30px 20px 26px; margin: 40px auto; }
+  }
+
+  /* ==== MOBILE SIDEBAR — compact horizontal symbol row ==== */
+  @media (max-width: 720px) {
+    .ct-sidebar {
+      padding: 18px 14px 18px;
+    }
+    .ct-sidebar-heart {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 6px;
+    }
+    .ct-sidebar-brand {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      font-size: 7px;
+      letter-spacing: 2.5px;
+    }
+    .ct-sidebar-nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 14px;
+      margin-bottom: 18px;
+    }
+    .ct-symbol-link {
+      flex: 0 0 auto;
+      width: 70px;
+    }
+    .ct-symbol-link img {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 4px;
+    }
+    .ct-symbol-link span {
+      font-size: 7.5px;
+      letter-spacing: 1.4px;
+      line-height: 1.25;
+    }
+    .ct-home-link {
+      padding: 10px 0 4px;
+      margin-top: 6px;
+    }
+    .ct-home-link svg { width: 18px; height: 18px; }
+    .ct-home-link span { font-size: 8px; letter-spacing: 2.5px; }
+    .ct-sidebar-quote {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body class="community-bg">
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<!-- Fixed full-viewport background -->
+<div class="ct-bg-layer" aria-hidden="true">
+  <img src="images/community/community-front-page.webp" alt="">
+</div>
+<div class="ct-bg-overlay" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- CUSTOM Community-only sidebar -->
+  <aside class="sidebar ct-sidebar" aria-label="Community navigation">
+
+    <!-- Kayla 2026-06-30 evening: Home link moved to the top of the sidebar
+         (previously at the bottom) so returning to the main site is always
+         the first visible affordance on this page. -->
+    <a href="index.html" class="ct-home-link ct-home-link-top" aria-label="Return to Roots Grow in the Dark home">
+      <img src="images/community/home-tile.webp" alt="" loading="lazy">
+      <span>Home</span>
+    </a>
+
+    <a href="#top" class="ct-sidebar-heart" aria-label="Top of page">
+      <img src="images/community/heart-community.webp" alt="" loading="lazy">
+    </a>
+    <div class="ct-sidebar-brand">Heart of<br>the Community</div>
+
+    <nav class="ct-sidebar-nav" aria-label="Categories">
+      <a href="#zone-skill-swaps" class="ct-symbol-link" title="Skill Swaps">
+        <img src="images/community/wheels-turning.webp" alt="" loading="lazy">
+        <span>Skill<br>Swaps</span>
+      </a>
+      <a href="#zone-tool-library" class="ct-symbol-link" title="Tool Library">
+        <img src="images/community/tools-shared.webp" alt="" loading="lazy">
+        <span>Tool<br>Library</span>
+      </a>
+      <a href="#zone-food-growing" class="ct-symbol-link" title="Food &amp; Growing">
+        <img src="images/community/fresh-produce.webp" alt="" loading="lazy">
+        <span>Food &amp;<br>Growing</span>
+      </a>
+      <a href="#zone-community-action" class="ct-symbol-link" title="Community Action">
+        <img src="images/community/seeds-planted.webp" alt="" loading="lazy">
+        <span>Community<br>Action</span>
+      </a>
+      <a href="#zone-emergency-support" class="ct-symbol-link" title="Emergency Support">
+        <img src="images/community/helping-hand.webp" alt="" loading="lazy">
+        <span>Emergency<br>Support</span>
+      </a>
+      <a href="#zone-citizens-companion" class="ct-symbol-link" title="Citizen's Companion">
+        <img src="images/community/open-book.webp" alt="" loading="lazy">
+        <span>Citizen's<br>Companion</span>
+      </a>
+    </nav>
+
+    <div class="ct-sidebar-quote">Communities become resilient when people know each other.</div>
+  </aside>
+
+  <main id="top">
+
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <a href="trade.html" class="btn" style="border-color: var(--gold); color: var(--gold);">
+          <svg viewBox="0 0 24 24"><path d="M3 6 H21 M3 12 H21 M3 18 H21"/></svg>
+          See current listings
+        </a>
+        <button class="btn share-btn" type="button" onclick="window.rgitdShare && window.rgitdShare()">
+          <svg viewBox="0 0 24 24"><path d="M4 12 V20 H20 V12 M12 4 V16 M12 4 L8 8 M12 4 L16 8"/></svg>
+          Share
+        </button>
+        <a href="signup.html" class="btn">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20 Q3 14 8 14 Q13 14 13 20 M11 20 Q11 14 16 14 Q21 14 21 20"/></svg>
+          Join the Roots
+        </a>
+      </div>
+    </div>
+
+    <!-- HERO: featured image + text -->
+    <section class="ct-hero-text" aria-label="Community Trade">
+      <img class="ct-hero-art" src="images/community/community-front-page.webp" alt="Australia, lit by a golden network of connections, with people holding hands across the continent beneath" loading="eager">
+      <div class="ct-hero-caption">COMMUNITY TRADE</div>
+      <h1 class="ct-hero-mantra">Skills, hours, and goods. Swapped.</h1>
+      <p class="ct-hero-sub">A community trade for ordinary Australians who would rather build the network than buy the service. Mechanical work for vegetables. Childcare for firewood. Help with a form for a Sunday roast.</p>
+    </section>
+
+    <!-- The roots are us - with master art now after the text -->
+    <section class="ct-roots-us" aria-label="The roots are us">
+      <p>Australia is not just a place. It is millions of people, skills, tools, stories, and acts of kindness connected in ways we rarely see.</p>
+      <p>Every neighbour is a bright point. Every favour returned is a line of trust. Every connection makes the network stronger.</p>
+      <p class="ct-tagline">The roots are us.</p>
+      <img class="ct-master-art" src="images/community/heart-community.webp" alt="" loading="lazy">
+      <p class="ct-quiet">A healthy forest survives because its roots are connected. Communities are no different.</p>
+    </section>
+
+    <!-- WA growth note + why $2 -->
+    <section class="ct-money-note" style="max-width: 760px; margin: 30px auto; padding: 26px 28px; background: rgba(15, 13, 11, 0.55); border: 1px solid var(--gold-soft); border-radius: 3px;">
+      <p style="text-align:center; font-family: var(--font-caps); font-size: 10px; letter-spacing: 4px; color: var(--gold); margin-bottom: 14px;">A QUIET NOTE FROM KAYLA</p>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 12px;">
+        The community trade starts in <strong>Western Australia</strong>, because that's where I live. The other states and territories are still growing &mdash; if you're in Sydney or Cairns or Hobart and your local listings are quiet, that's why. The more of you who join, the faster the network reaches your neighbourhood.
+      </p>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 12px;">
+        Joining is a one-time <strong>$2</strong>. Not a subscription. The $2 keeps bots out and signals you're real &mdash; that's the whole job it does. <strong>I don't earn from your trades.</strong> Companies like Airtasker take a cut of every job; this doesn't, and never will. The $2 covers the small Stripe fee and the cost of keeping this online so we can help each other out.
+      </p>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 0; font-style: italic;">
+        If $2 is a stretch right now, email <a href="mailto:hello@rootsgrowinthedark.org" style="color: var(--gold);">hello@rootsgrowinthedark.org</a> and we'll activate you without it. No questions.
+      </p>
+    </section>
+
+    <!-- Philosophy -->
+    <div class="ct-philosophy">
+      <p style="margin: 0 0 8px; text-align:center; font-family: var(--font-caps); font-size: 10px; letter-spacing: 5px; color: var(--gold);">WHY IT MATTERS</p>
+      <p style="margin: 0 0 14px; text-align:center;">
+        The real value is not the vegetables or the tail light. It is what those small acts build over time.
+      </p>
+
+      <div class="ct-philo-icons">
+        <div class="ct-philo-step">
+          <div class="ct-philo-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 L11 7 L11 20 L4 18 Z M20 5 L13 7 L13 20 L20 18 Z M11 7 L13 7"/></svg>
+          </div>
+          <div class="ct-philo-label">Knowledge</div>
+          <svg class="ct-philo-roots" viewBox="0 0 80 28" aria-hidden="true">
+            <path d="M40 0 L40 12 M40 12 Q30 18 24 26 M40 12 Q50 18 56 26 M40 16 Q34 22 30 27 M40 16 Q46 22 50 27" stroke="#c9a961" stroke-width="0.7" fill="none" opacity="0.8"/>
+          </svg>
+          <span class="ct-philo-arrow">&rarr;</span>
+        </div>
+        <div class="ct-philo-step">
+          <div class="ct-philo-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 L8 8 L11 11 L8 14 Z M21 12 L16 8 L13 11 L16 14 Z M8 14 L16 14"/></svg>
+          </div>
+          <div class="ct-philo-label">Trust</div>
+          <svg class="ct-philo-roots" viewBox="0 0 80 28" aria-hidden="true">
+            <path d="M40 0 L40 12 M40 12 Q30 18 24 26 M40 12 Q50 18 56 26 M40 16 Q34 22 30 27 M40 16 Q46 22 50 27" stroke="#c9a961" stroke-width="0.7" fill="none" opacity="0.8"/>
+          </svg>
+          <span class="ct-philo-arrow">&rarr;</span>
+        </div>
+        <div class="ct-philo-step">
+          <div class="ct-philo-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="2.5"/><circle cx="17" cy="9" r="2.5"/><circle cx="12" cy="7" r="2.5"/><path d="M2 18 Q2 13 7 13 Q12 13 12 18 M10 18 Q10 13 12 13 Q14 13 14 18 M12 18 Q12 13 17 13 Q22 13 22 18"/></svg>
+          </div>
+          <div class="ct-philo-label">Relationships</div>
+          <svg class="ct-philo-roots" viewBox="0 0 80 28" aria-hidden="true">
+            <path d="M40 0 L40 12 M40 12 Q30 18 24 26 M40 12 Q50 18 56 26 M40 16 Q34 22 30 27 M40 16 Q46 22 50 27" stroke="#c9a961" stroke-width="0.7" fill="none" opacity="0.8"/>
+          </svg>
+          <span class="ct-philo-arrow">&rarr;</span>
+        </div>
+        <div class="ct-philo-step">
+          <div class="ct-philo-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 Q12 7 14 9 Q16 11 18 11 M12 4 Q12 7 10 9 Q8 11 6 11 M12 4 L12 14 M9 14 H15 M10 14 V20 M14 14 V20"/></svg>
+          </div>
+          <div class="ct-philo-label">Resilience</div>
+          <svg class="ct-philo-roots" viewBox="0 0 80 28" aria-hidden="true">
+            <path d="M40 0 L40 12 M40 12 Q30 18 24 26 M40 12 Q50 18 56 26 M40 16 Q34 22 30 27 M40 16 Q46 22 50 27" stroke="#c9a961" stroke-width="0.7" fill="none" opacity="0.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <p style="margin: 26px 0 0;">
+        Communities become resilient when people know who grows food, who can weld, who understands forms, who has a trailer, who fixes vehicles, who can look after kids, who knows first aid. <strong>Those connections are the roots.</strong>
+      </p>
+    </div>
+
+    <!-- Examples table -->
+    <section class="ct-section">
+      <h2>What it actually looks like</h2>
+      <p>Concrete examples. Your skill, time, or thing for something someone else has. No money changing hands.</p>
+
+      <table class="ct-examples-table">
+        <thead>
+          <tr><th>You provide</th><th>They provide</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Replace a tail light</td><td>Box of vegetables</td></tr>
+          <tr><td>Basic car service</td><td>Eggs and honey</td></tr>
+          <tr><td>Diagnose a battery issue</td><td>Firewood for winter</td></tr>
+          <tr><td>Teach basic vehicle maintenance</td><td>Help building a shed</td></tr>
+          <tr><td>Tutoring a teenager in maths</td><td>Pre-cooked freezer meals for the week</td></tr>
+          <tr><td>Sewing repairs and alterations</td><td>Sourdough starter and bread</td></tr>
+          <tr><td>Help filling in a complex form</td><td>Garden cleanup, two hours</td></tr>
+          <tr><td>Babysitting a Friday evening</td><td>Babysitting a Saturday evening</td></tr>
+          <tr><td>Lending a trailer for the weekend</td><td>A meal cooked and dropped off</td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-style: italic; color: var(--ink-mute); font-size: 14px;">
+        The pattern is older than the economy. We are just making it findable again.
+      </p>
+    </section>
+
+    <!-- Intro to the six zones -->
+    <section class="ct-section" style="margin-bottom: 18px;">
+      <h2>Six kinds of trade</h2>
+      <p>Each one is its own small village. Click a symbol on the left to walk into it. Every zone has its own definition, its own listings, its own conversation.</p>
+      <p style="font-style: italic; color: var(--ink-mute); font-size: 14.5px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule);">
+        We started in WA. Other states are growing. Use the state filter inside each zone to find your region — or be the first in yours.
+      </p>
+    </section>
+
+    <!-- Quick jump by subject - lets visitors skip to the zone they care about -->
+    <nav class="ct-subject-nav" aria-label="Jump to subject" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 30px;padding:14px 16px;background:rgba(15,13,11,0.5);border:1px solid var(--gold-soft);border-radius:3px;">
+      <span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2.5px;color:var(--gold);width:100%;text-align:center;margin-bottom:6px;">JUMP TO SUBJECT</span>
+      <a href="#zone-skill-swaps" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule-mid);padding:6px 12px;border-radius:2px;">SKILL SWAPS</a>
+      <a href="#zone-tool-library" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule-mid);padding:6px 12px;border-radius:2px;">TOOL LIBRARY</a>
+      <a href="#zone-food-growing" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule-mid);padding:6px 12px;border-radius:2px;">FOOD &amp; GROWING</a>
+      <a href="#zone-community-action" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule-mid);padding:6px 12px;border-radius:2px;">COMMUNITY ACTION</a>
+      <a href="#zone-emergency-support" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule-mid);padding:6px 12px;border-radius:2px;">EMERGENCY SUPPORT</a>
+      <a href="#zone-citizens-companion" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule-mid);padding:6px 12px;border-radius:2px;">CITIZEN'S COMPANION</a>
+      <a href="events.html" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:var(--gold);text-decoration:none;border:1px solid var(--gold-soft);padding:6px 12px;border-radius:2px;">+ EVENTS &rarr;</a>
+    </nav>
+
+    <!-- ============ ZONE 1: SKILL SWAPS ============ -->
+    <section class="ct-category-zone" id="zone-skill-swaps">
+      <div class="ct-zone-grid">
+        <img class="ct-zone-art" src="images/community/wheels-turning.webp" alt="Wheels Turning symbol" loading="lazy">
+        <div class="ct-zone-content">
+          <span class="ct-zone-label">01 SKILL SWAPS &middot; WHEELS TURNING</span>
+          <h2>Skill swaps</h2>
+          <div class="ct-zone-definition">
+            <strong>What this means:</strong> trading what you know how to do for what someone else knows how to do. Mechanical work, gardening, carpentry, sewing, IT support, tutoring, music lessons, art. Time for time, or skill for skill. The point is the swap, not the price.
+          </div>
+
+          <div class="ct-zone-state-pills" role="group" aria-label="Filter by state">
+            <button class="ct-zone-state-pill active" data-state="all">All</button>
+            <button class="ct-zone-state-pill" data-state="wa">WA</button>
+            <button class="ct-zone-state-pill" data-state="nsw">NSW</button>
+            <button class="ct-zone-state-pill" data-state="vic">VIC</button>
+            <button class="ct-zone-state-pill" data-state="qld">QLD</button>
+            <button class="ct-zone-state-pill" data-state="sa">SA</button>
+            <button class="ct-zone-state-pill" data-state="tas">TAS</button>
+            <button class="ct-zone-state-pill" data-state="act">ACT</button>
+            <button class="ct-zone-state-pill" data-state="nt">NT</button>
+          </div>
+
+          <div class="ct-zone-listings">
+            <div class="ct-zone-listing" data-state="wa">
+              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <h3>Basic car service for garden produce or fresh eggs</h3>
+              <div class="ct-zone-listing-meta">SKILL SWAPS &middot; WELLARD, WA</div>
+              <div class="ct-zone-swap">
+                <div class="ct-zone-side">
+                  <span class="label">I offer</span>
+                  Oil change, basic service, brake inspection, diagnose simple issues. 15+ years working on vehicles.
+                </div>
+                <div class="ct-zone-arrow">&harr;</div>
+                <div class="ct-zone-side">
+                  <span class="label">I want</span>
+                  Box of fresh vegetables, eggs, honey, or homegrown produce. Flexible.
+                </div>
+              </div>
+              <div class="ct-zone-listing-contact">Coordinate via public comment thread on this listing.</div>
+
+              <div class="ct-comments">
+                <div class="ct-comments-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/>
+                  </svg>
+                  How a real exchange looks
+                </div>
+                <div class="ct-comment">
+                  <div class="ct-comment-meta"><strong>Dave, Baldivis</strong> &middot; 3 hours ago</div>
+                  <p>Mate, my Falcon's due for a service and I keep chooks. I can do half a dozen eggs a week for a month plus a bag of silverbeet. Could you fit me in next Saturday?</p>
+                </div>
+                <div class="ct-comment ct-comment-host">
+                  <div class="ct-comment-meta"><strong>Original poster</strong> &middot; 1 hour ago</div>
+                  <p>Sounds good. Drop it round about 9am Saturday, I'll have it back to you by lunchtime. Bring the eggs when you drop it off.</p>
+                </div>
+                <div class="ct-comment-prompt">
+                  Comment as a member &middot; $2 one-time to post or comment
+                </div>
+              </div>
+            </div>
+            <div class="ct-zone-empty" hidden>No listings here yet. <a href="signup.html"><strong>Be the first.</strong></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 2: TOOL LIBRARY ============ -->
+    <section class="ct-category-zone" id="zone-tool-library">
+      <div class="ct-zone-grid">
+        <img class="ct-zone-art" src="images/community/tools-shared.webp" alt="Tools Shared symbol" loading="lazy">
+        <div class="ct-zone-content">
+          <span class="ct-zone-label">02 TOOL LIBRARY &middot; TOOLS SHARED</span>
+          <h2>Tools and equipment</h2>
+          <div class="ct-zone-definition">
+            <strong>What this means:</strong> borrowing equipment that someone else owns, with a clear return commitment. Trailers, ladders, drop saws, generators, post-hole diggers, sewing machines. Most tools sit idle 90% of the time. Borrowing makes them useful for everyone.
+          </div>
+
+          <div class="ct-zone-state-pills" role="group" aria-label="Filter by state">
+            <button class="ct-zone-state-pill active" data-state="all">All</button>
+            <button class="ct-zone-state-pill" data-state="wa">WA</button>
+            <button class="ct-zone-state-pill" data-state="nsw">NSW</button>
+            <button class="ct-zone-state-pill" data-state="vic">VIC</button>
+            <button class="ct-zone-state-pill" data-state="qld">QLD</button>
+            <button class="ct-zone-state-pill" data-state="sa">SA</button>
+            <button class="ct-zone-state-pill" data-state="tas">TAS</button>
+            <button class="ct-zone-state-pill" data-state="act">ACT</button>
+            <button class="ct-zone-state-pill" data-state="nt">NT</button>
+          </div>
+
+          <div class="ct-zone-listings">
+            <div class="ct-zone-listing" data-state="wa">
+              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <h3>Trailer to borrow this weekend for help loading my own gear</h3>
+              <div class="ct-zone-listing-meta">TOOLS &middot; ROCKINGHAM, WA</div>
+              <div class="ct-zone-swap">
+                <div class="ct-zone-side">
+                  <span class="label">I offer</span>
+                  7x4 box trailer, ready to tow. Will come with rope and a tarp.
+                </div>
+                <div class="ct-zone-arrow">&harr;</div>
+                <div class="ct-zone-side">
+                  <span class="label">I want</span>
+                  Two hours of help loading my own gear into it on Sunday morning. Plus return it clean.
+                </div>
+              </div>
+              <div class="ct-zone-listing-contact">Coordinate via public comment thread on this listing.</div>
+
+              <div class="ct-comments">
+                <div class="ct-comments-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/>
+                  </svg>
+                  How a real exchange looks
+                </div>
+                <div class="ct-comment">
+                  <div class="ct-comment-meta"><strong>Tom, Safety Bay</strong> &middot; yesterday</div>
+                  <p>I'm moving an old fridge and a couple of garden waste loads on Saturday. Happy to come Sunday morning and load with you afterwards. Got my own gloves.</p>
+                </div>
+                <div class="ct-comment ct-comment-host">
+                  <div class="ct-comment-meta"><strong>Original poster</strong> &middot; yesterday</div>
+                  <p>That works. Pick up Saturday 8am from mine, back by Saturday evening, and we load Sunday from 9. I'll bring the kettle on.</p>
+                </div>
+                <div class="ct-comment-prompt">
+                  Comment as a member &middot; $2 one-time to post or comment
+                </div>
+              </div>
+            </div>
+            <div class="ct-zone-empty" hidden>No listings here yet. <a href="signup.html"><strong>Be the first.</strong></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 3: FOOD AND GROWING ============ -->
+    <section class="ct-category-zone" id="zone-food-growing">
+      <div class="ct-zone-grid">
+        <img class="ct-zone-art" src="images/community/fresh-produce.webp" alt="Fresh Produce symbol" loading="lazy">
+        <div class="ct-zone-content">
+          <span class="ct-zone-label">03 FOOD &amp; GROWING &middot; FRESH PRODUCE</span>
+          <h2>Food and growing</h2>
+          <div class="ct-zone-definition">
+            <strong>What this means:</strong> seeds and seedlings, produce surplus, eggs, honey, sourdough starter, preserves. The "I have too many zucchinis" economy. The "I will bring you bread every week if you fix my hem" economy. Food was the original currency of communities, and it still works.
+          </div>
+
+          <div class="ct-zone-state-pills" role="group" aria-label="Filter by state">
+            <button class="ct-zone-state-pill active" data-state="all">All</button>
+            <button class="ct-zone-state-pill" data-state="wa">WA</button>
+            <button class="ct-zone-state-pill" data-state="nsw">NSW</button>
+            <button class="ct-zone-state-pill" data-state="vic">VIC</button>
+            <button class="ct-zone-state-pill" data-state="qld">QLD</button>
+            <button class="ct-zone-state-pill" data-state="sa">SA</button>
+            <button class="ct-zone-state-pill" data-state="tas">TAS</button>
+            <button class="ct-zone-state-pill" data-state="act">ACT</button>
+            <button class="ct-zone-state-pill" data-state="nt">NT</button>
+          </div>
+
+          <div class="ct-zone-listings">
+            <div class="ct-zone-listing" data-state="wa">
+              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <h3>Sourdough starter and weekly bread for sewing or alterations</h3>
+              <div class="ct-zone-listing-meta">FOOD GROWING &middot; FREMANTLE, WA</div>
+              <div class="ct-zone-swap">
+                <div class="ct-zone-side">
+                  <span class="label">I offer</span>
+                  Healthy active sourdough starter with instructions, plus one loaf a week for a month.
+                </div>
+                <div class="ct-zone-arrow">&harr;</div>
+                <div class="ct-zone-side">
+                  <span class="label">I want</span>
+                  Sewing repairs, hem alterations, or basic mending. A few small jobs.
+                </div>
+              </div>
+              <div class="ct-zone-listing-contact">Coordinate via public comment thread on this listing.</div>
+
+              <div class="ct-comments">
+                <div class="ct-comments-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/>
+                  </svg>
+                  How a real exchange looks
+                </div>
+                <div class="ct-comment">
+                  <div class="ct-comment-meta"><strong>Maria, North Fremantle</strong> &middot; 2 hours ago</div>
+                  <p>Hi! I sew. Can hem two pairs of work pants and replace a zip on a jacket. Would that work for the starter and a month of loaves? I'm free Saturday morning.</p>
+                </div>
+                <div class="ct-comment ct-comment-host">
+                  <div class="ct-comment-meta"><strong>Original poster</strong> &middot; 1 hour ago</div>
+                  <p>Yes that works. I'll bring the starter and Saturday's loaf. Where's good to meet?</p>
+                </div>
+                <div class="ct-comment">
+                  <div class="ct-comment-meta"><strong>Maria, North Fremantle</strong> &middot; 45 minutes ago</div>
+                  <p>Fremantle Markets cafe, 10am? Public spot, easy parking.</p>
+                </div>
+                <div class="ct-comment-prompt">
+                  Comment as a member &middot; $2 one-time to post or comment
+                </div>
+              </div>
+            </div>
+            <div class="ct-zone-empty" hidden>No listings here yet. <a href="signup.html"><strong>Be the first.</strong></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 4: COMMUNITY ACTION ============ -->
+    <section class="ct-category-zone" id="zone-community-action">
+      <div class="ct-zone-grid">
+        <img class="ct-zone-art" src="images/community/seeds-planted.webp" alt="Seeds Planted symbol" loading="lazy">
+        <div class="ct-zone-content">
+          <span class="ct-zone-label">04 COMMUNITY ACTION &middot; SEEDS PLANTED</span>
+          <h2>Community action</h2>
+          <div class="ct-zone-definition">
+            <strong>What this means:</strong> the work of helping people navigate the systems that affect their lives. Help with forms. Drafting a letter to a landlord, an MP, a department. Translating a confusing notice. Sitting with someone through a hard phone call. Showing up at a residents' meeting. Quiet, important, often invisible work.
+          </div>
+
+          <div class="ct-zone-state-pills" role="group" aria-label="Filter by state">
+            <button class="ct-zone-state-pill active" data-state="all">All</button>
+            <button class="ct-zone-state-pill" data-state="wa">WA</button>
+            <button class="ct-zone-state-pill" data-state="nsw">NSW</button>
+            <button class="ct-zone-state-pill" data-state="vic">VIC</button>
+            <button class="ct-zone-state-pill" data-state="qld">QLD</button>
+            <button class="ct-zone-state-pill" data-state="sa">SA</button>
+            <button class="ct-zone-state-pill" data-state="tas">TAS</button>
+            <button class="ct-zone-state-pill" data-state="act">ACT</button>
+            <button class="ct-zone-state-pill" data-state="nt">NT</button>
+          </div>
+
+          <div class="ct-zone-listings">
+            <div class="ct-zone-listing" data-state="wa">
+              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <h3>Drafting a complaint letter to a real estate agent for fresh produce</h3>
+              <div class="ct-zone-listing-meta">COMMUNITY ACTION &middot; GOSNELLS, WA</div>
+              <div class="ct-zone-swap">
+                <div class="ct-zone-side">
+                  <span class="label">I offer</span>
+                  I have written many complaint letters and won. Tenancy, Centrelink, banks, telcos. Plain English, evidence-based.
+                </div>
+                <div class="ct-zone-arrow">&harr;</div>
+                <div class="ct-zone-side">
+                  <span class="label">I want</span>
+                  Fresh produce, eggs, jam, or anything home-grown. Flexible. Even a bunch of silverbeet.
+                </div>
+              </div>
+              <div class="ct-zone-listing-contact">Coordinate via public comment thread on this listing.</div>
+
+              <div class="ct-comments">
+                <div class="ct-comments-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/>
+                  </svg>
+                  How a real exchange looks
+                </div>
+                <div class="ct-comment">
+                  <div class="ct-comment-meta"><strong>Sarah, Maddington</strong> &middot; this morning</div>
+                  <p>I have a bond dispute with my old agent. I've kept every text and photo but I have no idea how to put it into a letter. Could do a basket of pumpkins, silverbeet, and herbs from my garden. Would that work?</p>
+                </div>
+                <div class="ct-comment ct-comment-host">
+                  <div class="ct-comment-meta"><strong>Original poster</strong> &middot; this afternoon</div>
+                  <p>That works. Bring your evidence and a USB if you can. Gosnells Library has a quiet room we can book — Thursday 2pm? Should take about an hour.</p>
+                </div>
+                <div class="ct-comment-prompt">
+                  Comment as a member &middot; $2 one-time to post or comment
+                </div>
+              </div>
+            </div>
+            <div class="ct-zone-empty" hidden>No listings here yet. <a href="signup.html"><strong>Be the first.</strong></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 5: EMERGENCY SUPPORT ============ -->
+    <section class="ct-category-zone" id="zone-emergency-support">
+      <div class="ct-zone-grid">
+        <img class="ct-zone-art" src="images/community/helping-hand.webp" alt="Helping Hand symbol" loading="lazy">
+        <div class="ct-zone-content">
+          <span class="ct-zone-label">05 EMERGENCY SUPPORT &middot; HELPING HAND</span>
+          <h2>Emergency support</h2>
+          <div class="ct-zone-definition">
+            <strong>What this means:</strong> mutual aid in practice. Transport when someone needs it. Meals delivered when a household is overwhelmed. Childcare in a pinch. Check-ins on someone who is unwell. Not heroic. Just neighbours noticing and stepping in. This is what resilience looks like before it's tested.
+          </div>
+
+          <div class="ct-zone-state-pills" role="group" aria-label="Filter by state">
+            <button class="ct-zone-state-pill active" data-state="all">All</button>
+            <button class="ct-zone-state-pill" data-state="wa">WA</button>
+            <button class="ct-zone-state-pill" data-state="nsw">NSW</button>
+            <button class="ct-zone-state-pill" data-state="vic">VIC</button>
+            <button class="ct-zone-state-pill" data-state="qld">QLD</button>
+            <button class="ct-zone-state-pill" data-state="sa">SA</button>
+            <button class="ct-zone-state-pill" data-state="tas">TAS</button>
+            <button class="ct-zone-state-pill" data-state="act">ACT</button>
+            <button class="ct-zone-state-pill" data-state="nt">NT</button>
+          </div>
+
+          <div class="ct-zone-listings">
+            <div class="ct-zone-listing" data-state="wa">
+              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <h3>School run for a week in exchange for school run the next week</h3>
+              <div class="ct-zone-listing-meta">EMERGENCY SUPPORT &middot; CANNING VALE, WA</div>
+              <div class="ct-zone-swap">
+                <div class="ct-zone-side">
+                  <span class="label">I offer</span>
+                  Pick up + drop off, primary-aged kids, before/after my own. Working from home this week.
+                </div>
+                <div class="ct-zone-arrow">&harr;</div>
+                <div class="ct-zone-side">
+                  <span class="label">I want</span>
+                  The same favour returned next week, when I am back on site.
+                </div>
+              </div>
+              <div class="ct-zone-listing-contact">Coordinate via public comment thread on this listing.</div>
+
+              <div class="ct-comments">
+                <div class="ct-comments-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/>
+                  </svg>
+                  How a real exchange looks
+                </div>
+                <div class="ct-comment">
+                  <div class="ct-comment-meta"><strong>Priya, Canning Vale</strong> &middot; last night</div>
+                  <p>Yes please. Two kids at Caladenia Primary, year 2 and year 4. Next week is hospital appointments for me, the week after I'm fully free. Same school as yours?</p>
+                </div>
+                <div class="ct-comment ct-comment-host">
+                  <div class="ct-comment-meta"><strong>Original poster</strong> &middot; this morning</div>
+                  <p>Yes, same school. I'll do drop-off and pick-up next week. Take care of yourself at the appointments. We'll sort the swap week after on the day at the gate.</p>
+                </div>
+                <div class="ct-comment-prompt">
+                  Comment as a member &middot; $2 one-time to post or comment
+                </div>
+              </div>
+            </div>
+            <div class="ct-zone-empty" hidden>No listings here yet. <a href="signup.html"><strong>Be the first.</strong></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 6: CITIZEN'S COMPANION ============ -->
+    <section class="ct-category-zone" id="zone-citizens-companion">
+      <div class="ct-zone-grid">
+        <img class="ct-zone-art" src="images/community/open-book.webp" alt="Open Book symbol" loading="lazy">
+        <div class="ct-zone-content">
+          <span class="ct-zone-label">06 CITIZEN'S COMPANION &middot; OPEN BOOK</span>
+          <h2>Citizen's companion</h2>
+          <div class="ct-zone-definition">
+            <strong>What this means:</strong> one-on-one help understanding the systems most of us never get taught. Sitting with someone at Centrelink. Reading a contract together. Explaining a legal letter. Walking through a complaint pathway. The kind of help that used to be a phone call to a family member who knew. We are putting it back.
+          </div>
+
+          <div class="ct-zone-state-pills" role="group" aria-label="Filter by state">
+            <button class="ct-zone-state-pill active" data-state="all">All</button>
+            <button class="ct-zone-state-pill" data-state="wa">WA</button>
+            <button class="ct-zone-state-pill" data-state="nsw">NSW</button>
+            <button class="ct-zone-state-pill" data-state="vic">VIC</button>
+            <button class="ct-zone-state-pill" data-state="qld">QLD</button>
+            <button class="ct-zone-state-pill" data-state="sa">SA</button>
+            <button class="ct-zone-state-pill" data-state="tas">TAS</button>
+            <button class="ct-zone-state-pill" data-state="act">ACT</button>
+            <button class="ct-zone-state-pill" data-state="nt">NT</button>
+          </div>
+
+          <div class="ct-zone-listings">
+            <div class="ct-zone-listing" data-state="wa">
+              <span class="ct-zone-listing-tag">EXAMPLE</span>
+              <h3>Sit with you through a Centrelink appointment in exchange for cooked meals</h3>
+              <div class="ct-zone-listing-meta">CITIZEN'S COMPANION &middot; ARMADALE, WA</div>
+              <div class="ct-zone-swap">
+                <div class="ct-zone-side">
+                  <span class="label">I offer</span>
+                  I have navigated DSP and JobSeeker reviews. Happy to sit with you, take notes, help you understand the wording.
+                </div>
+                <div class="ct-zone-arrow">&harr;</div>
+                <div class="ct-zone-side">
+                  <span class="label">I want</span>
+                  Pre-cooked freezer meals for the week, or vegetarian dinners.
+                </div>
+              </div>
+              <div class="ct-zone-listing-contact">Coordinate via public comment thread on this listing.</div>
+
+              <div class="ct-comments">
+                <div class="ct-comments-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/>
+                  </svg>
+                  How a real exchange looks
+                </div>
+                <div class="ct-comment">
+                  <div class="ct-comment-meta"><strong>Jenny, Kelmscott</strong> &middot; this morning</div>
+                  <p>Hi. I have a DSP review next Tuesday at 10:30. Honestly terrified. Would three weeks of vegetarian dinners (cooked + frozen) work? I make a decent dahl.</p>
+                </div>
+                <div class="ct-comment ct-comment-host">
+                  <div class="ct-comment-meta"><strong>Original poster</strong> &middot; this afternoon</div>
+                  <p>That works. I'll meet you at the Armadale Service Centre at 10:15 — there's a cafe across the road we can sit at first so I can read your paperwork. Bring everything they sent you.</p>
+                </div>
+                <div class="ct-comment-prompt">
+                  Comment as a member &middot; $2 one-time to post or comment
+                </div>
+              </div>
+            </div>
+            <div class="ct-zone-empty" hidden>No listings here yet. <a href="signup.html"><strong>Be the first.</strong></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Community Trade (4-column thesis) -->
+    <section class="ct-why" aria-label="Why community trade">
+      <h2 class="ct-why-headline">Because not everything valuable fits inside a price tag.</h2>
+
+      <div class="ct-why-grid">
+        <div class="ct-why-col">
+          <div class="ct-why-col-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15 14"/></svg>
+          </div>
+          <p>Some people have spare time.</p>
+        </div>
+        <div class="ct-why-col">
+          <div class="ct-why-col-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11 H19 L17 19 H7 Z M9 11 V7 Q9 5 12 5 Q15 5 15 7 V11"/></svg>
+          </div>
+          <p>Some people have spare produce.</p>
+        </div>
+        <div class="ct-why-col">
+          <div class="ct-why-col-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 H11 V19 H4 Z M13 5 H20 V19 H13 Z M11 5 L13 5 M11 19 L13 19"/></svg>
+          </div>
+          <p>Some people have knowledge.</p>
+        </div>
+        <div class="ct-why-col">
+          <div class="ct-why-col-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 L13 7 L17 11 L8 20 Z M13 7 L16 4 L20 8 L17 11"/></svg>
+          </div>
+          <p>Some people have tools.</p>
+        </div>
+      </div>
+
+      <p class="ct-why-thesis">
+        Almost everyone has something to offer.<br>
+        Almost everyone needs help sometimes.
+      </p>
+    </section>
+
+    <!-- How it works -->
+    <div class="ct-how">
+      <h2>How it works (when memberships open)</h2>
+      <ul>
+        <li><strong>Browsing is free.</strong> Everyone can see all listings, read all comments, understand what the network is offering. No login required.</li>
+        <li><strong>Posting and commenting costs $2 one time.</strong> Not monthly. Not annually. Once, ever. It's the smallest amount we could charge that still filters bots, scammers, and people acting in bad faith. It also helps cover hosting and moderation. <em>If $2 is a real obstacle, email <a href="mailto:hello@rootsgrowinthedark.org" style="color: var(--gold);">hello@rootsgrowinthedark.org</a> &mdash; we'd rather you in than out.</em></li>
+        <li><strong>No direct messages.</strong> All coordination happens in the public comment thread on each listing. Visible to everyone, moderated by the host. This is for safety.</li>
+        <li><strong>You decide your own contact method.</strong> When you post, you choose what to share publicly in your own listing. Phone, email, a meeting place. Your call. Never auto-shared.</li>
+        <li><strong>Email-link sign in only.</strong> No passwords to forget or steal. We email you a one-time link, you click it, you're in. Combined with the $2 contribution this filters most bots and scam accounts.</li>
+        <li><strong>What can you bring?</strong> After signup, you'll get one soft prompt: <em>what might you bring to the trade?</em> A skill, a thing you grow, a kind of help. One line, plain English. You can skip it. You can change it any time. The point is to make the network feel real from day one.</li>
+        <li><strong>Host moderation of first listings.</strong> New members get their first post reviewed before it goes live. Once trusted, posts publish immediately.</li>
+        <li><strong>Trust is local.</strong> Most trades happen between people in the same suburb or region. We will surface nearby listings first when search is built.</li>
+      </ul>
+    </div>
+
+    <!-- Our promises -->
+    <div class="ct-promises" aria-label="Our promises">
+      <div class="ct-promises-label">Our promises</div>
+      <div class="ct-promises-grid">
+        <div class="ct-promise">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5 5 L19 19"/></svg>
+          No subscriptions.
+        </div>
+        <div class="ct-promise">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5 5 L19 19"/></svg>
+          No advertisements.
+        </div>
+        <div class="ct-promise">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5 5 L19 19"/></svg>
+          No algorithms.
+        </div>
+        <div class="ct-promise">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 L10 17 L19 7"/></svg>
+          Just neighbours helping neighbours.
+        </div>
+      </div>
+      <p style="margin-top: 18px; text-align:center; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14.5px; line-height: 1.55; padding-top: 14px; border-top: 1px solid var(--rule);">
+        Most people want to help and be helped. Good communities make it easier for those people to find each other, and safer for everyone involved.
+      </p>
+    </div>
+
+    <!-- ABOUT THE MONEY -->
+    <section class="ct-section" style="max-width: 760px;" aria-label="About the money">
+      <h2>About the money.</h2>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 18px;">
+        This isn't a business. We don't earn anything from your exchanges. The $2 to post or comment is a one-time barrier so bots and scammers can't flood the site, and so the lights stay on. That's it. Every favour that moves between members stays between members.
+      </p>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 18px;">
+        Most platforms make their money from your trades. They are middlemen by design. This isn't that. The community trade is what people used to do for each other before they were taught that every kindness had a price tag.
+      </p>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 18px;">
+        A neighbour fixing your tail light in exchange for vegetables isn't a transaction. It's a relationship. And relationships are how communities used to thrive, before the modern economy made looking after each other feel like an extra rather than the point.
+      </p>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.7; color: var(--ink); margin: 26px 0 0; font-style: italic; text-align: center; padding-top: 22px; border-top: 1px solid var(--gold-soft);">
+        We're not inventing something new. We're remembering something old. The more of us who join, the more of us remember.
+      </p>
+    </section>
+
+    <!-- A NOTE FROM KAYLA -->
+    <section class="ct-section" style="max-width: 720px;" aria-label="A note from Kayla">
+      <div style="padding: 30px 32px; background: rgba(15, 13, 11, 0.5); border-left: 3px solid var(--oxblood-bright);">
+        <div style="font-family: var(--font-caps); font-size: 10px; letter-spacing: 4px; color: var(--oxblood-bright); text-transform: uppercase; margin-bottom: 14px;">A note from Kayla, who built this</div>
+        <p style="font-family: 'Cormorant Garamond', serif; font-size: 16.5px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 14px;">
+          The Community Trade exists because I lived the lesson myself. I lost my super in the First Guardian Master Fund collapse, had no idea where to begin, and the first real help I got was from strangers in a Facebook group who were in the same situation. We figured it out together. Nobody was paid. Nobody was selling. People just turned up for each other.
+        </p>
+        <p style="font-family: 'Cormorant Garamond', serif; font-size: 16.5px; line-height: 1.7; color: var(--ink); margin: 0; font-style: italic;">
+          This site is the same idea, on purpose, with a place to keep it. <a href="about.html" style="color: var(--gold);">Read the longer version &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- SAFETY PANEL -->
+    <section class="ct-safety" aria-label="Community safety">
+      <div class="ct-safety-label">Community safety</div>
+      <h2>Trust is earned. Slowly.</h2>
+      <p class="ct-safety-intro">
+        Most exchanges go well. A few don't. These are the habits of people who keep themselves and others safe.
+      </p>
+      <ul class="ct-safety-list">
+        <li><strong>Meet in public for first exchanges.</strong> A cafe, a library carpark, a community centre. Save someone's home for after trust is built.</li>
+        <li><strong>Bring someone if you feel uncertain.</strong> A friend, a family member, a neighbour. Saying "I'll bring my brother" is a complete sentence.</li>
+        <li><strong>You decide what to share, and when.</strong> Phone number, email, address. Nobody is entitled to your personal details.</li>
+        <li><strong>Trust grows in small steps.</strong> A first swap. A second. A favour returned. Nothing has to be big to be real.</li>
+        <li><strong>Children, vulnerable adults, and money.</strong> Anything involving these deserves slower trust and a witness. Working with Children Checks are not a formal requirement here, but they're sensible if children are involved.</li>
+        <li><strong>Trust your gut.</strong> If something feels off, it probably is. You owe no one an explanation for walking away.</li>
+        <li><strong>Report behaviour that worries you.</strong> Use the report link on any listing, or email <a href="mailto:hello@rootsgrowinthedark.org" style="color: var(--gold);">hello@rootsgrowinthedark.org</a>. Listings, comments, and accounts that break the rules will be removed.</li>
+      </ul>
+      <div class="ct-safety-footer">
+        Read the full <a href="community-guidelines.html">Community Guidelines</a> for what's welcome, what isn't, and how moderation works.
+      </div>
+    </section>
+
+    <!-- CTA: trade is live -->
+    <div class="ct-gate">
+      <div class="ct-gate-label">THE TRADE IS OPEN</div>
+      <h2>Join your neighbours. $2 once, no subscription.</h2>
+      <p>
+        Browse listings free, no login needed. To post or comment, sign in with your email and make a one-time $2 contribution. That filters bots, signals you are real, and helps cover the running costs of the community side.
+      </p>
+      <p style="margin-top: 18px;">
+        <a href="trade.html" class="btn btn-primary" style="display:inline-flex; padding: 12px 28px; font-size: 13px; margin-right: 8px;">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12 L11 15 L16 9"/></svg>
+          Browse listings
+        </a>
+        <a href="login.html" class="btn btn-primary" style="display:inline-flex; padding: 12px 28px; font-size: 13px;">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20 Q3 14 8 14 Q13 14 13 20 M11 20 Q11 14 16 14 Q21 14 21 20"/></svg>
+          Sign in or join
+        </a>
+      </p>
+      <p style="font-size: 13px; margin-top: 16px;">
+        Curious first? <a href="trade-join.html" style="color: var(--gold);">What you get for $2 &rarr;</a><br>
+        Read the <a href="community-guidelines.html" style="color: var(--gold);">Community Guidelines</a> before you post.
+      </p>
+    </div>
+
+    <!-- Closing whisper -->
+    <aside class="ct-closing-whisper" aria-label="A closing thought">
+      <svg class="tree-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round">
+          <path d="M32 32 Q32 22, 32 12"/><path d="M32 20 Q25 16, 18 12"/><path d="M32 20 Q39 16, 46 12"/>
+          <path d="M32 26 Q26 22, 22 18"/><path d="M32 26 Q38 22, 42 18"/>
+          <path d="M32 32 Q32 42, 32 52"/><path d="M32 36 Q24 42, 16 50"/><path d="M32 36 Q40 42, 48 50"/>
+          <path d="M32 42 Q26 48, 20 54"/><path d="M32 42 Q38 48, 44 54"/>
+        </g>
+      </svg>
+      <p class="ct-closing-whisper-line">
+        We are the roots. Quietly growing beneath everything.
+      </p>
+    </aside>
+
+    <footer>
+      <div class="footer-tagline" style="text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold-soft); font-size: 14.5px; letter-spacing: 1px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule);">
+        Roots grow in the dark. Connections grow in community.
+      </div>
+      <div class="footer-meta">
+        <span>Browsing is free. Always.</span>
+        <a href="support.html">Grow the Roots</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+
+<script>
+  // Per-zone state filter
+  (function () {
+    var zones = document.querySelectorAll('.ct-category-zone');
+    zones.forEach(function (zone) {
+      var pills = zone.querySelectorAll('.ct-zone-state-pill');
+      var listings = zone.querySelectorAll('.ct-zone-listings .ct-zone-listing');
+      var emptyState = zone.querySelector('.ct-zone-empty');
+      function filter(state) {
+        var visibleCount = 0;
+        listings.forEach(function (el) {
+          var match = state === 'all' || el.getAttribute('data-state') === state;
+          el.hidden = !match;
+          if (match) visibleCount++;
+        });
+        if (emptyState) emptyState.hidden = (visibleCount > 0 || state === 'all');
+      }
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          filter(pill.getAttribute('data-state'));
+        });
+      });
+    });
+  })();
+
+  // Smooth-scroll for sidebar symbol links
+  (function () {
+    var links = document.querySelectorAll('.ct-symbol-link, .ct-sidebar-heart');
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href');
+        if (href && href.charAt(0) === '#') {
+          var target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', href);
+          }
+        }
+      });
+    });
+  })();
+
+  // Scroll-triggered fade-in for category zones
+  (function () {
+    var zones = document.querySelectorAll('.ct-category-zone');
+    if (!('IntersectionObserver' in window) || !zones.length) {
+      // Fallback: reveal everything immediately if no IO support
+      zones.forEach(function (z) { z.classList.add('ct-revealed'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ct-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px 0px -10% 0px',
+      threshold: 0.12
+    });
+    zones.forEach(function (z) { observer.observe(z); });
+  })();
+</script>
+
+<script src="safety.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+ROOTS GROW IN THE DARK - Full Doc List
+Total: 276 docs across 12 clusters
+Site: rootsgrowinthedark.org
+
+======================================================================
+CIVIC LIFE & RIGHTS  (7 docs)
+======================================================================
+  - AEC, Voting, and Elections - The Basics
+  - AHRC in Full - Australian Human Rights Commission
+  - Freedom of Information — Requesting Government Documents in Australia
+  - How Australian Laws Are Made, Funded, and Overseen
+  - How to Use AustLII - Free Australian Law for Citizens
+  - Legal Framework: Australian Surveillance and Infrastructure
+  - The Citizen's Companion - Acting on Your Rights in Australia
+
+======================================================================
+COMMUNITY & MUTUAL AID  (2 docs)
+======================================================================
+  - Community and Collective Action - Doing It Together
+  - Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms
+
+======================================================================
+ENVIRONMENT, FOOD & CLIMATE  (11 docs)
+======================================================================
+  - Australian Climate Policy and the EPBC Act - Targets, Schemes, and Environmental Law
+  - Climate Change Authority in Full
+  - CSIRO and Federal Research System in Full
+  - Energy Grid Telemetry and Household Data Flows in Australia
+  - Grocery Shopping Cheat Sheet - Australia
+  - Growing Food in Australia - The Low-Data Alternative
+  - Murray-Darling Basin and Water Policy in Full
+  - Net Zero and Surveillance in Australia
+  - The Australian Environment — Who Manages, Who Regulates, Where to Find Information
+  - The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley
+  - Water Quality — What's in Your Tap, What's in Bottled, What Australia Regulates
+
+======================================================================
+FAMILY & EDUCATION  (8 docs)
+======================================================================
+  - Adoption in Australia - State Processes
+  - Child Care Subsidy - The Federal Payment That Pays Childcare
+  - Child Support in Australia - Assessments, Objections, and the Change of Assessment Process
+  - Childcare Sector in Full
+  - Marriage and Celebrants - The Federal Process
+  - School Curriculum in Australia — What Kids Are Actually Taught
+  - Tertiary Education in Full - Universities, TAFE, and VET
+  - The Australian Education System - Schools, TAFE, Universities, Childcare
+
+======================================================================
+GOVERNMENT & AGENCIES  (168 docs)
+======================================================================
+  - ABC, SBS, and Public Broadcasting in Full
+  - Aboriginal Self-Determination in Australia — Sector, Structure, History
+  - ABS - The Australian Bureau of Statistics in Full
+  - ACCC and Consumer Rights - The Federal Consumer Regulator
+  - ACCC in Full - The Australian Competition and Consumer Commission
+  - ACMA - The Telecommunications and Media Regulator
+  - ADHD in Australia — Diagnosis, Treatment, and Support
+  - Administrative Review Tribunal - The Federal Tribunal That Hears Almost Everything
+  - AEMC in Full - Australian Energy Market Commission
+  - AEMO in Full - Australian Energy Market Operator
+  - AER in Full - Australian Energy Regulator
+  - AFCA - Australian Financial Complaints Authority
+  - AFP and Federal Policing in Full
+  - AMSA in Full - Australian Maritime Safety Authority
+  - ANAO and Auditor-General in Full
+  - APVMA and FSANZ - Pesticides and Food Safety in Full
+  - ARPANSA - Radiation Safety, 5G, X-rays, EMF
+  - Artificial Food Colours — What's in the Food, What's Banned Where, What the Evidence Shows
+  - Artificial Intelligence — What It Actually Is, How It Works, What It Means for Australia
+  - ASIO and Australian Security Intelligence in Full
+  - ATO - The Australian Taxation Office in Full
+  - Australia Post in Full
+  - Australian Border Force in Full
+  - Australian Bureau of Statistics - Census and Statistics
+  - Australian Cultural Institutions in Full
+  - Australian Defence Force (ADF) and Department of Defence in Full
+  - Australian Gas Industries - East Coast, West Coast, and the Domestic Reservation Story
+  - Australian History — A Civilian's Map of the Major Events
+  - Australian Honours System
+  - Australian Public Service - How the APS Actually Works
+  - Australian Renewable Energy Transition in Full
+  - Autism in Australia — Diagnosis, NDIS, and Support
+  - Bankruptcy and Personal Insolvency (AFSA)
+  - Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia
+  - Birth and Death Registration - State BDM Process
+  - Breast Implant Illness (BII) and Implant-Associated Cancers — Australian Guide
+  - Budgeting Basics — Knowing Where Your Money Goes
+  - Bullying — Workplace, School, Online, Neighbour. What It Is, What It Isn't, and What Actually Works
+  - Bureau of Meteorology (BoM) in Full
+  - Cancer in Australia — Patient Navigator
+  - Cancer Research Funding in Australia - Where the Money Goes and Where It Does Not
+  - Carer Payment and Carer Allowance - The Payments Most Carers Are Missing
+  - CASA and Aviation Safety in Full
+  - Centrelink and Services Australia - Navigation Guide
+  - Centrelink Concession Cards - PCC, HCC, LIHCC, CSHC
+  - Centrelink CRN - Customer Reference Number
+  - Chronic Diseases in Australia — A Patient's Navigator
+  - Clearing Your Digital History — Phones, Computers, Accounts
+  - Closing the Gap — The National Agreement, Targets, and Where Progress Stands
+  - Coding and Tech Skills Pathways in Australia — Free to Career-Ready
+  - Confirmation Bias — Why You See What You Expect
+  - Coroner's Court - Investigating Deaths
+  - COVID-19 in Australia - A Sourced Timeline
+  - Creative Industries in Australia — Funding, Rights, Pathways
+  - Critical Thinking — How to Read Claims, Evidence, and Sources
+  - Cryptocurrency — What It Is, How It's Regulated, and Where the Scams Live
+  - Defence, AUKUS, and the National Security Apparatus
+  - Dental Health in Australia — Why It's Hard, What Help Exists
+  - Department of Health and Aged Care in Full
+  - Designs - IP Australia
+  - DFAT - Department of Foreign Affairs and Trade in Full
+  - Disability Employment Services (DES) - The Parallel Pathway
+  - Disability Support Pension - The Pension That Is Hardest to Get
+  - Dispute Processes - AFCA, ASIC, APRA, and the Complaint Pathway
+  - Driver Licence - State-by-State Basics
+  - Electricity, the Big Three Gentailers, and the East Coast Market
+  - EMFs, 5G, and Wireless Radiation — Claims, Evidence, Uncertainty
+  - Equal Pay, the Gender Pay Gap and WGEA — Where Australia Sits
+  - Family Tax Benefit - The Detail
+  - Federal Cabinet and the Executive in Full
+  - Federal Courts in Full - High Court, Federal Court, FCFCOA
+  - Federal Funding Agreements and National Agreements in Full
+  - First Guardian and Shield - The $1 Billion Superannuation Fraud
+  - Fluoridation in Australia — Public Health Policy, Coverage, and the Scientific Debate
+  - Foreign Investment Review Board (FIRB)
+  - Free Websites and Digital Tools for Australians
+  - Gambling Regulation and Harm in Full
+  - Geoengineering and Contrails — What's Real, What's Proposed, What's Conspiracy
+  - Giving Birth in Australia — Your Choices, Your Rights, Your Costs
+  - Glyphosate — Why Regulators Disagree, What the Evidence Actually Says
+  - Growing Your Own Vegetables Properly — Australian Climate Zones, What Works
+  - Gut Health and the Microbiome — Evidence vs Marketing
+  - Hansard - Parliamentary Records
+  - Historical and Systemic Injustices in Australia — Recognition and Redress Pathways
+  - Home Loans — Australian-Owned Lenders, Mutuals, and How to Verify
+  - Homeschooling in Australia — How Each State Actually Works
+  - Interest Rates in Australia — Who Sets Them, How They Move, What They Do to You
+  - Leadership and Board Service in Australia — Pathways and Duties
+  - Local Council - The Government Closest to You
+  - Local Council Typology — The Different Kinds of Councils in Australia
+  - Logical Fallacies — Common Patterns of Broken Reasoning
+  - Manufactured Division — How Civilian Conflict Can Serve Power
+  - Media and Communication Systems in Australia — How Information Flows
+  - Medical Specialists in Australia — How the Referral System Actually Works
+  - Men's Health and the Issues Men Face — Australian Navigator
+  - Mining, Resources, and the Sovereign Wealth Question
+  - myGov - The Gateway to Federal Services
+  - NACC in Full - National Anti-Corruption Commission
+  - Name Change - State BDM Process and What Comes Next
+  - National Archives of Australia (NAA) in Full
+  - Native Title Basics
+  - NIAA and First Nations Services in Full
+  - No Tax for Some - Who Pays Zero Australian Corporate Tax and Why
+  - Nugan Hand Bank - The Australian Banking Scandal That Closed the Banking History Arc
+  - OAIC in Full - Office of the Australian Information Commissioner
+  - Office for Women and Federal Gender Policy in Full
+  - Office of National Intelligence (ONI) in Full
+  - Ombudsmen Navigator - Which Free Referee for Which Problem
+  - Open Data in Australia — Where the Free Numbers Live
+  - Pandemics in Australia — Preparedness, Response, History
+  - Patents - IP Australia
+  - Peer Review — What It Actually Does (And What It Doesn't)
+  - Personal Finance and Financial Counselling — Free Help When You're Behind
+  - Personal Security Lockdown — Stopping Your Info From Being Hacked and Leaked
+  - Pesticides in Australia — Regulation, Exposure, What's Known
+  - Petitions, Submissions, and Engaging with Parliament
+  - PFAS — Forever Chemicals, Williamtown, Oakey, Katherine, and Why They're in 95%+ of Australians
+  - Phone Privacy Controls — Apple and Android, Step by Step
+  - Police Complaints - State and Federal Pathways
+  - Police Powers, Arrest, and Your Rights in Australia
+  - Policy and Legislation in Australia — How a Bill Becomes a Law
+  - Practical Skills the School System Doesn't Teach
+  - Productivity Commission in Full
+  - Propaganda — What It Is, How to Spot It, How to Defend Yourself
+  - Public Records in Australia — What's Available, Who Holds It, How to Access
+  - Public Trustees and State-Administered Estates
+  - Rare Genetic Conditions in Australia — Diagnosis, Testing, Support
+  - Refugee and Protection Visas - Australia's Humanitarian Pathway
+  - Religion, Secularism and Religious Freedom in Australia
+  - Risk and Probability — Why Small Numbers Feel Big
+  - Royal Commissions and Public Inquiries - How They Work, How to Engage
+  - Royal Commissions in Full - The Complete Framework
+  - Scientific Method — How Knowledge Is Actually Produced
+  - Seed Oils — Claims, Evidence, Uncertainty
+  - Shares, ETFs, and Investing in Australia — The Honest Beginner Guide
+  - Sleep — What Works, What Doesn't, What to Do When It's Broken
+  - SOCI Act and Critical Infrastructure in Full
+  - Sport Integrity Australia in Full
+  - Stalkerware Detection — Is Someone Tracking You Through Your Phone?
+  - State and Territory Governments in Full
+  - State EPAs and Environmental Regulation in Full
+  - State Public Transport Authorities in Full
+  - Statistics Literacy — Reading Numbers Without Being Fooled
+  - Statutory Declarations and Justices of the Peace
+  - Stolen Generations Deep Supports — Link-Up, Healing, Reparations
+  - Stolen Generations Services and Support in Full
+  - System Navigation in Australia - The Things That Bank On You Not Knowing
+  - Telecommunications Industry Ombudsman (TIO) — How to Lodge, What They Do
+  - The Australian Constitution - What It Says, What It Doesn't, How It Constrains Power
+  - The Australian Migration System in Full
+  - The Australian Passport - Application, Renewal, Lost or Stolen
+  - The Dismissal of 1975 — Reserve Powers, Whitlam, Kerr
+  - The Frontier Wars — Contested History of the Australian Colonial Period
+  - The United Nations - What It Is, What It Isn't, and Australia's Relationship
+  - The Voice Referendum 2023 — What Was Proposed, How Australia Voted
+  - The World Economic Forum - What It Is, What It Isn't, and Australia's Relationship
+  - The World Health Organization - What It Is, What It Isn't, and Australia's Relationship
+  - Transport Systems in Australia — Roads, Rail, Air, Sea, Public Transit
+  - Vaccine Injury Compensation in Australia — The Scheme, Eligibility, How to Claim
+  - Vehicle Registration - State-by-State Basics
+  - Veterans' Affairs - DVA, Claims, and the System After the Royal Commission
+  - Visas and Immigration - Australian Basics
+  - Vitamins and Supplements — What Works and What Doesn't
+  - Voluntary Assisted Dying (VAD) in Australia — State-by-State
+  - Walking Tracks Australia — A Civilian's Map
+  - Why we don't list certain companies — our editorial position
+  - Women's Gynaecological Issues — Endometriosis, PCOS, Adenomyosis, Fibroids, Pelvic Pain
+  - Working with Children Check - State-by-State
+
+======================================================================
+HEALTH & BODY  (27 docs)
+======================================================================
+  - Aged Care in Australia - The Sector, the Royal Commission, and the Path Through
+  - AHPRA - The Health Practitioner Regulator
+  - AHPRA in Full - Australian Health Practitioner Regulation Agency
+  - AIHW in Full - Australian Institute of Health and Welfare
+  - Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters
+  - BPA and the Bisphenol Family — Receipts, Can Linings, and the Regrettable Substitution Problem
+  - Burnout — What It Is, What It Isn't, and What Actually Helps
+  - Clothing Chemistry — Formaldehyde, PFAS, Dyes, Flame Retardants, and What Your Skin Touches All Day
+  - Cosmetics + Personal Care Chemistry — The ~11 vs ~1,400 Banned Ingredient Gap
+  - Endocrine Disruptors — What They Are, How They Work, and Why Australian Regulation Lags
+  - Fertility, Pregnancy, Loss, and the Postnatal Year — What's Going On and What Helps
+  - Foundations - Sleep, Movement, Sun, Breath, and Connection in Australia
+  - Grief — What It Is, What It Isn't, and How to Walk Through It
+  - Household Chemistry — Cleaning Products, Air Fresheners, Cookware, Dry Cleaning, and Why Indoor Air Is Usually Dirtier Than Outdoor
+  - Medicare and the Safety Nets - Bulk Billing, Gaps, and the Money You Are Leaving on the Table
+  - Mental Health in Australia - Pathways, Crisis Support, and Practical Help
+  - Microplastics — In the Placenta, Testes, Breast Milk, Blood, and Semen
+  - NDIA - National Disability Insurance Agency in Full
+  - NDIS - National Disability Insurance Scheme
+  - NDIS Quality and Safeguards Commission in Full
+  - PBS and the PBS Safety Net - Cheaper Medicine and the Money Most People Miss
+  - Period Products + Women's Hygiene Chemistry — Tampons, Pads, Cups, and Period Underwear
+  - Phthalates — The Plasticiser and Fragrance Carrier Class
+  - Reproductive and Hormonal Health in Australia - The Under-Served Layer
+  - TGA in Full - Therapeutic Goods Administration
+  - TGA Pharmacovigilance - Adverse Event Reporting and Drug Safety Monitoring in Australia
+  - Voluntary Assisted Dying - State-by-State Eligibility and Process
+
+======================================================================
+HOUSING  (4 docs)
+======================================================================
+  - Housing, Rental, and Neighbour Disputes in Australia
+  - Land Titles and the Torrens System in Full
+  - Public Housing and Homelessness Services in Full
+  - Strata and Body Corporate
+
+======================================================================
+LAW & JUSTICE  (11 docs)
+======================================================================
+  - Australian Courts and Tribunals - Where to Go for What
+  - Civil Lawsuits and Disputes — When to Sue, When to Settle, When to Walk Away
+  - Consumer Rights in Australia - Australian Consumer Law and Right to Repair
+  - Discrimination Law - Federal and State Protections, Complaints Pathways
+  - Family Law - Separation, Divorce, Parenting Orders, Property
+  - Free Legal Help - Legal Aid, Community Legal Centres, Duty Lawyers
+  - Trade Marks - Protecting Your Brand in Australia
+  - Travel Rights in Australia - Flights, Cruises, Accommodation, and Travel Insurance
+  - Whistleblower Protections - The Federal and State Framework
+  - Wills, Power of Attorney, and Guardianship - Planning for When You Cannot Decide
+  - Your Rights as an Australian — A Civilian's Guide
+
+======================================================================
+MONEY & TAX  (17 docs)
+======================================================================
+  - APRA - The Australian Prudential Regulation Authority in Full
+  - ASIC - The Australian Securities and Investments Commission in Full
+  - ASIC Company Search - How to Look Up a Business
+  - AUSTRAC and Anti-Money Laundering Reporting
+  - AUSTRAC in Full - Australian Transaction Reports and Analysis Centre
+  - Australian Banking - The People's Bank That Wasn't, the Four Pillars, and the Royal Commission
+  - Cash and Payment Privacy in Australia
+  - Family Trusts in Australia — How They Actually Work
+  - HECS-HELP and the HELP Loan System
+  - Individual Tax Returns - Deductions, Offsets, and What You Can Actually Claim
+  - Insurance - Home, Car, Health, Life, Income
+  - Mortgages and Credit Ratings - Borrowing, Refinancing, and the Score Banks Use
+  - RBA and Monetary Policy in Full
+  - Superannuation in Australia — The System, Your Choices, Your Rights
+  - Tax and BAS — Plain-English Guide for Australian Individuals and Small Business
+  - The RBA, Government Spending, and the 16 Rate Rises
+  - Treasury and Fiscal Policy in Full
+
+======================================================================
+SAFETY & CRISIS SUPPORT  (4 docs)
+======================================================================
+  - Emergency Preparedness in Australia - Bushfire, Flood, Cyclone, Heat, and Blackout
+  - Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family
+  - Modern Slavery and the Anti-Slavery Commissioner in Full
+  - Suicide — Crisis Support, Pathways, and Care
+
+======================================================================
+TECHNOLOGY, PRIVACY & SURVEILLANCE  (9 docs)
+======================================================================
+  - ACSC and Australian Cyber Security Strategy in Full
+  - Cyber Security Basics for Australians
+  - Data Centres
+  - eSafety Commissioner in Full
+  - Information Hygiene - Recognising Manipulation Without Losing Your Mind
+  - NBN, Telcos, and the Telecommunications Industry Ombudsman
+  - Surveillance Cameras
+  - The Identity Layer in Australia - Source Map
+  - Workplace Surveillance in Australia
+
+======================================================================
+UNKNOWN  (1 docs)
+======================================================================
+  - AI, Data Centres, and the Environmental Cost
+
+======================================================================
+WORK & WORKPLACE  (7 docs)
+======================================================================
+  - ACTU and Trade Unions in Full
+  - Australian Apprenticeships and Traineeships
+  - Fair Work - Awards, Enterprise Agreements, Unfair Dismissal, and Workplace Rights
+  - Fair Work Commission in Full
+  - Starting a Business - ABN, ASIC, GST, Insurance
+  - Workforce Australia - Employment Services for Job Seekers
+  - Working Holiday Visa

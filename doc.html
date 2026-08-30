@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading - Roots Grow in the Dark</title>
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- D3 + Markmap for mind map rendering. Same library used to generate the existing MIND MAPS files. -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18"></script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-lib@0.18/dist/browser/index.iife.min.js"></script>
+
+<!-- Marked for the prose view. -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+
+<style>
+  /* View toggle and doc-specific layout */
+  .view-toggle {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .view-toggle button {
+    background: transparent;
+    border: 1px solid var(--rule-mid);
+    color: var(--ink-soft);
+    padding: 6px 14px;
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .view-toggle button:hover {
+    border-color: var(--gold-soft);
+    color: var(--ink);
+  }
+  .view-toggle button.active {
+    border-color: var(--gold-soft);
+    background: rgba(201, 169, 97, 0.08);
+    color: var(--ink);
+  }
+
+  #mapView {
+    width: 100%;
+    margin: 0 auto 40px;
+    background: #0d0d10;
+    border: 1px solid var(--rule);
+    padding: 0;
+    overflow: hidden;
+  }
+  #markmap {
+    display: block;
+    width: 100%;
+    height: 75vh;
+    min-height: 600px;
+  }
+  /* Markmap styling for the dark theme */
+  #markmap .markmap-node > circle {
+    fill: #c9a961;
+    stroke: #8a7a5c;
+  }
+  #markmap .markmap-link {
+    stroke: #8a7a5c !important;
+    stroke-opacity: 0.6;
+  }
+  #markmap text {
+    fill: #e8e4dc !important;
+    font-family: 'Cormorant Garamond', serif !important;
+  }
+  #markmap foreignObject div {
+    color: #e8e4dc !important;
+    font-family: 'Cormorant Garamond', serif !important;
+  }
+  #markmap foreignObject a {
+    color: #c9a961 !important;
+    border-bottom: 1px dotted #8a7a5c;
+  }
+
+  .map-hint {
+    text-align: center;
+    color: var(--ink-deep);
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .doc-error {
+    display: none;
+    padding: 40px;
+    border: 1px dashed var(--ink-deep);
+    text-align: center;
+    color: var(--ink-mute);
+  }
+
+  /* ---- Collapsible section accordions (prose view) ----
+     Elderly / low-digital-literacy readers can scan the section titles
+     and open only what they need. Native <details> so it prints,
+     finds-in-page, and reads aloud when open. Default: expanded. */
+  .accordion-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin: 0 0 10px;
+    flex-wrap: wrap;
+  }
+  .accordion-controls button {
+    background: transparent;
+    border: 1px solid var(--rule-mid);
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    min-height: 40px;
+    font-family: var(--font-caps);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .accordion-controls button:hover {
+    border-color: var(--gold-soft);
+    color: var(--ink);
+  }
+  details.doc-accordion {
+    border-top: 1px solid var(--rule);
+  }
+  details.doc-accordion:last-of-type {
+    border-bottom: 1px solid var(--rule);
+  }
+  details.doc-accordion > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    list-style: none;
+    padding: 6px 4px;
+    min-height: 44px;
+  }
+  details.doc-accordion > summary::-webkit-details-marker { display: none; }
+  details.doc-accordion > summary::after {
+    content: "\2304"; /* chevron down */
+    font-size: 26px;
+    line-height: 1;
+    color: var(--gold-soft);
+    flex: 0 0 auto;
+    transition: transform 0.2s ease;
+  }
+  details.doc-accordion:not([open]) > summary::after { transform: rotate(-90deg); }
+  details.doc-accordion > summary h2 {
+    margin: 0;
+    flex: 1 1 auto;
+  }
+  details.doc-accordion > summary:hover h2 { color: var(--gold); }
+  details.doc-accordion > summary:focus-visible {
+    outline: 2px solid var(--gold-soft);
+    outline-offset: 2px;
+  }
+  .doc-accordion-body { padding: 2px 4px 14px; }
+  @media print {
+    .accordion-controls { display: none !important; }
+    details.doc-accordion > summary::after { display: none !important; }
+    details.doc-accordion, .doc-accordion-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+
+    <nav class="nav">
+      <a href="community.html" class="nav-item"><img src="images/community/community-trade-tile.webp" class="nav-img" alt="" loading="lazy">Community Trade</a>
+      <a href="directory.html" class="nav-item"><img src="images/community/business-directory-tile.webp" class="nav-img" alt="" loading="lazy">Business Directory</a>
+      <a href="library.html" class="nav-item"><img src="images/community/library-tile.webp" class="nav-img" alt="" loading="lazy">Library</a>
+      <a href="system-maps.html" class="nav-item"><img src="images/community/system-maps-tile.webp" class="nav-img" alt="" loading="lazy">System Maps</a>
+      <a href="merch.html" class="nav-item"><img src="images/community/merch-tile.webp" class="nav-img" alt="" loading="lazy">Merch</a>
+      <a href="about.html" class="nav-item"><img src="images/community/about-tile.webp" class="nav-img" alt="" loading="lazy">About</a>
+      <a href="join.html" class="nav-item"><img src="images/community/ways-to-contribute-tile.webp" class="nav-img" alt="" loading="lazy">Ways to Contribute</a>
+      <a href="mailto:hello@rootsgrowinthedark.org" class="nav-item"><img src="images/community/get-in-touch-tile.webp" class="nav-img" alt="" loading="lazy">Get in Touch</a>
+    </nav>
+
+    <div class="sidebar-quote"><p>Information that is already public should be findable.</p></div>
+  </aside>
+
+  <main>
+
+    <div class="topbar">
+      <a href="javascript:void(0)" id="back-to-map" class="btn" style="border-color: var(--gold-soft); color: var(--ink-soft); padding: 5px 10px; font-size: 10px; letter-spacing: 1.5px; gap: 4px;">
+        <svg viewBox="0 0 24 24" style="width: 11px; height: 11px;"><path d="M15 6 L9 12 L15 18"/></svg>
+        <span id="back-to-map-label">Back</span>
+      </a>
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+    </div>
+    <script>
+      // Back button — return to whichever page brought you here (library,
+      // search, cluster, system-map, a related-doc link on another doc).
+      // Falls back to the library if the referrer is empty or off-site.
+      (function(){
+        var b = document.getElementById('back-to-map');
+        var label = document.getElementById('back-to-map-label');
+        if (!b) return;
+
+        var ref = document.referrer;
+        var sameOrigin = false;
+        try {
+          if (ref) {
+            var refUrl = new URL(ref);
+            sameOrigin = refUrl.origin === window.location.origin;
+          }
+        } catch (e) { /* ignore malformed referrer */ }
+
+        // Give the label a hint about where "Back" goes, when we can tell.
+        if (label && sameOrigin) {
+          var page = ref.split('/').pop().split('?')[0].split('#')[0];
+          var map = {
+            'library.html': 'Back to library',
+            'system-maps.html': 'Back to map',
+            'search.html': 'Back to search',
+            'index.html': 'Back to home',
+            'saved.html': 'Back to saved',
+            'community.html': 'Back to community',
+            'cluster.html': 'Back to cluster'
+          };
+          if (map[page]) label.textContent = map[page];
+        }
+
+        b.addEventListener('click', function(){
+          if (sameOrigin && history.length > 1) { history.back(); return; }
+          location.href = 'library.html';
+        });
+      })();
+    </script>
+
+    <div class="doc-header">
+      <div class="doc-cluster-tag" id="docCluster">Loading</div>
+      <h1 id="docTitle" style="text-align:center; margin-bottom: 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 5vw, 48px); letter-spacing: 3px; color: var(--ink);">Loading...</h1>
+      <div class="doc-verified" style="text-align:center;">
+        <span id="docVerified"></span>
+        <span class="doc-divider" id="readingTimeDivider" style="display:none;">·</span>
+        <span id="readingTime" style="display:none;"></span>
+      </div>
+    </div>
+
+    <!-- View toggle -->
+    <div class="view-toggle">
+      <button class="active" id="btnMap" onclick="showView('map')">Mind Map</button>
+      <button id="btnText" onclick="showView('text')">Read Full Text</button>
+      <button id="btnFit" onclick="fitMap()" title="Fit whole tree to view">Fit to view</button>
+      <button id="btnPrint" onclick="window.print()" title="Print or save as PDF" aria-label="Print or save as PDF">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M6 9V4h12v5M6 15h12v5H6zM6 11h12v4H6z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+        Print
+      </button>
+      <button id="btnListen" onclick="toggleReadAloud()" title="Read this document aloud" aria-label="Read this document aloud">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M3 9v6h4l5 4V5L7 9H3zM16 7a5 5 0 0 1 0 10M19 4a8 8 0 0 1 0 16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="btnListenLabel">Listen</span>
+      </button>
+      <button id="btnSave" onclick="toggleSave()" title="Save this doc to your reading list" aria-label="Save this doc to your reading list">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M5 3 H19 V21 L12 17 L5 21 Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <span id="btnSaveLabel">Save</span>
+      </button>
+    </div>
+
+    <p class="map-hint">Click a node to expand. Drag to pan. Scroll to zoom. Press "Fit to view" to see the whole tree.</p>
+
+    <!-- Mind Map View -->
+    <div id="mapView">
+      <svg id="markmap"></svg>
+    </div>
+
+    <!-- Text View -->
+    <article id="textView" class="prose" style="display: none;">
+      <nav class="doc-toc" id="docToc" style="display:none;" aria-label="On this page">
+        <h4>On this page</h4>
+        <ul id="tocList"></ul>
+      </nav>
+      <div id="docContent">
+        <p style="text-align:center; color: var(--ink-deep); font-style: italic; padding: 40px 0;">Loading document...</p>
+      </div>
+    </article>
+
+    <!-- Related documents - auto-built from "See also in this folder" in the markdown -->
+    <aside class="related-docs" id="relatedDocs" style="display:none;" aria-label="Related documents">
+      <h4>Related Documents</h4>
+      <ul id="relatedList"></ul>
+    </aside>
+
+    <!-- Error fallback -->
+    <div class="doc-error" id="docError">
+      <p style="font-size: 18px; margin-bottom: 14px;">Document not found.</p>
+      <p><a href="library.html" style="color: var(--gold);">Return to the library</a> or <a href="index.html" style="color: var(--gold);">go home</a>.</p>
+    </div>
+
+    <!-- Closing whisper - the doc's quiet sign-off, returning the reader to the project's larger why -->
+    <aside class="closing-whisper" id="closingWhisper" aria-label="A closing thought">
+      <div class="closing-whisper-ornament">
+        <svg viewBox="0 0 60 16" aria-hidden="true">
+          <path d="M0 8 H22 M38 8 H60" stroke="#8a7a5c" stroke-width="0.6" fill="none"/>
+          <circle cx="30" cy="8" r="2.5" fill="#8a7a5c"/>
+          <path d="M30 4.5 Q32.5 8 30 11.5 Q27.5 8 30 4.5" fill="#5c1a1a"/>
+        </svg>
+      </div>
+      <p class="closing-whisper-line">
+        If something here helped, pass it on. If something here is wrong, flag it. The work is shared.
+      </p>
+      <p class="closing-whisper-mantra">Stay soft. Stay informed. Stay here.</p>
+    </aside>
+
+    <footer>
+      <div class="footer-meta">
+        <span id="docVerifiedFooter">Last verified: May 2026</span>
+        <span>Found an error? <a href="mailto:hello@rootsgrowinthedark.org">Email a correction</a></span>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- Back to top button - appears after scrolling 300px -->
+<button id="backToTop" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path d="M12 4v16M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+// DOC LOADER - dynamic mind map + prose rendering
+// ============================================================
+
+const DOCS = {
+  'abc-sbs-public-broadcasting': { cluster: 'Government & Agencies', title: 'ABC, SBS, and Public Broadcasting in Full' },
+  'abn-business': { cluster: 'Work & Workplace', title: 'Starting a Business - ABN, ASIC, GST, Insurance' },
+  'aboriginal-self-determination': { cluster: 'Civic Life & Rights', title: 'Aboriginal Self-Determination in Australia — Sector, Structure, History' },
+  'abs-census': { cluster: 'Government & Agencies', title: 'Australian Bureau of Statistics - Census and Statistics' },
+  'abs-statistics': { cluster: 'Government & Agencies', title: 'ABS - The Australian Bureau of Statistics in Full' },
+  'accc-consumer': { cluster: 'Government & Agencies', title: 'ACCC and Consumer Rights - The Federal Consumer Regulator' },
+  'accc-full': { cluster: 'Government & Agencies', title: 'ACCC in Full - The Australian Competition and Consumer Commission' },
+  'acma': { cluster: 'Government & Agencies', title: 'ACMA - The Telecommunications and Media Regulator' },
+  'acsc-cyber-security': { cluster: 'Technology, Privacy & Surveillance', title: 'ACSC and Australian Cyber Security Strategy in Full' },
+  'actu-trade-unions': { cluster: 'Work & Workplace', title: 'ACTU and Trade Unions in Full' },
+  'acupuncture-functional-medicine': { cluster: 'Health & Body', title: 'Acupuncture and Functional Medicine in Australia - What They Are, What the Evidence Says, How to Find Practitioners' },
+  'adf-defence-force': { cluster: 'Government & Agencies', title: 'Australian Defence Force (ADF) and Department of Defence in Full' },
+  'adhd-australia': { cluster: 'Health & Body', title: 'ADHD in Australia — Diagnosis, Treatment, and Support' },
+  'adoption': { cluster: 'Family & Education', title: 'Adoption in Australia - State Processes' },
+  'aec-voting': { cluster: 'Civic Life & Rights', title: 'AEC, Voting, and Elections - The Basics' },
+  'aemc': { cluster: 'Government & Agencies', title: 'AEMC in Full - Australian Energy Market Commission' },
+  'aemo': { cluster: 'Government & Agencies', title: 'AEMO in Full - Australian Energy Market Operator' },
+  'aer': { cluster: 'Government & Agencies', title: 'AER in Full - Australian Energy Regulator' },
+  'afca': { cluster: 'Government & Agencies', title: 'AFCA - Australian Financial Complaints Authority' },
+  'afp-federal-policing': { cluster: 'Government & Agencies', title: 'AFP and Federal Policing in Full' },
+  'aged-care': { cluster: 'Health & Body', title: 'Aged Care in Australia - The Sector, the Royal Commission, and the Path Through' },
+  'ahpra': { cluster: 'Health & Body', title: 'AHPRA - The Health Practitioner Regulator' },
+  'ahpra-full': { cluster: 'Health & Body', title: 'AHPRA in Full - Australian Health Practitioner Regulation Agency' },
+  'ahrc': { cluster: 'Civic Life & Rights', title: 'AHRC in Full - Australian Human Rights Commission' },
+  'ai-data-centres-environment': { cluster: 'Technology, Privacy & Surveillance', title: 'AI, Data Centres, and the Environmental Cost' },
+  'aihw': { cluster: 'Health & Body', title: 'AIHW in Full - Australian Institute of Health and Welfare' },
+  'amsa-maritime': { cluster: 'Government & Agencies', title: 'AMSA in Full - Australian Maritime Safety Authority' },
+  'anao': { cluster: 'Government & Agencies', title: 'ANAO and Auditor-General in Full' },
+  'anti-slavery': { cluster: 'Safety & Crisis Support', title: 'Modern Slavery and the Anti-Slavery Commissioner in Full' },
+  'apprenticeships': { cluster: 'Work & Workplace', title: 'Australian Apprenticeships and Traineeships' },
+  'apps-safe-food-products': { cluster: 'Thinking Skills', title: 'Apps for Checking What\'s Actually in Your Food and Products' },
+  'apra': { cluster: 'Money & Tax', title: 'APRA - The Australian Prudential Regulation Authority in Full' },
+  'apvma-fsanz': { cluster: 'Government & Agencies', title: 'APVMA and FSANZ - Pesticides and Food Safety in Full' },
+  'arpansa': { cluster: 'Government & Agencies', title: 'ARPANSA - Radiation Safety, 5G, X-rays, EMF' },
+  'art-navigator': { cluster: 'Government & Agencies', title: 'Administrative Review Tribunal - The Federal Tribunal That Hears Almost Everything' },
+  'artificial-food-colours': { cluster: 'Health & Body', title: 'Artificial Food Colours — What\'s in the Food, What\'s Banned Where, What the Evidence Shows' },
+  'artificial-intelligence': { cluster: 'Technology, Privacy & Surveillance', title: 'Artificial Intelligence — What It Actually Is, How It Works, What It Means for Australia' },
+  'asic': { cluster: 'Money & Tax', title: 'ASIC - The Australian Securities and Investments Commission in Full' },
+  'asic-search': { cluster: 'Money & Tax', title: 'ASIC Company Search - How to Look Up a Business' },
+  'asio-security-intelligence': { cluster: 'Government & Agencies', title: 'ASIO and Australian Security Intelligence in Full' },
+  'ato': { cluster: 'Government & Agencies', title: 'ATO - The Australian Taxation Office in Full' },
+  'austlii-guide': { cluster: 'Civic Life & Rights', title: 'How to Use AustLII - Free Australian Law for Citizens' },
+  'austrac': { cluster: 'Money & Tax', title: 'AUSTRAC and Anti-Money Laundering Reporting' },
+  'austrac-full': { cluster: 'Money & Tax', title: 'AUSTRAC in Full - Australian Transaction Reports and Analysis Centre' },
+  'australia-post': { cluster: 'Government & Agencies', title: 'Australia Post in Full' },
+  'australian-history-navigator': { cluster: 'Government & Agencies', title: 'Australian History — A Civilian\'s Map of the Major Events' },
+  'australian-honours': { cluster: 'Government & Agencies', title: 'Australian Honours System' },
+  'australian-public-service': { cluster: 'Government & Agencies', title: 'Australian Public Service - How the APS Actually Works' },
+  'autism-australia': { cluster: 'Health & Body', title: 'Autism in Australia — Diagnosis, NDIS, and Support' },
+  'banking': { cluster: 'Money & Tax', title: 'Australian Banking - The People\'s Bank That Wasn\'t, the Four Pillars, and the Royal Commission' },
+  'bankruptcy': { cluster: 'Money & Tax', title: 'Bankruptcy and Personal Insolvency (AFSA)' },
+  'basic-first-aid': { cluster: 'Safety & Crisis Support', title: 'Basic First Aid — What Every Australian Adult Should Know' },
+  'before-you-die': { cluster: 'Government & Agencies', title: 'Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia' },
+  'big-words-plain-english': { cluster: 'Civic Life & Rights', title: 'Big Words in Plain English - A Glossary for Reading Australian Government, Legal, Medical, and Financial Documents' },
+  'birth-death-registration': { cluster: 'Government & Agencies', title: 'Birth and Death Registration - State BDM Process' },
+  'body-literacy': { cluster: 'Health & Body', title: 'Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters' },
+  'border-force': { cluster: 'Government & Agencies', title: 'Australian Border Force in Full' },
+  'bpa-bisphenols': { cluster: 'Health & Body', title: 'BPA and the Bisphenol Family — Receipts, Can Linings, and the Regrettable Substitution Problem' },
+  'breast-implant-illness': { cluster: 'Health & Body', title: 'Breast Implant Illness (BII) and Implant-Associated Cancers in Australia: Recognition, Explant, Recovery, and Support' },
+  'budgeting-basics': { cluster: 'Money & Tax', title: 'Budgeting Basics — Knowing Where Your Money Goes' },
+  'bullying': { cluster: 'Government & Agencies', title: 'Bullying — Workplace, School, Online, Neighbour. What It Is, What It Isn\'t, and What Actually Works' },
+  'bureau-of-meteorology': { cluster: 'Government & Agencies', title: 'Bureau of Meteorology (BoM) in Full' },
+  'burnout': { cluster: 'Health & Body', title: 'Burnout — What It Is, What It Isn\'t, and What Actually Helps' },
+  'buy-nothing-groups': { cluster: 'Community & Mutual Aid', title: 'Buy Nothing Groups — How to Find One, Join One, or Start One' },
+  'cancer-patient-navigator': { cluster: 'Health & Body', title: 'Cancer in Australia — Patient Navigator' },
+  'cancer-research-funding': { cluster: 'Health & Body', title: 'Cancer Research Funding in Australia - Where the Money Goes and Where It Does Not' },
+  'capitalism-communism-fascism': { cluster: 'Thinking Skills', title: 'Capitalism, Communism, Fascism - Plain English' },
+  'carer-payment': { cluster: 'Government & Agencies', title: 'Carer Payment and Carer Allowance - The Payments Most Carers Are Missing' },
+  'casa-aviation-safety': { cluster: 'Government & Agencies', title: 'CASA and Aviation Safety in Full' },
+  'cash-and-payment-privacy': { cluster: 'Money & Tax', title: 'Cash and Payment Privacy in Australia' },
+  'centrelink': { cluster: 'Government & Agencies', title: 'Centrelink and Services Australia - Navigation Guide' },
+  'centrelink-crn': { cluster: 'Government & Agencies', title: 'Centrelink CRN - Customer Reference Number' },
+  'child-support': { cluster: 'Family & Education', title: 'Child Support in Australia - Assessments, Objections, and the Change of Assessment Process' },
+  'childcare-sector': { cluster: 'Family & Education', title: 'Childcare Sector in Full' },
+  'childcare-subsidy': { cluster: 'Family & Education', title: 'Child Care Subsidy - The Federal Payment That Pays Childcare' },
+  'chronic-diseases': { cluster: 'Health & Body', title: 'Chronic Diseases in Australia — A Patient\'s Navigator' },
+  'chronic-pain-fibro': { cluster: 'Health & Body', title: 'Chronic Pain, Fibromyalgia and Nerve Pain in Australia' },
+  'citizens-companion': { cluster: 'Civic Life & Rights', title: 'The Citizen\'s Companion - Acting on Your Rights in Australia' },
+  'civil-lawsuits': { cluster: 'Law & Justice', title: 'Civil Lawsuits and Disputes — When to Sue, When to Settle, When to Walk Away' },
+  'civilian-rights': { cluster: 'Law & Justice', title: 'Your Rights as an Australian — A Civilian\'s Guide' },
+  'clearing-digital-history': { cluster: 'Technology, Privacy & Surveillance', title: 'Clearing Your Digital History — Phones, Computers, Accounts' },
+  'climate-change-authority': { cluster: 'Environment, Food & Climate', title: 'Climate Change Authority in Full' },
+  'climate-policy': { cluster: 'Environment, Food & Climate', title: 'Australian Climate Policy and the EPBC Act - Targets, Schemes, and Environmental Law' },
+  'closing-the-gap': { cluster: 'Civic Life & Rights', title: 'Closing the Gap — The National Agreement, Targets, and Where Progress Stands' },
+  'clothing-chemistry': { cluster: 'Health & Body', title: 'Clothing Chemistry — Formaldehyde, PFAS, Dyes, Flame Retardants, and What Your Skin Touches All Day' },
+  'coding-tech-pathways': { cluster: 'Work & Workplace', title: 'Coding and Tech Skills Pathways in Australia — Free to Career-Ready' },
+  'community-action': { cluster: 'Community & Mutual Aid', title: 'Community and Collective Action - Doing It Together' },
+  'community-gardens': { cluster: 'Community & Mutual Aid', title: 'Community Gardens — How to Find One, Join One, or Start One' },
+  'concession-cards': { cluster: 'Government & Agencies', title: 'Centrelink Concession Cards - PCC, HCC, LIHCC, CSHC' },
+  'confirmation-bias': { cluster: 'Thinking Skills', title: 'Confirmation Bias — Why You See What You Expect' },
+  'constitution': { cluster: 'Government & Agencies', title: 'The Australian Constitution - What It Says, What It Doesn\'t, How It Constrains Power' },
+  'consumer-rights': { cluster: 'Law & Justice', title: 'Consumer Rights in Australia - Australian Consumer Law and Right to Repair' },
+  'coroners-court': { cluster: 'Government & Agencies', title: 'Coroner\'s Court - Investigating Deaths' },
+  'corporate-tax-transparency': { cluster: 'Government & Agencies', title: 'No Tax for Some - Who Pays Zero Australian Corporate Tax and Why' },
+  'cosmetics-chemistry': { cluster: 'Health & Body', title: 'Cosmetics + Personal Care Chemistry — The ~11 vs ~1,400 Banned Ingredient Gap' },
+  'courts-and-tribunals': { cluster: 'Law & Justice', title: 'Australian Courts and Tribunals - Where to Go for What' },
+  'covid-australia-timeline': { cluster: 'Health & Body', title: 'COVID-19 in Australia - A Sourced Timeline' },
+  'creative-industries': { cluster: 'Government & Agencies', title: 'Creative Industries in Australia — Funding, Rights, Pathways' },
+  'critical-thinking': { cluster: 'Thinking Skills', title: 'Critical Thinking — How to Read Claims, Evidence, and Sources' },
+  'cryptocurrency': { cluster: 'Money & Tax', title: 'Cryptocurrency — What It Is, How It\'s Regulated, and Where the Scams Live' },
+  'csiro-research': { cluster: 'Environment, Food & Climate', title: 'CSIRO and Federal Research System in Full' },
+  'cultural-institutions': { cluster: 'Government & Agencies', title: 'Australian Cultural Institutions in Full' },
+  'cyber-security': { cluster: 'Technology, Privacy & Surveillance', title: 'Cyber Security Basics for Australians' },
+  'data-centres': { cluster: 'Technology, Privacy & Surveillance', title: 'Data Centres' },
+  'defence-aukus': { cluster: 'Government & Agencies', title: 'Defence, AUKUS, and the National Security Apparatus' },
+  'dental-health': { cluster: 'Health & Body', title: 'Dental Health in Australia: Why It Is Hard, What Help Exists' },
+  'department-of-health': { cluster: 'Government & Agencies', title: 'Department of Health and Aged Care in Full' },
+  'des': { cluster: 'Government & Agencies', title: 'Disability Employment Services (DES) - The Parallel Pathway' },
+  'designs-ip': { cluster: 'Government & Agencies', title: 'Designs - IP Australia' },
+  'dfat': { cluster: 'Government & Agencies', title: 'DFAT - Department of Foreign Affairs and Trade in Full' },
+  'discrimination-law': { cluster: 'Law & Justice', title: 'Discrimination Law - Federal and State Protections, Complaints Pathways' },
+  'dismissal-1975': { cluster: 'Government & Agencies', title: 'The Dismissal of 1975 — Reserve Powers, Whitlam, Kerr' },
+  'dispute-processes': { cluster: 'Government & Agencies', title: 'Dispute Processes - AFCA, ASIC, APRA, and the Complaint Pathway' },
+  'driver-licence': { cluster: 'Government & Agencies', title: 'Driver Licence - State-by-State Basics' },
+  'dsp': { cluster: 'Government & Agencies', title: 'Disability Support Pension - The Pension That Is Hardest to Get' },
+  'editorial-position': { cluster: 'Government & Agencies', title: 'Why we don\'t list certain companies — our editorial position' },
+  'education': { cluster: 'Family & Education', title: 'The Australian Education System - Schools, TAFE, Universities, Childcare' },
+  'electricity-gentailers': { cluster: 'Environment, Food & Climate', title: 'Electricity, the Big Three Gentailers, and the East Coast Market' },
+  'emergency-preparedness': { cluster: 'Safety & Crisis Support', title: 'Emergency Preparedness in Australia - Bushfire, Flood, Cyclone, Heat, and Blackout' },
+  'emf-5g-wireless': { cluster: 'Technology, Privacy & Surveillance', title: 'EMFs, 5G, and Wireless Radiation — Claims, Evidence, Uncertainty' },
+  'endocrine-disruptors': { cluster: 'Health & Body', title: 'Endocrine Disruptors — What They Are, How They Work, and Why Australian Regulation Lags' },
+  'endometriosis-pcos': { cluster: 'Health & Body', title: 'Endometriosis, Adenomyosis and PCOS in Australia: The Under-Diagnosed Layer' },
+  'energy-grid-telemetry': { cluster: 'Environment, Food & Climate', title: 'Energy Grid Telemetry and Household Data Flows in Australia' },
+  'environment-umbrella': { cluster: 'Environment, Food & Climate', title: 'The Australian Environment — Who Manages, Who Regulates, Where to Find Information' },
+  'equal-pay': { cluster: 'Work & Workplace', title: 'Equal Pay, the Gender Pay Gap and WGEA — Where Australia Sits' },
+  'esafety': { cluster: 'Technology, Privacy & Surveillance', title: 'eSafety Commissioner in Full' },
+  'fair-work': { cluster: 'Work & Workplace', title: 'Fair Work - Awards, Enterprise Agreements, Unfair Dismissal, and Workplace Rights' },
+  'family-law': { cluster: 'Law & Justice', title: 'Family Law - Separation, Divorce, Parenting Orders, Property' },
+  'family-trusts': { cluster: 'Money & Tax', title: 'Family Trusts in Australia — How They Actually Work' },
+  'federal-cabinet': { cluster: 'Government & Agencies', title: 'Federal Cabinet and the Executive in Full' },
+  'federal-courts': { cluster: 'Government & Agencies', title: 'Federal Courts in Full - High Court, Federal Court, FCFCOA' },
+  'federal-funding-agreements': { cluster: 'Government & Agencies', title: 'Federal Funding Agreements and National Agreements in Full' },
+  'fertility-postnatal': { cluster: 'Health & Body', title: 'Fertility, Pregnancy, Loss, and the Postnatal Year — What\'s Going On and What Helps' },
+  'financial-counselling': { cluster: 'Money & Tax', title: 'Personal Finance and Financial Counselling — Free Help When You\'re Behind' },
+  'firb': { cluster: 'Money & Tax', title: 'Foreign Investment Review Board (FIRB)' },
+  'first-guardian-shield': { cluster: 'Money & Tax', title: 'First Guardian and Shield - The $1 Billion Superannuation Fraud' },
+  'fitness-australia': { cluster: 'Health & Body', title: 'Fitness in Australia - Cheap and Free Ways to Stay Strong' },
+  'fluoridation-policy': { cluster: 'Environment, Food & Climate', title: 'Fluoridation in Australia — Public Health Policy, Coverage, and the Scientific Debate' },
+  'foi-requests': { cluster: 'Civic Life & Rights', title: 'Freedom of Information — Requesting Government Documents in Australia' },
+  'follow-the-money-au': { cluster: 'Money & Tax', title: 'Follow the Money - Unemployment, Underemployment, and Who Benefits in Australia' },
+  'food-growing': { cluster: 'Environment, Food & Climate', title: 'Growing Food in Australia - The Low-Data Alternative' },
+  'food-system': { cluster: 'Environment, Food & Climate', title: 'The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What\'s in Your Trolley' },
+  'foundations': { cluster: 'Health & Body', title: 'Foundations - Sleep, Movement, Sun, Breath, and Connection in Australia' },
+  'free-websites-digital-tools': { cluster: 'Government & Agencies', title: 'Free Websites and Digital Tools for Australians' },
+  'frontier-wars': { cluster: 'Civic Life & Rights', title: 'The Frontier Wars — Contested History of the Australian Colonial Period' },
+  'ftb-detail': { cluster: 'Government & Agencies', title: 'Family Tax Benefit - The Detail' },
+  'fwc': { cluster: 'Work & Workplace', title: 'Fair Work Commission in Full' },
+  'gambling-regulation': { cluster: 'Government & Agencies', title: 'Gambling Regulation and Harm in Full' },
+  'gas-industries': { cluster: 'Environment, Food & Climate', title: 'Australian Gas Industries - East Coast, West Coast, and the Domestic Reservation Story' },
+  'geoengineering-contrails': { cluster: 'Environment, Food & Climate', title: 'Geoengineering, Weather Modification, and Contrails - What Is Documented, What Is Proposed, What Is Contested' },
+  'giving-birth': { cluster: 'Health & Body', title: 'Giving Birth in Australia — Your Choices, Your Rights, Your Costs' },
+  'glyphosate-apvma-iarc': { cluster: 'Environment, Food & Climate', title: 'Glyphosate — Why Regulators Disagree, What the Evidence Actually Says' },
+  'grief': { cluster: 'Health & Body', title: 'Grief — What It Is, What It Isn\'t, and How to Walk Through It' },
+  'grocery-cheat-sheet': { cluster: 'Environment, Food & Climate', title: 'Grocery Shopping Cheat Sheet - Australia' },
+  'growing-vegetables-properly': { cluster: 'Environment, Food & Climate', title: 'Growing Your Own Vegetables Properly — Australian Climate Zones, What Works' },
+  'gut-health': { cluster: 'Health & Body', title: 'Gut Health and the Microbiome — Evidence vs Marketing' },
+  'hansard': { cluster: 'Government & Agencies', title: 'Hansard - Parliamentary Records' },
+  'hecs-help': { cluster: 'Money & Tax', title: 'HECS-HELP and the HELP Loan System' },
+  'historical-injustices-navigator': { cluster: 'Government & Agencies', title: 'Historical and Systemic Injustices in Australia — Recognition and Redress Pathways' },
+  'home-loans-australian': { cluster: 'Money & Tax', title: 'Home Loans — Australian-Owned Lenders, Mutuals, and How to Verify' },
+  'homeschooling': { cluster: 'Family & Education', title: 'Homeschooling in Australia — How Each State Actually Works' },
+  'household-chemistry': { cluster: 'Health & Body', title: 'Household Chemistry — Cleaning Products, Air Fresheners, Cookware, Dry Cleaning, and Why Indoor Air Is Usually Dirtier Than Outdoor' },
+  'housing-affordability-younger': { cluster: 'Housing', title: 'Housing Affordability for Younger Australians - Why the Ladder Got Pulled Up' },
+  'housing-and-rental': { cluster: 'Housing', title: 'Housing, Rental, and Neighbour Disputes in Australia' },
+  'how-a-bill-becomes-law': { cluster: 'Civic Life & Rights', title: 'How a Bill Becomes a Law in Australia' },
+  'how-electricity-reaches-your-house': { cluster: 'Environment, Food & Climate', title: 'How Electricity Actually Reaches Your House' },
+  'how-food-gets-to-the-supermarket': { cluster: 'Environment, Food & Climate', title: 'How Food Actually Gets to the Supermarket' },
+  'how-petrol-prices-are-set': { cluster: 'Money & Tax', title: 'How Petrol Prices Are Actually Set in Australia' },
+  'how-the-internet-reaches-you': { cluster: 'Technology, Privacy & Surveillance', title: 'How the Internet Actually Reaches You' },
+  'how-to-check-credit-score': { cluster: 'Money & Tax', title: 'How to Check Your Credit Score (and What to Do If It\'s Wrong)' },
+  'how-to-compare-energy-plans': { cluster: 'Money & Tax', title: 'How to Compare Energy Plans — Without Getting Tricked' },
+  'how-to-find-bulk-billing-gp': { cluster: 'Health & Body', title: 'How to Find a Bulk-Billing GP in Australia' },
+  'how-to-get-a-police-check': { cluster: 'Law & Justice', title: 'How to Get a Police Check in Australia' },
+  'how-to-negotiate': { cluster: 'Thinking Skills', title: 'How to Negotiate (Anything)' },
+  'how-to-read-a-contract': { cluster: 'Law & Justice', title: 'How to Read a Contract (Without a Lawyer)' },
+  'hypermobility-eds': { cluster: 'Health & Body', title: 'Hypermobility, EDS and HSD in Australia: The Diagnostic Odyssey and How to Navigate It' },
+  'identity': { cluster: 'Technology, Privacy & Surveillance', title: 'The Identity Layer in Australia - Source Map' },
+  'information-hygiene': { cluster: 'Thinking Skills', title: 'Information Hygiene - Recognising Manipulation Without Losing Your Mind' },
+  'insurance': { cluster: 'Money & Tax', title: 'Insurance - Home, Car, Health, Life, Income' },
+  'interest-rates': { cluster: 'Money & Tax', title: 'Interest Rates in Australia — Who Sets Them, How They Move, What They Do to You' },
+  'ivf-australia': { cluster: 'Health & Body', title: 'IVF in Australia - Access, Cost, Success Rates, Regulation' },
+  'jobs-ai-cannot-replace': { cluster: 'Work & Workplace', title: 'Jobs AI Cannot Do - The Practical Guide to Human-Skill Work' },
+  'kids-skills': { cluster: 'Government & Agencies', title: 'Practical Skills the School System Doesn\'t Teach' },
+  'land-titles': { cluster: 'Housing', title: 'Land Titles and the Torrens System in Full' },
+  'leadership-board-service': { cluster: 'Work & Workplace', title: 'Leadership and Board Service in Australia — Pathways and Duties' },
+  'legal-aid': { cluster: 'Law & Justice', title: 'Free Legal Help - Legal Aid, Community Legal Centres, Duty Lawyers' },
+  'legal-framework': { cluster: 'Civic Life & Rights', title: 'Legal Framework: Australian Surveillance and Infrastructure' },
+  'local-council': { cluster: 'Government & Agencies', title: 'Local Council - The Government Closest to You' },
+  'local-council-typology': { cluster: 'Government & Agencies', title: 'Local Council Typology — The Different Kinds of Councils in Australia' },
+  'logical-fallacies': { cluster: 'Thinking Skills', title: 'Logical Fallacies — Common Patterns of Broken Reasoning' },
+  'long-covid-mecfs': { cluster: 'Health & Body', title: 'Long COVID and ME/CFS in Australia: What We Know, What We Don\'t, and How to Navigate the System in 2026' },
+  'lymphatic-health': { cluster: 'Health & Body', title: 'The Lymphatic System and Lymphoedema in Australia' },
+  'mainstream-media-literacy': { cluster: 'Thinking Skills', title: 'Mainstream Media in Australia - Who Owns It, How to Read It, What to Watch For' },
+  'manipulation-and-gaslighting': { cluster: 'Safety & Crisis Support', title: 'Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family' },
+  'manufactured-division': { cluster: 'Thinking Skills', title: 'Manufactured Division — How Civilian Conflict Can Serve Power' },
+  'marriage-celebrants': { cluster: 'Family & Education', title: 'Marriage and Celebrants - The Federal Process' },
+  'maternal-mortality-comparison': { cluster: 'Health & Body', title: 'Maternal Mortality - How Australia Compares, and What Norway and Denmark Do Differently' },
+  'media-communication-systems': { cluster: 'Government & Agencies', title: 'Media and Communication Systems in Australia — How Information Flows' },
+  'medical-education-critique': { cluster: 'Health & Body', title: 'How Doctors Are Trained in Australia - The Curriculum, Its Strengths, Its Blind Spots' },
+  'medical-specialist-navigator': { cluster: 'Health & Body', title: 'Medical Specialists in Australia — How the Referral System Actually Works' },
+  'medicare': { cluster: 'Health & Body', title: 'Medicare and the Safety Nets - Bulk Billing, Gaps, and the Money You Are Leaving on the Table' },
+  'medicines-from-plants': { cluster: 'Health & Body', title: 'Medicines Come From Plants: The Herbal Roots of Modern Medicine, and How to Use Plant Medicine Safely' },
+  'menopause': { cluster: 'Health & Body', title: 'Menopause in Australia: Practical Navigation, HRT, Workplace Rights, and Support in 2026' },
+  'mens-health-issues': { cluster: 'Health & Body', title: 'Men\'s Health in Australia: The Things Men Face That Are Under-Treated' },
+  'mental-health': { cluster: 'Health & Body', title: 'Mental Health in Australia - Pathways, Crisis Support, and Practical Help' },
+  'microplastics': { cluster: 'Health & Body', title: 'Microplastics — In the Placenta, Testes, Breast Milk, Blood, and Semen' },
+  'migration-system': { cluster: 'Government & Agencies', title: 'The Australian Migration System in Full' },
+  'mining': { cluster: 'Environment, Food & Climate', title: 'Mining, Resources, and the Sovereign Wealth Question' },
+  'mortgages-credit': { cluster: 'Money & Tax', title: 'Mortgages and Credit Ratings - Borrowing, Refinancing, and the Score Banks Use' },
+  'murray-darling-water': { cluster: 'Environment, Food & Climate', title: 'Murray-Darling Basin and Water Policy in Full' },
+  'mutual-aid': { cluster: 'Community & Mutual Aid', title: 'Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms' },
+  'mygov': { cluster: 'Government & Agencies', title: 'myGov - The Gateway to Federal Services' },
+  'nacc': { cluster: 'Government & Agencies', title: 'NACC in Full - National Anti-Corruption Commission' },
+  'name-change': { cluster: 'Government & Agencies', title: 'Name Change - State BDM Process and What Comes Next' },
+  'narcissistic-abuse-recovery': { cluster: 'Safety & Crisis Support', title: 'Narcissism and Narcissistic Abuse: Naming It, Getting Free, and Healing' },
+  'national-archives': { cluster: 'Government & Agencies', title: 'National Archives of Australia (NAA) in Full' },
+  'native-title': { cluster: 'Civic Life & Rights', title: 'Native Title Basics' },
+  'navigating-ai-practical': { cluster: 'Technology, Privacy & Surveillance', title: 'Navigating AI as a Regular Australian - What It Is, What It Can Do, What to Watch For' },
+  'nbn-telco': { cluster: 'Technology, Privacy & Surveillance', title: 'NBN, Telcos, and the Telecommunications Industry Ombudsman' },
+  'ndia': { cluster: 'Health & Body', title: 'NDIA - National Disability Insurance Agency in Full' },
+  'ndis': { cluster: 'Health & Body', title: 'NDIS - National Disability Insurance Scheme' },
+  'ndis-commission': { cluster: 'Health & Body', title: 'NDIS Quality and Safeguards Commission in Full' },
+  'neighbourhood-groups': { cluster: 'Community & Mutual Aid', title: 'Neighbourhood Groups — Street Committees, Block Parties, and Local Action' },
+  'netzero-surveillance': { cluster: 'Environment, Food & Climate', title: 'Net Zero and Surveillance in Australia' },
+  'neurodivergence': { cluster: 'Health & Body', title: 'Neurodivergence: Autism, ADHD, and AuDHD, in Plain Language' },
+  'niaa-first-nations': { cluster: 'Government & Agencies', title: 'NIAA and First Nations Services in Full' },
+  'nuclear-power-australia': { cluster: 'Environment, Food & Climate', title: 'Nuclear Power in Australia — The Ban, the Debate, the Evidence' },
+  'nugan-hand': { cluster: 'Money & Tax', title: 'Nugan Hand Bank - The Australian Banking Scandal That Closed the Banking History Arc' },
+  'oaic': { cluster: 'Government & Agencies', title: 'OAIC in Full - Office of the Australian Information Commissioner' },
+  'office-for-women': { cluster: 'Government & Agencies', title: 'Office for Women and Federal Gender Policy in Full' },
+  'ombudsmen': { cluster: 'Government & Agencies', title: 'Ombudsmen Navigator - Which Free Referee for Which Problem' },
+  'oni-national-intelligence': { cluster: 'Government & Agencies', title: 'Office of National Intelligence (ONI) in Full' },
+  'open-data': { cluster: 'Government & Agencies', title: 'Open Data in Australia — Where the Free Numbers Live' },
+  'pandemics': { cluster: 'Health & Body', title: 'Pandemics in Australia — Preparedness, Response, History' },
+  'passport': { cluster: 'Government & Agencies', title: 'The Australian Passport - Application, Renewal, Lost or Stolen' },
+  'patents': { cluster: 'Government & Agencies', title: 'Patents - IP Australia' },
+  'pbs': { cluster: 'Health & Body', title: 'PBS and the PBS Safety Net - Cheaper Medicine and the Money Most People Miss' },
+  'peer-review': { cluster: 'Thinking Skills', title: 'Peer Review — What It Actually Does (And What It Doesn\'t)' },
+  'period-products-chemistry': { cluster: 'Health & Body', title: 'Period Products + Women\'s Hygiene Chemistry — Tampons, Pads, Cups, and Period Underwear' },
+  'personal-security-lockdown': { cluster: 'Technology, Privacy & Surveillance', title: 'Personal Security Lockdown — Stopping Your Info From Being Hacked and Leaked' },
+  'pesticides-umbrella': { cluster: 'Environment, Food & Climate', title: 'Pesticides in Australia — Regulation, Exposure, What\'s Known' },
+  'petitions-parliament': { cluster: 'Civic Life & Rights', title: 'Petitions, Submissions, and Engaging with Parliament' },
+  'pfas-forever-chemicals': { cluster: 'Environment, Food & Climate', title: 'PFAS — Forever Chemicals, Williamtown, Oakey, Katherine, and Why They\'re in 95%+ of Australians' },
+  'phone-privacy-controls': { cluster: 'Technology, Privacy & Surveillance', title: 'Phone Privacy Controls — Apple and Android, Step by Step' },
+  'phthalates': { cluster: 'Health & Body', title: 'Phthalates — The Plasticiser and Fragrance Carrier Class' },
+  'police-complaints': { cluster: 'Government & Agencies', title: 'Police Complaints - State and Federal Pathways' },
+  'police-powers-arrest': { cluster: 'Law & Justice', title: 'Police Powers, Arrest, and Your Rights in Australia' },
+  'policy-legislation': { cluster: 'Government & Agencies', title: 'Policy and Legislation in Australia — How a Bill Becomes a Law' },
+  'political-mechanics': { cluster: 'Civic Life & Rights', title: 'How Australian Laws Are Made, Funded, and Overseen' },
+  'productivity-commission': { cluster: 'Government & Agencies', title: 'Productivity Commission in Full' },
+  'propaganda': { cluster: 'Thinking Skills', title: 'Propaganda — What It Is, How to Spot It, How to Defend Yourself' },
+  'public-housing-homelessness': { cluster: 'Housing', title: 'Homelessness and Public Housing - What to Do Right Now, and How the System Works' },
+  'public-records': { cluster: 'Government & Agencies', title: 'Public Records in Australia — What\'s Available, Who Holds It, How to Access' },
+  'public-trustees': { cluster: 'Government & Agencies', title: 'Public Trustees and State-Administered Estates' },
+  'rare-genetics': { cluster: 'Health & Body', title: 'Rare Genetic Conditions in Australia: Diagnosis, Support, NDIS Access, and Navigation in 2026' },
+  'rba-government-spending': { cluster: 'Money & Tax', title: 'The RBA, Government Spending, and the 16 Rate Rises' },
+  'rba-monetary-policy': { cluster: 'Money & Tax', title: 'RBA and Monetary Policy in Full' },
+  'refugee-visas': { cluster: 'Government & Agencies', title: 'Refugee and Protection Visas - Australia\'s Humanitarian Pathway' },
+  'religion-secularism': { cluster: 'Government & Agencies', title: 'Religion, Secularism and Religious Freedom in Australia' },
+  'renewable-energy-transition': { cluster: 'Government & Agencies', title: 'Australian Renewable Energy Transition in Full' },
+  'reproductive-hormonal': { cluster: 'Health & Body', title: 'Reproductive and Hormonal Health in Australia - The Under-Served Layer' },
+  'risk-probability': { cluster: 'Thinking Skills', title: 'Risk and Probability — Why Small Numbers Feel Big' },
+  'royal-commissions': { cluster: 'Government & Agencies', title: 'Royal Commissions and Public Inquiries - How They Work, How to Engage' },
+  'royal-commissions-full': { cluster: 'Government & Agencies', title: 'Royal Commissions in Full - The Complete Framework' },
+  'scams-deep-dive': { cluster: 'Money & Tax', title: 'Scams in Australia - The Categories, the Mechanics, and How to Report' },
+  'school-curriculum': { cluster: 'Family & Education', title: 'School Curriculum in Australia — What Kids Are Actually Taught' },
+  'scientific-method': { cluster: 'Thinking Skills', title: 'Scientific Method — How Knowledge Is Actually Produced' },
+  'seed-oils': { cluster: 'Health & Body', title: 'Seed Oils — Claims, Evidence, Uncertainty' },
+  'shares-investing': { cluster: 'Money & Tax', title: 'Shares, ETFs, and Investing in Australia — The Honest Beginner Guide' },
+  'sightseeing-australia': { cluster: 'Community & Mutual Aid', title: 'Sightseeing in Australia - The Free and Low-Cost Things Worth Seeing' },
+  'sleep-health': { cluster: 'Health & Body', title: 'Sleep — What Works, What Doesn\'t, What to Do When It\'s Broken' },
+  'soci-critical-infrastructure': { cluster: 'Government & Agencies', title: 'SOCI Act and Critical Infrastructure in Full' },
+  'sport-integrity': { cluster: 'Government & Agencies', title: 'Sport Integrity Australia in Full' },
+  'stalkerware-detection': { cluster: 'Technology, Privacy & Surveillance', title: 'Stalkerware Detection — Is Someone Tracking You Through Your Phone?' },
+  'stat-decs-jps': { cluster: 'Government & Agencies', title: 'Statutory Declarations and Justices of the Peace' },
+  'state-epas': { cluster: 'Government & Agencies', title: 'State EPAs and Environmental Regulation in Full' },
+  'state-governments': { cluster: 'Government & Agencies', title: 'State and Territory Governments in Full' },
+  'state-public-transport': { cluster: 'Government & Agencies', title: 'State Public Transport Authorities in Full' },
+  'statistics-literacy': { cluster: 'Thinking Skills', title: 'Statistics Literacy — Reading Numbers Without Being Fooled' },
+  'stolen-generations-deep-supports': { cluster: 'Civic Life & Rights', title: 'Stolen Generations Deep Supports — Link-Up, Healing, Reparations' },
+  'stolen-generations-services': { cluster: 'Civic Life & Rights', title: 'Stolen Generations Services and Support in Full' },
+  'strata-body-corporate': { cluster: 'Housing', title: 'Strata and Body Corporate' },
+  'suicide-support': { cluster: 'Safety & Crisis Support', title: 'Suicide — Crisis Support, Pathways, and Care' },
+  'superannuation': { cluster: 'Money & Tax', title: 'Superannuation in Australia \\u2014 The System, Your Choices, Your Rights' },
+  'supplements-vitamins': { cluster: 'Health & Body', title: 'Vitamins and Supplements — What Works and What Doesn\'t' },
+  'surveillance-cameras': { cluster: 'Technology, Privacy & Surveillance', title: 'Surveillance Cameras' },
+  'system-navigation': { cluster: 'Government & Agencies', title: 'System Navigation in Australia - The Things That Bank On You Not Knowing' },
+  'tax-bas-guide': { cluster: 'Money & Tax', title: 'Tax and BAS — Plain-English Guide for Australian Individuals and Small Business' },
+  'tax-returns': { cluster: 'Money & Tax', title: 'Individual Tax Returns - Deductions, Offsets, and What You Can Actually Claim' },
+  'tertiary-education': { cluster: 'Family & Education', title: 'Tertiary Education in Full - Universities, TAFE, and VET' },
+  'tga-full': { cluster: 'Health & Body', title: 'TGA in Full - Therapeutic Goods Administration' },
+  'tga-pharmacovigilance': { cluster: 'Health & Body', title: 'TGA Pharmacovigilance - Adverse Event Reporting and Drug Safety Monitoring in Australia' },
+  'time-banks': { cluster: 'Community & Mutual Aid', title: 'Time Banks — Trading Hours Instead of Dollars' },
+  'tio-telco-disputes': { cluster: 'Government & Agencies', title: 'Telecommunications Industry Ombudsman (TIO) — How to Lodge, What They Do' },
+  'tool-libraries-au': { cluster: 'Community & Mutual Aid', title: 'Tool Libraries — Borrow, Don\'t Buy' },
+  'trade-marks': { cluster: 'Law & Justice', title: 'Trade Marks - Protecting Your Brand in Australia' },
+  'transport-systems': { cluster: 'Government & Agencies', title: 'Transport Systems in Australia — Roads, Rail, Air, Sea, Public Transit' },
+  'trauma-and-recovery': { cluster: 'Health & Body', title: 'Trauma, the Nervous System, and Recovery' },
+  'travel-rights': { cluster: 'Law & Justice', title: 'Travel Rights in Australia - Flights, Cruises, Accommodation, and Travel Insurance' },
+  'treasury': { cluster: 'Money & Tax', title: 'Treasury and Fiscal Policy in Full' },
+  'un': { cluster: 'Government & Agencies', title: 'The United Nations - What It Is, What It Isn\'t, and Australia\'s Relationship' },
+  'vaccine-injury-compensation': { cluster: 'Government & Agencies', title: 'Vaccine Injury Compensation in Australia — The Scheme, Eligibility, How to Claim' },
+  'vad': { cluster: 'Government & Agencies', title: 'Voluntary Assisted Dying (VAD) in Australia — State-by-State' },
+  'vehicle-rego': { cluster: 'Government & Agencies', title: 'Vehicle Registration - State-by-State Basics' },
+  'veterans-affairs': { cluster: 'Government & Agencies', title: 'Veterans\' Affairs - DVA, Claims, and the System After the Royal Commission' },
+  'visa-basics': { cluster: 'Government & Agencies', title: 'Visas and Immigration - What Order To Do Things In, and What Trips People Up' },
+  'visas-for-australians-abroad': { cluster: 'Government & Agencies', title: 'Visas for Australians Going Overseas - What You Actually Have to Apply For' },
+  'voice-referendum-2023': { cluster: 'Civic Life & Rights', title: 'The Voice Referendum 2023 — What Was Proposed, How Australia Voted' },
+  'voluntary-assisted-dying': { cluster: 'Health & Body', title: 'Voluntary Assisted Dying - State-by-State Eligibility and Process' },
+  'walking-tracks': { cluster: 'Government & Agencies', title: 'Walking Tracks Australia — A Civilian\'s Map' },
+  'water-quality': { cluster: 'Health & Body', title: 'Water Quality — What\'s in Your Tap, What\'s in Bottled, What Australia Regulates' },
+  'wealth-inequality-australia': { cluster: 'Money & Tax', title: 'Wealth Inequality in Australia - Who Owns What, Who\'s Falling Behind, and How the Gap Widens' },
+  'wef': { cluster: 'Government & Agencies', title: 'The World Economic Forum - What It Is, What It Isn\'t, and Australia\'s Relationship' },
+  'where-does-your-rubbish-go': { cluster: 'Environment, Food & Climate', title: 'Where Does Your Rubbish Actually Go?' },
+  'where-does-your-water-come-from': { cluster: 'Environment, Food & Climate', title: 'Where Does Your Water Actually Come From?' },
+  'whistleblower': { cluster: 'Law & Justice', title: 'Whistleblower Protections - The Federal and State Framework' },
+  'who': { cluster: 'Government & Agencies', title: 'The World Health Organization - What It Is, What It Isn\'t, and Australia\'s Relationship' },
+  'wills-poa': { cluster: 'Law & Justice', title: 'Wills, Power of Attorney, and Guardianship - Planning for When You Cannot Decide' },
+  'womens-gynae-health': { cluster: 'Health & Body', title: 'Women\'s Gynaecological Health in Australia: The Broader Under-Served Layer' },
+  'womens-gyno-issues-deep': { cluster: 'Health & Body', title: 'Women\'s Gynaecological Issues — Endometriosis, PCOS, Adenomyosis, Fibroids, Pelvic Pain' },
+  'workforce-australia': { cluster: 'Work & Workplace', title: 'Workforce Australia - Employment Services for Job Seekers' },
+  'working-holiday': { cluster: 'Work & Workplace', title: 'Working Holiday Visa' },
+  'workplace-surveillance': { cluster: 'Technology, Privacy & Surveillance', title: 'Workplace Surveillance in Australia' },
+  'wwcc': { cluster: 'Government & Agencies', title: 'Working with Children Check - State-by-State' },
+};
+
+const params = new URLSearchParams(window.location.search);
+const docName = (params.get('d') || params.get('doc') || '').replace(/-au$/, '').trim();
+const docInfo = DOCS[docName];
+
+let currentMarkdown = '';
+let mm = null;
+
+function loadDoc() {
+  if (!docInfo) {
+    showError();
+    return;
+  }
+
+  document.title = docInfo.title + ' - Roots Grow in the Dark';
+  document.getElementById('docCluster').textContent = docInfo.cluster;
+  document.getElementById('docTitle').textContent = docInfo.title;
+
+  // Load doc content via <script> tag (works under file:// where fetch does not)
+  const script = document.createElement('script');
+  script.src = 'content/' + docName + '.js';
+  script.onload = function() {
+    const markdown = window.DOCS && window.DOCS[docName];
+    if (!markdown) { showError(); return; }
+
+    // Per-doc meta description for search engines (Google executes JS).
+    // Take the first plain paragraph after the H1, strip markdown syntax,
+    // truncate to ~158 chars at a word boundary.
+    try {
+      const lines = markdown.split('\n');
+      let lead = '';
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t || t.startsWith('#') || t.startsWith('<') || t.startsWith('|') || t.startsWith('-')) continue;
+        lead = t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '');
+        break;
+      }
+      if (lead) {
+        if (lead.length > 158) lead = lead.slice(0, 155).replace(/\s+\S*$/, '') + '…';
+        let meta = document.querySelector('meta[name="description"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.name = 'description';
+          document.head.appendChild(meta);
+        }
+        meta.content = lead;
+      }
+    } catch (e) { /* non-critical */ }
+
+    renderEverything(markdown);
+    // After the built-in version renders, silently check for a host edit override
+    checkForOverride();
+  };
+  script.onerror = function() {
+    console.error('Failed to load: content/' + docName + '.js');
+    showError();
+  };
+  document.head.appendChild(script);
+}
+
+function renderEverything(markdown) {
+    currentMarkdown = markdown;
+
+    // Pull "Last verified" date
+    const verifiedMatch = markdown.match(/Last verified:\s*([^\n]+)/i);
+    if (verifiedMatch) {
+      const verifiedText = 'Last verified: ' + verifiedMatch[1].trim();
+      document.getElementById('docVerified').textContent = verifiedText;
+      const vf = document.getElementById('docVerifiedFooter');
+      if (vf) vf.textContent = verifiedText;
+    }
+
+    renderMindMap(markdown);
+    renderProse(markdown);
+    buildAccordion();
+
+    // Table readability: long raw URLs shown as link text hog all the column
+    // width, starving prose columns like "Notes" into one-word ribbons
+    // (Kayla spotted this on the visa doc's ESTA table, 6 July 2026). Show
+    // just the domain instead; the full address stays in the link itself
+    // and appears on hover.
+    document.querySelectorAll('#docContent table a').forEach(a => {
+      const text = (a.textContent || '').trim();
+      if (/^https?:\/\//i.test(text) && text.length > 28) {
+        try {
+          a.title = a.href;
+          a.textContent = new URL(a.href).hostname.replace(/^www\./, '');
+        } catch (_) { /* leave odd URLs alone */ }
+      }
+    });
+
+    // Doc-level enhancements: reading time, TOC, related docs, back-to-top.
+    // Reading time is computed from markdown; the others run after prose render.
+    estimateReadingTime(markdown);
+    generateTOC();
+    loadRelatedDocs(markdown);
+    setupBackToTop();
+
+    // Trigger the reading ritual: cluster, title, content stagger in.
+    requestAnimationFrame(() => document.body.classList.add('doc-loaded'));
+
+    // If the URL has a hash, default to text view and scroll to it.
+    const hash = window.location.hash;
+    if (hash && hash.length > 1) {
+      showView('text');
+      setTimeout(() => {
+        let target = null;
+        try { target = document.querySelector(hash); } catch (_) {}
+        if (!target) {
+          const wanted = hash.substring(1).toLowerCase();
+          const candidates = document.querySelectorAll('#docContent h1, #docContent h2, #docContent h3, #docContent h4');
+          for (const c of candidates) {
+            if (c.id && c.id.toLowerCase() === wanted) { target = c; break; }
+          }
+          if (!target) {
+            for (const c of candidates) {
+              if (c.id && c.id.toLowerCase().includes(wanted.replace(/^section-/, ''))) { target = c; break; }
+            }
+          }
+        }
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const origColor = target.style.color;
+          target.style.transition = 'color 0.6s';
+          target.style.color = 'var(--gold)';
+          setTimeout(() => { target.style.color = origColor; }, 1600);
+        }
+      }, 300);
+    }
+}
+
+// CMS-lite: check Supabase for a host-edited version and swap in if present.
+async function checkForOverride() {
+  if (!window.RGITD_CONFIG || !window.RGITD_CONFIG.IS_LIVE) return;
+  try {
+    const mod = await import('https://esm.sh/@supabase/supabase-js@2.45.0');
+    const sb = mod.createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+    const { data } = await sb.from('doc_overrides').select('body, updated_at').eq('slug', docName).maybeSingle();
+    if (data && data.body && data.body !== currentMarkdown) {
+      renderEverything(data.body);
+      const tag = document.createElement('div');
+      tag.style.cssText = 'text-align:center; font-family:Cinzel,serif; font-size:9px; letter-spacing:2px; color:var(--gold-soft); margin: 8px 0 0;';
+      tag.textContent = 'EDITED ' + new Date(data.updated_at).toLocaleDateString('en-AU', { day: '2-digit', month: 'short', year: 'numeric' });
+      const verified = document.getElementById('docVerified');
+      if (verified && !document.getElementById('docOverrideTag')) {
+        tag.id = 'docOverrideTag';
+        verified.parentNode.appendChild(tag);
+      }
+    }
+    setupHostEditButton();
+  } catch (err) { console.warn('Override check failed:', err); }
+}
+
+async function setupHostEditButton() {
+  if (!window.RGITD_AUTH) return;
+  const profile = await window.RGITD_AUTH.getProfile();
+  if (!profile || profile.role !== 'host') return;
+  if (document.getElementById('hostEditBtn')) return;
+  const btn = document.createElement('button');
+  btn.id = 'hostEditBtn';
+  btn.type = 'button';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 H20 M14 4 L20 10 L8 22 H2 V16 Z"/></svg> EDIT THIS DOC';
+  btn.style.cssText = 'position:fixed; right:18px; bottom:84px; display:inline-flex; align-items:center; gap:8px; padding:10px 16px; background:rgba(15,13,11,0.92); border:1px solid #c9a961; color:#c9a961; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px; z-index:998;';
+  btn.addEventListener('click', openHostEditor);
+  document.body.appendChild(btn);
+}
+
+function openHostEditor() {
+  if (document.getElementById('hostEditOverlay')) return;
+  const overlay = document.createElement('div');
+  overlay.id = 'hostEditOverlay';
+  overlay.style.cssText = 'position:fixed; inset:0; background:rgba(10,9,8,0.92); z-index:9999; display:flex; align-items:center; justify-content:center; padding:24px;';
+  overlay.innerHTML = `
+    <div style="width:100%; max-width:1100px; height:90vh; background:#0a0908; border:1px solid #c9a961; border-radius:3px; display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid rgba(138,122,92,0.3);">
+        <div style="font-family:Cinzel,serif; font-size:12px; letter-spacing:3px; color:#c9a961;">EDIT &middot; ${docName}</div>
+        <button id="hostEditClose" style="background:transparent; border:none; color:#a8a397; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+      </div>
+      <textarea id="hostEditTextarea" style="flex:1; background:#0a0908; color:#e8e4dc; border:none; padding:18px 22px; font-family:Consolas,Menlo,monospace; font-size:14px; line-height:1.6; resize:none; outline:none;"></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-top:1px solid rgba(138,122,92,0.3); gap:12px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:14px; color:#8a8580; font-style:italic;">Markdown. Saves immediately, visible to all visitors.</div>
+        <div style="display:flex; gap:10px;">
+          <button id="hostEditRevert" style="background:transparent; border:1px solid rgba(122,36,36,0.5); color:#c97a7a; padding:8px 18px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;">REVERT TO ORIGINAL</button>
+          <button id="hostEditSave" style="background:transparent; border:1px solid #c9a961; color:#c9a961; padding:8px 22px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;">SAVE</button>
+        </div>
+      </div>
+      <div id="hostEditStatus" style="text-align:center; padding:0 20px 10px; font-family:'Cormorant Garamond',serif; font-size:14px; color:#8a8580; min-height:18px;"></div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  document.getElementById('hostEditTextarea').value = currentMarkdown;
+  document.getElementById('hostEditClose').addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+  document.getElementById('hostEditSave').addEventListener('click', saveHostEdit);
+  document.getElementById('hostEditRevert').addEventListener('click', revertHostEdit);
+}
+
+async function saveHostEdit() {
+  const body = document.getElementById('hostEditTextarea').value;
+  const status = document.getElementById('hostEditStatus');
+  const btn = document.getElementById('hostEditSave');
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  try {
+    const mod = await import('https://esm.sh/@supabase/supabase-js@2.45.0');
+    const sb = mod.createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+    const user = await window.RGITD_AUTH.getUser();
+    const { error } = await sb.from('doc_overrides').upsert({ slug: docName, body: body, edited_by: user ? user.id : null }, { onConflict: 'slug' });
+    if (error) throw error;
+    status.textContent = 'Saved.';
+    status.style.color = '#c9a961';
+    renderEverything(body);
+    setTimeout(() => document.getElementById('hostEditOverlay').remove(), 800);
+  } catch (err) {
+    console.error(err);
+    status.textContent = 'Could not save: ' + (err.message || err);
+    status.style.color = '#c97a7a';
+    btn.disabled = false;
+  }
+}
+
+async function revertHostEdit() {
+  if (!confirm('Revert to the original version shipped with the site? Your edits will be removed.')) return;
+  const status = document.getElementById('hostEditStatus');
+  status.textContent = 'Reverting…';
+  try {
+    const mod = await import('https://esm.sh/@supabase/supabase-js@2.45.0');
+    const sb = mod.createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+    const { error } = await sb.from('doc_overrides').delete().eq('slug', docName);
+    if (error) throw error;
+    location.reload();
+  } catch (err) {
+    status.textContent = 'Could not revert: ' + (err.message || err);
+    status.style.color = '#c97a7a';
+  }
+}
+
+function renderMindMap(markdown) {
+  try {
+    // Strip the first H1 since we show it in the doc header
+    let cleaned = markdown.replace(/^# .+\n/, '');
+
+    // Build the mind map structure: keep all headings, AND pull the
+    // "See also in this folder" links and the "Where to read the primary
+    // sources" table into clickable child nodes. Other tables, bullets,
+    // and paragraphs stay in the prose view.
+    cleaned = mindMapStructure(cleaned);
+
+    // Use markmap-lib's Transformer to parse markdown
+    const { Transformer } = window.markmap;
+    const transformer = new Transformer();
+    const { root } = transformer.transform(cleaned);
+
+    // Collapse all nodes below level 1 so the tree "drills out" on click,
+    // like the OSINT Framework drill-down pattern.
+    // Level 0 = root, level 1 = top-level sections (shown), level 2+ = collapsed.
+    collapseBelow(root, 1);
+
+    // Render with markmap-view
+    const svg = document.getElementById('markmap');
+    if (mm) { mm.destroy(); mm = null; }
+    mm = window.markmap.Markmap.create(svg, {
+      duration: 400,
+      maxWidth: 340,
+      spacingHorizontal: 90,
+      spacingVertical: 10,
+      paddingX: 10,
+      // Important: autoFit is OFF. With autoFit on, expanding a section
+      // re-fits the whole tree to the viewport, zooming OUT every time and
+      // making text smaller and harder to read. With autoFit off, you stay
+      // at your current zoom when expanding - the tree grows around you and
+      // you can pan to follow it.
+      autoFit: false,
+      color: () => '#c9a961',
+      initialExpandLevel: 1
+    }, root);
+
+    // Cap the zoom so scroll-zoom can't disappear the tree or magnify it absurdly.
+    try {
+      if (mm && mm.zoom && typeof mm.zoom.scaleExtent === 'function') {
+        mm.zoom.scaleExtent([0.4, 3]);
+        d3.select(svg).call(mm.zoom);
+      }
+    } catch (err) { console.warn('Zoom extent could not be applied:', err); }
+
+    // One-time fit on first render so the whole tree starts visible.
+    // Two-stage delay because layout can take a moment to settle.
+    setTimeout(() => { if (mm) mm.fit(); }, 100);
+    setTimeout(() => { if (mm) mm.fit(); }, 500);
+
+    // Refit on window resize so the tree stays readable
+    if (!window._markmapResizeHandler) {
+      window._markmapResizeHandler = () => { if (mm) mm.fit(); };
+      window.addEventListener('resize', window._markmapResizeHandler);
+    }
+
+    // Wire up node-circle click handling. Kayla 2026-06-30 evening: the
+    // previous "root-fit + sub-pan" split still left content running off
+    // the right on some expansions. New behavior: on ANY click that
+    // reveals children, call mm.fit() twice with a stagger so the tree
+    // rescales to keep everything visible. Trade-off: user's current zoom
+    // is reset on each expansion, but nothing ever gets cut off.
+    if (!window._markmapPanHandler) {
+      window._markmapPanHandler = function(e) {
+        const circle = e.target.closest('circle');
+        if (!circle) return;
+        clearTimeout(window._markmapPanTimer);
+        // Wait for Markmap's expand transition (duration above is 400ms)
+        window._markmapPanTimer = setTimeout(() => {
+          try {
+            const g = circle.closest('g.markmap-node');
+            if (!g || !mm) return;
+            const dataNode = g.__data__;
+            if (!dataNode) return;
+            // Skip on collapse (no visible children now)
+            const hasVisibleChildren = dataNode.children && dataNode.children.length &&
+                                       !(dataNode.payload && dataNode.payload.fold);
+            if (!hasVisibleChildren) return;
+
+            // Fit twice with a stagger. The first call catches most cases;
+            // the second catches when the layout is still settling after
+            // the expand transition. Cheap operation, always safe.
+            if (typeof mm.fit === 'function') {
+              mm.fit();
+              setTimeout(() => { if (mm && mm.fit) mm.fit(); }, 300);
+            }
+            return;
+            // Legacy soft-pan code below is unreachable but kept for
+            // reference if we ever want to restore it for sub-nodes.
+            const depth = 999;
+            if (depth === 0) {
+              if (typeof mm.fit === 'function') mm.fit();
+              return;
+            }
+
+            // Measure where the clicked node sits in viewport pixels
+            const nodeRect = g.getBoundingClientRect();
+            const svgRect  = svg.getBoundingClientRect();
+
+            // Target position: clicked node centered around 22% from the left
+            // edge, vertically wherever it currently is (only pan vertically
+            // if necessary). Children fan to the right, so this puts them in
+            // the visible centre/right area at the current zoom.
+            const targetX = svgRect.left + svgRect.width * 0.22;
+            const nodeCenterX = nodeRect.left + nodeRect.width / 2;
+            const dx = targetX - nodeCenterX;
+
+            // For vertical, only correct if clicked node is near the very
+            // top or very bottom of the viewport. Otherwise leave dy=0 so
+            // sibling sections at this level stay where they are.
+            const vMargin = 80;
+            let dy = 0;
+            const nodeCenterY = nodeRect.top + nodeRect.height / 2;
+            if (nodeCenterY < svgRect.top + vMargin) {
+              dy = (svgRect.top + vMargin) - nodeCenterY;
+            } else if (nodeCenterY > svgRect.bottom - vMargin) {
+              dy = (svgRect.bottom - vMargin) - nodeCenterY;
+            }
+
+            // Skip tiny movements that just create visual jitter
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+
+            // Try Markmap's d3-zoom for a clean transition. Markmap exposes
+            // mm.svg as a d3 selection on most builds.
+            if (mm.zoom && mm.svg && typeof mm.svg.transition === 'function') {
+              mm.svg.transition()
+                .duration(650)
+                .call(mm.zoom.translateBy, dx, dy);
+              return;
+            }
+
+            // Fallback: read the current inner-group transform and modify
+            // just the translate component with a CSS transition. Works
+            // visually; d3-zoom state may drift on subsequent user pan/zoom
+            // but recovers on the next mm.fit() (the Fit to view button).
+            const inner = svg.querySelector('g');
+            if (!inner) return;
+            const baseVal = inner.transform.baseVal;
+            let tx = 0, ty = 0, scale = 1;
+            for (let i = 0; i < baseVal.numberOfItems; i++) {
+              const t = baseVal.getItem(i);
+              if (t.type === SVGTransform.SVG_TRANSFORM_TRANSLATE) {
+                tx = t.matrix.e; ty = t.matrix.f;
+              } else if (t.type === SVGTransform.SVG_TRANSFORM_SCALE) {
+                scale = t.matrix.a;
+              }
+            }
+            inner.style.transition = 'transform 0.65s cubic-bezier(0.4, 0, 0.2, 1)';
+            inner.setAttribute('transform',
+              `translate(${tx + dx}, ${ty + dy}) scale(${scale})`);
+            setTimeout(() => { inner.style.transition = ''; }, 700);
+          } catch (err) {
+            console.warn('Soft pan failed:', err);
+          }
+        }, 450);
+      };
+      svg.addEventListener('click', window._markmapPanHandler, true);
+    }
+
+    // Wire up node-click handling once. Three cases:
+    //   1. href starts with '#'  -> section anchor: switch to prose view, scroll
+    //   2. href is http(s) URL    -> external source: open in a new tab
+    //   3. href is doc.html?d=... -> sibling doc: let default in-tab navigation happen
+    if (!window._markmapClickHandler) {
+      window._markmapClickHandler = function(e) {
+        const a = e.target.closest('a');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href) return;
+
+        // Section anchor: flip to prose view and scroll the heading into view
+        if (href.charAt(0) === '#') {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = href.slice(1);
+          showView('text');
+          // Let the view-switch render before we measure scroll target
+          setTimeout(() => {
+            const target = document.getElementById(id);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              // brief highlight so the eye finds the target
+              target.style.transition = 'background-color 0.4s ease';
+              target.style.backgroundColor = 'rgba(201, 169, 97, 0.18)';
+              setTimeout(() => { target.style.backgroundColor = ''; }, 1400);
+            }
+          }, 80);
+          return;
+        }
+
+        // External link: open in new tab so the user doesn't lose the doc
+        if (/^https?:\/\//i.test(href)) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.open(href, '_blank', 'noopener');
+          return;
+        }
+
+        // Otherwise (doc.html?d=...): let the default click navigate in tab
+      };
+      svg.addEventListener('click', window._markmapClickHandler, true);
+    }
+  } catch (err) {
+    console.error('Mind map render error:', err);
+    document.getElementById('mapView').innerHTML =
+      '<p style="text-align:center; color: var(--ink-deep); padding: 40px; font-style: italic;">Mind map rendering failed. Switch to Read Full Text to view the content. Details in browser console.</p>';
+  }
+}
+
+// Build the mind map outline. Keeps every heading (the structural spine),
+// AND enriches two specific sections so the mind map becomes a navigation hub
+// rather than just a table of contents:
+//
+//   1. "See also in this folder" bullets become clickable child nodes that
+//      open the sibling doc. Handles both per-bullet (`a.md` for description)
+//      and mega-bullet (`a.md`, `b.md`, `c.md`...) styles.
+//   2. "Where to read the primary sources" table rows become clickable child
+//      nodes that open the source URL (when one is present).
+//
+// Everything else - paragraphs, prose-section tables, long bullet lists -
+// still gets stripped so the layout stays readable. Those live in prose view.
+function mindMapStructure(md) {
+  const lines = md.split('\n');
+  const out = [];
+  let inCodeBlock = false;
+  let currentSpecial = null;      // 'see-also' | 'sources' | null
+  let specialLevel = 0;           // heading level of the special section
+  let tableState = 'before-header'; // tracks where we are inside a sources table
+
+  // Approximates the github-slugger algorithm marked.js uses for headerIds
+  function slugify(text) {
+    return text
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
+  // Wrap a heading line with a markdown anchor link to its slugified id.
+  // Markmap renders [text](#slug) as a clickable node; our SVG click handler
+  // catches #-prefixed hrefs and flips view + scrolls.
+  function wrapHeadingAsLink(level, text) {
+    const slug = slugify(text);
+    return `${'#'.repeat(level)} [${text}](#${slug})`;
+  }
+
+  function titleFromFilename(name) {
+    const slug = name.replace(/\.md$/, '').replace(/-au$/, '');
+    if (typeof DOCS !== 'undefined' && DOCS[slug] && DOCS[slug].title) {
+      return DOCS[slug].title;
+    }
+    return slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  function emitSibling(filename, descRaw) {
+    const slug = filename.replace(/\.md$/, '').replace(/-au$/, '');
+    const childLevel = '#'.repeat(specialLevel + 1);
+    let desc = (descRaw || '').replace(/^[-–—:]\s*/, '').trim();
+    // Strip leading filler words so the link label reads cleanly
+    desc = desc.replace(/^(for|to|the|on)\s+/i, '');
+    let label;
+    if (desc) {
+      label = desc.charAt(0).toUpperCase() + desc.slice(1);
+    } else {
+      label = titleFromFilename(filename);
+    }
+    out.push(`${childLevel} [${label}](doc.html?d=${slug})`);
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    // Track fenced code blocks so we do not grab '#' that's part of code
+    if (/^```/.test(line)) { inCodeBlock = !inCodeBlock; continue; }
+    if (inCodeBlock) continue;
+
+    // Heading line?
+    const headingMatch = line.match(/^(#{1,6})\s+(.+?)\s*$/);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const text = headingMatch[2].trim();
+
+      // Leaving a special section if we hit a sibling-or-shallower heading
+      if (currentSpecial && level <= specialLevel) {
+        currentSpecial = null;
+      }
+
+      // Enter "See also" mode (heading itself still gets anchor-linked)
+      if (/^see also( in this folder)?\s*$/i.test(text)) {
+        currentSpecial = 'see-also';
+        specialLevel = level;
+        out.push(wrapHeadingAsLink(level, text));
+        continue;
+      }
+
+      // Enter "Sources" mode (heading itself still gets anchor-linked)
+      if (/^(\d+\.\s+)?(where to read.*primary sources|primary sources)\s*$/i.test(text)) {
+        currentSpecial = 'sources';
+        specialLevel = level;
+        tableState = 'before-header';
+        out.push(wrapHeadingAsLink(level, text));
+        continue;
+      }
+
+      // Every other heading: emit as a clickable link to its prose anchor
+      out.push(wrapHeadingAsLink(level, text));
+      continue;
+    }
+
+    // Process bullets inside See Also
+    if (currentSpecial === 'see-also') {
+      const bulletMatch = line.match(/^[-*]\s+(.+)$/);
+      if (bulletMatch) {
+        const bulletText = bulletMatch[1].trim();
+        const filenames = [...bulletText.matchAll(/`([a-z0-9-]+\.md)`/g)].map(m => m[1]);
+
+        if (filenames.length > 1) {
+          // Mega-bullet (Citizens Companion style): one child per filename
+          for (const fn of filenames) {
+            emitSibling(fn, '');
+          }
+        } else if (filenames.length === 1) {
+          // Standard bullet: `filename.md` description
+          const fn = filenames[0];
+          const afterFile = bulletText.split('`' + fn + '`')[1] || '';
+          emitSibling(fn, afterFile);
+        } else {
+          // Plain bullet with no filename - emit as text leaf
+          const childLevel = '#'.repeat(specialLevel + 1);
+          out.push(`${childLevel} ${bulletText.replace(/`/g, '')}`);
+        }
+      }
+      continue;
+    }
+
+    // Process table rows inside Primary Sources
+    if (currentSpecial === 'sources') {
+      if (/^\|/.test(line)) {
+        // Separator row (|---|---|)
+        if (/^\|\s*[-:]+/.test(line)) {
+          tableState = 'after-separator';
+          continue;
+        }
+        // Header row (first row before separator)
+        if (tableState === 'before-header') {
+          tableState = 'header-seen';
+          continue;
+        }
+        // Defensive: if header had no separator
+        if (tableState === 'header-seen') {
+          tableState = 'after-separator';
+        }
+        // Data row
+        const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+        if (cells.length < 2) continue;
+        const sourceName = cells[0];
+        const sourceWhere = cells[1] || '';
+        const childLevel = '#'.repeat(specialLevel + 1);
+
+        // Detect a URL or bare domain in the "Where" column
+        const fullUrl = sourceWhere.match(/(https?:\/\/[^\s)]+)/);
+        const bareDomain = sourceWhere.match(/\b([a-z0-9-]+(?:\.[a-z]{2,})+(?:\/[^\s)]*)?)/i);
+        let href = null;
+        if (fullUrl) {
+          href = fullUrl[1];
+        } else if (bareDomain) {
+          href = 'https://' + bareDomain[1];
+        }
+        if (href) {
+          out.push(`${childLevel} [${sourceName}](${href})`);
+        } else {
+          out.push(`${childLevel} ${sourceName}`);
+        }
+      }
+      continue;
+    }
+  }
+
+  return out.join('\n');
+}
+
+// Recursively collapse all nodes below the given level
+function collapseBelow(node, level) {
+  if (!node) return;
+  if (level <= 0 && node.children && node.children.length) {
+    node.payload = node.payload || {};
+    node.payload.fold = 1;
+  }
+  if (node.children) {
+    for (const child of node.children) {
+      collapseBelow(child, level - 1);
+    }
+  }
+}
+
+function renderProse(markdown) {
+  const cleaned = markdown.replace(/^# .+\n/, '');
+  marked.setOptions({ breaks: false, gfm: true, headerIds: true, mangle: false });
+  const root = document.getElementById('docContent');
+  root.innerHTML = marked.parse(cleaned);
+  // Post-process: turn <code>slug-au.md</code> (and similar) into clickable links
+  // to the sibling doc. Handles cross-references inside "See Also" sections and
+  // anywhere a doc filename appears inline.
+  root.querySelectorAll('code').forEach(function(c) {
+    var txt = (c.textContent || '').trim();
+    var m = txt.match(/^([a-z0-9-]+)\.md$/i);
+    if (!m) return;
+    var slug = m[1].replace(/-au$/, '');
+    var a = document.createElement('a');
+    a.href = 'doc.html?d=' + slug;
+    a.className = 'inline-doc-link';
+    a.textContent = txt;
+    c.parentNode.replaceChild(a, c);
+  });
+}
+
+// Collapsible section accordions. Each top-level H2 and the content that
+// follows it (until the next H2) is wrapped in a native <details> element,
+// with the H2 kept inside the <summary> so the "On this page" TOC and #anchor
+// links keep working. Default open, so print / find-in-page / read-aloud all
+// still see the full text. A "Collapse all / Expand all" control lets readers
+// scan the section titles and open only what they need.
+function buildAccordion() {
+  const root = document.getElementById('docContent');
+  if (!root) return;
+
+  // Ensure every heading has a stable id so the "On this page" TOC and
+  // #anchor links resolve. marked v12 no longer auto-generates header ids,
+  // so we slugify here (this also gives the accordion sections their anchors).
+  const usedIds = {};
+  root.querySelectorAll('h2, h3').forEach(h => {
+    if (h.id) return;
+    let s = (h.textContent || '').toLowerCase().trim()
+      .replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+    if (!s) s = 'section';
+    if (usedIds[s] != null) { usedIds[s]++; s = s + '-' + usedIds[s]; } else { usedIds[s] = 0; }
+    h.id = s;
+  });
+
+  const h2s = Array.from(root.children).filter(el => el.tagName === 'H2');
+  if (h2s.length < 2) return; // not worth collapsing a tiny doc
+
+  // Separators are redundant once each section has its own accordion border.
+  root.querySelectorAll('hr').forEach(hr => hr.remove());
+
+  h2s.forEach((h2, idx) => {
+    // h2 may have been moved already if two ran together; guard on parent.
+    if (!h2.parentNode || h2.parentNode !== root) return;
+    const details = document.createElement('details');
+    details.className = 'doc-accordion';
+    details.open = (idx === 0); // first section open; the rest collapsed for easy scanning
+    const summary = document.createElement('summary');
+    const chev = ''; // chevron drawn via CSS ::after
+    const body = document.createElement('div');
+    body.className = 'doc-accordion-body';
+    // Move siblings up to (not including) the next H2 into the body.
+    let node = h2.nextSibling;
+    while (node && !(node.nodeType === 1 && node.tagName === 'H2')) {
+      const next = node.nextSibling;
+      body.appendChild(node);
+      node = next;
+    }
+    // Put the heading itself inside the summary (keeps its id for the TOC).
+    root.replaceChild(details, h2);
+    summary.appendChild(h2);
+    details.appendChild(summary);
+    details.appendChild(body);
+  });
+
+  // Controls: collapse all / expand all, inserted at the very top of the prose.
+  const controls = document.createElement('div');
+  controls.className = 'accordion-controls';
+  controls.innerHTML =
+    '<button type="button" id="accCollapseAll">Collapse all</button>' +
+    '<button type="button" id="accExpandAll">Expand all</button>';
+  root.insertBefore(controls, root.firstChild);
+  const setAll = open => root.querySelectorAll('details.doc-accordion').forEach(d => { d.open = open; });
+  const cA = document.getElementById('accCollapseAll');
+  const eA = document.getElementById('accExpandAll');
+  if (cA) cA.addEventListener('click', () => setAll(false));
+  if (eA) eA.addEventListener('click', () => setAll(true));
+
+  // Print and read-aloud must see every section: open all before printing,
+  // then restore. (Read-aloud opens all inline in toggleReadAloud.)
+  if (!window._accordionPrintHook) {
+    window._accordionPrintHook = true;
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('details.doc-accordion').forEach(d => {
+        d._wasOpen = d.open; d.open = true;
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      document.querySelectorAll('details.doc-accordion').forEach(d => {
+        if (d._wasOpen === false) d.open = false;
+      });
+    });
+  }
+}
+
+// ============================================================
+// DOC ENHANCEMENTS - TOC, reading time, related docs, back-to-top
+// ============================================================
+
+// 1. Reading time. Strips markdown syntax and HTML blocks, counts words,
+// divides by 200 wpm. Minimum 2 minutes so very short docs do not look empty.
+function estimateReadingTime(markdown) {
+  if (!markdown) return;
+  const stripped = markdown
+    .replace(/<[^>]+>/g, ' ')        // HTML tags
+    .replace(/```[\s\S]*?```/g, ' ') // fenced code
+    .replace(/`[^`]*`/g, ' ')        // inline code
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, ' ') // images
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // links keep label
+    .replace(/[#*_>|~\-]/g, ' ')
+    .replace(/\s+/g, ' ');
+  const words = stripped.trim().split(/\s+/).length;
+  const minutes = Math.max(2, Math.round(words / 200));
+  const el = document.getElementById('readingTime');
+  const div = document.getElementById('readingTimeDivider');
+  if (el) { el.textContent = minutes + ' min read'; el.style.display = ''; }
+  if (div) div.style.display = '';
+}
+
+// 2. Table of contents. Pulled from rendered H2 and H3 inside docContent.
+// H3 entries are indented and dimmed. Hides itself if fewer than 3 headings.
+// The TOC slots in AFTER the intro cards (TL;DR + Quick Actions) so the
+// reader sees the summary first, then "show me what is in here".
+function generateTOC() {
+  const content = document.getElementById('docContent');
+  const toc = document.getElementById('docToc');
+  const list = document.getElementById('tocList');
+  if (!content || !toc || !list) return;
+  list.innerHTML = '';
+  const headings = content.querySelectorAll('h2, h3');
+  if (headings.length < 3) { toc.style.display = 'none'; return; }
+  headings.forEach(h => {
+    if (!h.id) return;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    if (h.tagName === 'H3') li.classList.add('toc-sub');
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.getElementById(h.id);
+      if (target) {
+        // If this heading lives in a collapsed accordion, open it first.
+        const det = target.closest('details.doc-accordion');
+        if (det) det.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      history.replaceState(null, '', '#' + h.id);
+    });
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+
+  // Relocate the TOC element to sit AFTER the last intro card inside docContent.
+  // If the doc has a TL;DR card, Quick Actions card, or both, the TOC slides
+  // in just after them. Otherwise it stays at the top of the prose.
+  const introCards = content.querySelectorAll('.tldr-card, .quick-actions-card');
+  if (introCards.length > 0) {
+    const lastCard = introCards[introCards.length - 1];
+    lastCard.parentNode.insertBefore(toc, lastCard.nextSibling);
+  }
+  toc.style.display = 'block';
+}
+
+// 3. Related documents. Parses the "See also in this folder" section from the
+// markdown (which already exists in every doc). Each `slug.md` reference becomes
+// a clickable card linking to that doc, with the inline description if present.
+function loadRelatedDocs(markdown) {
+  const section = document.getElementById('relatedDocs');
+  const list = document.getElementById('relatedList');
+  if (!section || !list || !markdown) return;
+  list.innerHTML = '';
+
+  // Find the See Also section, allowing variations in heading text
+  const m = markdown.match(/##\s+See also[^\n]*\n([\s\S]*?)(?=\n##\s|\n---|$)/i);
+  if (!m) { section.style.display = 'none'; return; }
+
+  const block = m[1];
+  // Bullets of the form "- `slug-au.md` description text"
+  const bulletRegex = /^[-*]\s+(.+)$/gm;
+  let bullet;
+  const seen = new Set();
+  while ((bullet = bulletRegex.exec(block)) !== null) {
+    const bulletText = bullet[1];
+    const filenames = [...bulletText.matchAll(/`([a-z0-9-]+)\.md`/g)].map(x => x[1]);
+    if (filenames.length === 0) continue;
+
+    if (filenames.length === 1) {
+      const fn = filenames[0];
+      const slug = fn.replace(/-au$/, '');
+      if (seen.has(slug)) continue;
+      seen.add(slug);
+      const after = bulletText.split('`' + fn + '.md`')[1] || '';
+      const desc = after.replace(/^[-–—:,\s]*/, '').replace(/\s+/g, ' ').trim();
+      appendRelated(list, slug, desc);
+    } else {
+      for (const fn of filenames) {
+        const slug = fn.replace(/-au$/, '');
+        if (seen.has(slug)) continue;
+        seen.add(slug);
+        appendRelated(list, slug, '');
+      }
+    }
+  }
+
+  section.style.display = seen.size > 0 ? 'block' : 'none';
+}
+
+function appendRelated(list, slug, desc) {
+  const info = (typeof DOCS !== 'undefined') ? DOCS[slug] : null;
+  const title = (info && info.title) ? info.title : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = 'doc.html?d=' + slug;
+  a.className = 'related-link';
+  a.innerHTML = '<span class="related-title">' + title + '</span>';
+  if (desc) {
+    const cleanDesc = desc.charAt(0).toLowerCase() + desc.slice(1);
+    a.innerHTML += '<span class="related-desc"> — ' + cleanDesc + '</span>';
+  }
+  li.appendChild(a);
+  list.appendChild(li);
+}
+
+// 4. Back to top. Appears after scrolling 300px. Smooth scroll on click.
+// Sets up once across the lifetime of the page.
+function setupBackToTop() {
+  if (window._backToTopSetup) return;
+  window._backToTopSetup = true;
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+  let ticking = false;
+  window.addEventListener('scroll', function() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function() {
+      btn.classList.toggle('visible', window.scrollY > 300);
+      ticking = false;
+    });
+  }, { passive: true });
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// Manual refit - call when the user wants to see the whole tree again
+// after expanding sections has taken them somewhere they cannot find back
+function fitMap() {
+  if (mm) mm.fit();
+}
+
+function showView(which) {
+  const mapView = document.getElementById('mapView');
+  const textView = document.getElementById('textView');
+  const hint = document.querySelector('.map-hint');
+  const btnMap = document.getElementById('btnMap');
+  const btnText = document.getElementById('btnText');
+
+  if (which === 'map') {
+    mapView.style.display = 'block';
+    textView.style.display = 'none';
+    if (hint) hint.style.display = 'block';
+    btnMap.classList.add('active');
+    btnText.classList.remove('active');
+    // Refit the map in case window was resized while hidden
+    if (mm) setTimeout(() => mm.fit(), 50);
+  } else {
+    mapView.style.display = 'none';
+    textView.style.display = 'block';
+    if (hint) hint.style.display = 'none';
+    btnMap.classList.remove('active');
+    btnText.classList.add('active');
+  }
+}
+
+function showError() {
+  document.getElementById('mapView').style.display = 'none';
+  document.getElementById('textView').style.display = 'none';
+  document.querySelector('.view-toggle').style.display = 'none';
+  document.querySelector('.map-hint').style.display = 'none';
+  document.getElementById('docError').style.display = 'block';
+  document.getElementById('docCluster').textContent = 'Not found';
+  document.getElementById('docTitle').textContent = 'Document not found';
+  document.getElementById('docVerified').textContent = '';
+  document.title = 'Not found - Roots Grow in the Dark';
+  // Ensure the error message is visible (doc-loaded class controls the reading ritual opacity)
+  document.body.classList.add('doc-loaded');
+}
+
+// Wait for markmap libraries before starting, but with a hard timeout.
+// If CDNs fail (ad blocker, network issue, CDN outage) we MUST still
+// render the page — otherwise CSS opacity:0 leaves the user staring at
+// a blank black screen with no error.
+let _startAttempts = 0;
+const _START_MAX_ATTEMPTS = 60; // 60 × 50ms = 3 seconds
+function ready() {
+  return window.markmap && window.markmap.Transformer && window.markmap.Markmap && window.marked;
+}
+function start() {
+  _startAttempts++;
+  if (ready()) {
+    loadDoc();
+  } else if (_startAttempts >= _START_MAX_ATTEMPTS) {
+    // CDN libraries didn't load. Fall back to prose-only render so the
+    // reader still gets the document, just without the mind-map view.
+    console.warn('Mind map libraries failed to load from CDN. Falling back to prose-only mode.');
+    window.marked = window.marked || { parse: function(md){
+      // Bare minimum markdown renderer — paragraphs and line breaks only.
+      // Better than nothing if even marked.js failed to load.
+      return md.split(/\n\n+/).map(p => '<p>' + p.replace(/</g,'&lt;').replace(/\n/g,'<br>') + '</p>').join('');
+    }};
+    // Hide the mind-map button if we can't render mind maps
+    const mapBtn = document.getElementById('btnMap');
+    const mapView = document.getElementById('mapView');
+    const hint = document.querySelector('.map-hint');
+    if (mapBtn) mapBtn.style.display = 'none';
+    if (mapView) mapView.style.display = 'none';
+    if (hint) hint.style.display = 'none';
+    // Force text view active
+    const textBtn = document.getElementById('btnText');
+    if (textBtn) textBtn.classList.add('active');
+    const textView = document.getElementById('textView');
+    if (textView) textView.style.display = 'block';
+    loadDoc();
+  } else {
+    setTimeout(start, 50);
+  }
+}
+start();
+
+// Belt-and-braces: if 8 seconds pass and the doc-loaded class still
+// isn't on body for any reason, force it on so the page becomes
+// visible. The reader sees something rather than a blank screen.
+setTimeout(function(){
+  if (!document.body.classList.contains('doc-loaded')) {
+    console.warn('Doc loader stalled. Forcing visibility.');
+    document.body.classList.add('doc-loaded');
+  }
+}, 8000);
+
+// ============================================================
+// READ-ALOUD - browser SpeechSynthesis
+// ============================================================
+let _utter = null;
+let _isReading = false;
+
+function toggleReadAloud() {
+  const synth = window.speechSynthesis;
+  if (!synth) {
+    alert("Sorry, your browser doesn't support read-aloud. Try Chrome, Edge, or Safari.");
+    return;
+  }
+  const label = document.getElementById('btnListenLabel');
+  if (_isReading) {
+    synth.cancel();
+    _isReading = false;
+    label.textContent = 'Listen';
+    return;
+  }
+  // Make sure we're in text view
+  if (typeof showView === 'function') showView('text');
+
+  // Pull the readable text from the doc body
+  const root = document.getElementById('docContent');
+  if (!root) return;
+  // Open every collapsed section so read-aloud captures the whole document.
+  root.querySelectorAll('details.doc-accordion').forEach(d => { d.open = true; });
+  let text = root.innerText || root.textContent || '';
+  // Trim whitespace and avoid swallowing long pauses
+  text = text.replace(/\s+/g, ' ').trim();
+  if (!text) return;
+
+  // Break into chunks so browser engines don't choke on huge utterances
+  const CHUNK = 220;
+  const chunks = [];
+  let buf = '';
+  text.split(/([.!?]+\s+)/).forEach(piece => {
+    if ((buf + piece).length > CHUNK) {
+      if (buf) chunks.push(buf.trim());
+      buf = piece;
+    } else {
+      buf += piece;
+    }
+  });
+  if (buf) chunks.push(buf.trim());
+
+  let i = 0;
+  function speakNext() {
+    if (i >= chunks.length) {
+      _isReading = false;
+      label.textContent = 'Listen';
+      return;
+    }
+    _utter = new SpeechSynthesisUtterance(chunks[i++]);
+    _utter.rate = 0.95;
+    _utter.pitch = 1.0;
+    // Prefer Australian voice if available
+    const voices = synth.getVoices();
+    const auVoice = voices.find(v => /en[-_]AU/i.test(v.lang)) || voices.find(v => /en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+    if (auVoice) _utter.voice = auVoice;
+    _utter.onend = speakNext;
+    _utter.onerror = () => { _isReading = false; label.textContent = 'Listen'; };
+    synth.speak(_utter);
+  }
+  _isReading = true;
+  label.textContent = 'Stop';
+  // Voices may load async on some browsers
+  if (!synth.getVoices().length) {
+    synth.addEventListener('voiceschanged', speakNext, { once: true });
+  } else {
+    speakNext();
+  }
+}
+
+// Stop on navigation to avoid lingering audio when user leaves
+window.addEventListener('beforeunload', () => {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+});
+
+// ============================================================
+// SAVE THIS DOC - localStorage reading list
+// ============================================================
+const SAVED_KEY = 'rgitd-saved-docs';
+
+function getSavedDocs() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+  } catch (e) { return []; }
+}
+
+function setSavedDocs(arr) {
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+
+function currentDocSlug() {
+  return new URLSearchParams(location.search).get('d') || '';
+}
+
+function isSaved(slug) {
+  return getSavedDocs().some(d => d.slug === slug);
+}
+
+function toggleSave() {
+  const slug = currentDocSlug();
+  if (!slug) return;
+  const list = getSavedDocs();
+  const idx = list.findIndex(d => d.slug === slug);
+  const label = document.getElementById('btnSaveLabel');
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    setSavedDocs(list);
+    label.textContent = 'Save';
+  } else {
+    const title = (document.title || slug).replace(' - Roots Grow in the Dark', '');
+    list.push({slug, title, savedAt: new Date().toISOString().slice(0, 10)});
+    setSavedDocs(list);
+    label.textContent = 'Saved ✓';
+  }
+}
+
+// On load, reflect current saved state
+(function initSaveButton(){
+  const slug = currentDocSlug();
+  if (!slug) return;
+  const label = document.getElementById('btnSaveLabel');
+  if (label && isSaved(slug)) label.textContent = 'Saved ✓';
+})();
+</script>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+<script src="safety.js"></script>
+</body>
+</html>

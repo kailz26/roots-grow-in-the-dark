@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Maps - Roots Grow in the Dark</title>
+<meta name="description" content="A map of Australian civic systems. The territory the library covers, visualised as an underground root network.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  /* Kayla 2026-07-05: rebuilt hero. The old version was a boxed picture
+     with the system names painted INTO the art, with invisible circular
+     pins guessed by percentage over the top — the source of every past
+     "the map doesn't line up with the mouse" complaint, because the pins
+     could never be more accurate than a guess at where the paint sat.
+     New approach: the art becomes the page's full-bleed backdrop (same
+     fixed-background pattern as about/library/directory/merch/support),
+     and every destination is a REAL clickable HTML label. Text always
+     renders exactly where it's placed — nothing to misalign, ever. */
+  .map-intro {
+    max-width: 720px;
+    margin: 0 auto 40px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .sm-hero-card {
+    max-width: 1040px;
+    margin: 0 auto 50px;
+    padding: 40px 36px 36px;
+    background: rgba(10, 9, 8, 0.55);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .sm-group { margin-bottom: 30px; }
+  .sm-group:last-child { margin-bottom: 0; }
+  .sm-group-label {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sm-group-sub {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--ink-mute);
+    margin-bottom: 18px;
+  }
+  .sm-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .sm-chip {
+    display: inline-block;
+    padding: 9px 18px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border: 1px solid var(--rule-mid);
+    border-radius: 20px;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .sm-chip:hover, .sm-chip:focus-visible {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(201, 169, 97, 0.10);
+    outline: none;
+  }
+  .sm-group-roots .sm-chip {
+    border-color: rgba(201, 169, 97, 0.35);
+  }
+  .sm-divider {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+    margin: 26px 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .territory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .territory {
+    padding: 18px 20px;
+    border: 1px solid var(--rule);
+    background: rgba(20, 18, 16, 0.3);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .territory:hover {
+    border-color: var(--gold-soft);
+    background: rgba(30, 26, 20, 0.45);
+  }
+  .territory-name {
+    font-family: var(--font-caps);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .territory-docs {
+    font-size: 14px;
+    color: var(--ink-mute);
+    line-height: 1.6;
+  }
+  .territory-docs a {
+    color: var(--ink);
+    border-bottom: 1px dotted var(--gold-soft);
+  }
+  .territory-docs a:hover {
+    color: var(--gold);
+  }
+  .map-caveat {
+    margin-top: 50px;
+    padding: 24px;
+    border-left: 2px solid var(--gold-soft);
+    background: rgba(20, 18, 16, 0.4);
+    color: var(--ink-soft);
+    font-style: italic;
+    line-height: 1.7;
+  }
+  /* System map container + pin styles are now in shared styles.css */
+</style>
+</head>
+<body class="page-bg">
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<!-- Fixed full-viewport hero background. CSS in styles.css. -->
+<div class="page-bg-layer" aria-hidden="true">
+  <img src="images/community/system-maps-hall.webp" alt="">
+</div>
+<div class="page-bg-overlay" aria-hidden="true"></div>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+
+    <nav class="nav">
+      <a href="community.html" class="nav-item"><img src="images/community/community-trade-tile.webp" class="nav-img" alt="" loading="lazy">Community Trade</a>
+      <a href="directory.html" class="nav-item"><img src="images/community/business-directory-tile.webp" class="nav-img" alt="" loading="lazy">Business Directory</a>
+      <a href="library.html" class="nav-item"><img src="images/community/library-tile.webp" class="nav-img" alt="" loading="lazy">Library</a>
+      <a href="system-maps.html" class="nav-item active"><img src="images/community/system-maps-tile.webp" class="nav-img" alt="" loading="lazy">System Maps</a>
+      <a href="merch.html" class="nav-item"><img src="images/community/merch-tile.webp" class="nav-img" alt="" loading="lazy">Merch</a>
+      <a href="about.html" class="nav-item"><img src="images/community/about-tile.webp" class="nav-img" alt="" loading="lazy">About</a>
+      <a href="join.html" class="nav-item"><img src="images/community/ways-to-contribute-tile.webp" class="nav-img" alt="" loading="lazy">Ways to Contribute</a>
+      <a href="mailto:hello@rootsgrowinthedark.org" class="nav-item"><img src="images/community/get-in-touch-tile.webp" class="nav-img" alt="" loading="lazy">Get in Touch</a>
+    </nav>
+
+    <div class="sidebar-quote"><p>Information that is already public should be findable.</p></div>
+  </aside>
+
+  <main>
+
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+    </div>
+
+    <!-- HEADER -->
+    <section style="text-align:center; margin-bottom: 30px;">
+      <h1 class="hero-title" style="font-size: clamp(32px, 5vw, 52px); letter-spacing: 5px;">SYSTEM MAPS</h1>
+      <div class="ornament">
+        <svg viewBox="0 0 60 16">
+          <path d="M0 8 H22 M38 8 H60" stroke="#8a7a5c" stroke-width="0.6" fill="none"/>
+          <circle cx="30" cy="8" r="3" fill="#8a7a5c"/>
+          <path d="M30 4 Q33 8 30 12 Q27 8 30 4" fill="#5c1a1a"/>
+        </svg>
+      </div>
+      <p class="map-intro">
+        A map of the territory. The Australian civic systems this library covers, visualised
+        as an underground root network. The Citizen's Companion sits closest to the surface.
+        Identity runs through the centre. Every system links to every other.
+      </p>
+    </section>
+
+    <!-- THE MAP: full-bleed art (fixed page background, see body.page-bg
+         above) with a real HTML index over it. Every link below is genuine
+         clickable text — no percentage-guessed pins, nothing to misalign
+         at any screen size. -->
+    <section class="sm-hero-card">
+
+      <div class="sm-group sm-group-branches">
+        <div class="sm-group-label">The Branches &middot; Systems We Live Inside</div>
+        <div class="sm-group-sub">Distant, nameless, cold. The world above.</div>
+        <div class="sm-chip-row">
+          <a class="sm-chip" href="cluster.html?c=government">Government</a>
+          <a class="sm-chip" href="cluster.html?c=law">Law</a>
+          <a class="sm-chip" href="cluster.html?c=money">Money</a>
+          <a class="sm-chip" href="cluster.html?c=health">Health</a>
+          <a class="sm-chip" href="cluster.html?c=work">Work</a>
+          <a class="sm-chip" href="cluster.html?c=housing">Housing</a>
+          <a class="sm-chip" href="cluster.html?c=technology">Technology</a>
+          <a class="sm-chip" href="cluster.html?c=environment">Environment</a>
+          <a class="sm-chip" href="cluster.html?c=family">Family</a>
+          <a class="sm-chip" href="cluster.html?c=safety">Safety</a>
+        </div>
+      </div>
+
+      <div class="sm-divider">The branches are the systems we live inside. The roots are us.</div>
+
+      <div class="sm-group sm-group-roots">
+        <div class="sm-group-label">The Roots &middot; Us</div>
+        <div class="sm-group-sub">Warm, close, alive. What we actually are.</div>
+        <div class="sm-chip-row">
+          <a class="sm-chip" href="doc.html?d=civilian-rights">Citizens</a>
+          <a class="sm-chip" href="cluster.html?c=family">Families</a>
+          <a class="sm-chip" href="doc.html?d=ahrc">Rights</a>
+          <a class="sm-chip" href="doc.html?d=identity">Identity</a>
+          <a class="sm-chip" href="doc.html?d=coding-tech-pathways">Skills</a>
+          <a class="sm-chip" href="cluster.html?c=thinking">Critical Thinking</a>
+          <a class="sm-chip" href="cluster.html?c=community">Community</a>
+          <a class="sm-chip" href="doc.html?d=mutual-aid">Mutual Aid</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- INTERACTIVE EXPLORER - all clusters with every doc, only on this page -->
+    <section style="margin: 36px 0 50px;">
+      <div style="text-align:center; margin-bottom: 22px;">
+        <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:4px; color:var(--gold); margin-bottom:10px;">FULL CLUSTER EXPLORER</div>
+        <h2 style="font-family:'Cinzel',serif; font-size:22px; letter-spacing:3px; color:var(--ink); margin:0 0 10px; font-weight:500;">EVERY SYSTEM, EVERY DOC</h2>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--ink-mute); font-style:italic; max-width:560px; margin:0 auto;">
+          The map above is the picture. This is the index. Click any cluster to open every doc in it.
+        </p>
+      </div>
+
+      <div id="sm-clusters" style="display:grid; grid-template-columns:1fr; gap:12px;">
+        <div style="text-align:center; padding:30px; color:var(--ink-mute); font-family:'Cormorant Garamond',serif; font-style:italic;">Loading clusters…</div>
+      </div>
+    </section>
+
+    <!-- THE READING -->
+    <article class="prose">
+
+      <h2>How to read the map</h2>
+
+      <p>
+        This is not a diagram of our documents. It is a map of the territory those documents try to cover.
+      </p>
+
+      <p>
+        Each glowing node is a system that shapes Australian life. The brightest node, closest to the surface,
+        is the <strong>Citizen's Companion</strong> - the doc that connects ordinary people to all the others.
+        Below it, the roots branch outward into law, government, infrastructure, health, finance, communications,
+        and the deeper layers most people never see: surveillance systems, defence and security, digital infrastructure.
+      </p>
+
+      <p>
+        Some territories on this map have multiple documents in our library. Some have none yet.
+        Some have a single doc that touches several territories at once.
+        That is honest. The library grows; the territory does not.
+      </p>
+
+      <h2>What each territory connects to</h2>
+
+      <div class="territory-grid">
+
+        <div class="territory">
+          <div class="territory-name">Citizen's Companion</div>
+          <div class="territory-docs">
+            <a href="companion.html">Citizen's Companion hub</a> - rights, complaints, FOI, DV safety, NDB response. Visit the hub for organised quick-access, or <a href="doc.html?d=citizens-companion">read the full document</a>.
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Law &amp; Rights</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=legal-framework">Legal Framework</a>,
+            <a href="doc.html?d=housing-and-rental">Housing</a>,
+            <a href="doc.html?d=consumer-rights">Consumer Rights</a>,
+            <a href="doc.html?d=travel-rights">Travel Rights</a>,
+            <a href="doc.html?d=austlii-guide">AustLII Guide</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Identity</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=identity">Identity Layer</a> - Digital ID, NDLFRS, FVS, TEx
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Government Structure</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=political-mechanics">Political Mechanics</a>,
+            <a href="doc.html?d=centrelink">Centrelink</a>,
+            <a href="doc.html?d=system-navigation">System Navigation</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Policy &amp; Legislation</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=political-mechanics">Political Mechanics</a>,
+            <a href="doc.html?d=austlii-guide">AustLII Guide</a>,
+            <a href="doc.html?d=legal-framework">Legal Framework</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Public Records / Open Data</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=austlii-guide">AustLII Guide</a>,
+            <a href="doc.html?d=citizens-companion">Citizen's Companion</a> (FOI section)
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Health System</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=mental-health">Mental Health</a>,
+            <a href="doc.html?d=body-literacy">Body Literacy</a>,
+            <a href="doc.html?d=reproductive-hormonal">Reproductive &amp; Hormonal</a>,
+            <a href="doc.html?d=foundations">Foundations</a>,
+            <a href="doc.html?d=system-navigation">System Navigation</a> (Medicare section)
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Social Services</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=centrelink">Centrelink</a>,
+            <a href="doc.html?d=system-navigation">System Navigation</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Financial System / Taxation</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=cash-and-payment-privacy">Cash &amp; Payment Privacy</a>,
+            <a href="doc.html?d=before-you-die">Before You Die</a> (super, estate),
+            <a href="doc.html?d=consumer-rights">Consumer Rights</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Data Centres / Digital Infrastructure</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=data-centres">Data Centres</a>,
+            <a href="doc.html?d=cyber-security">Cyber Security</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Surveillance Systems</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=surveillance-cameras">Surveillance Cameras</a>,
+            <a href="doc.html?d=workplace-surveillance">Workplace Surveillance</a>,
+            <a href="doc.html?d=identity">Identity Layer</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Energy Networks / Environment</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=energy-grid-telemetry">Energy Grid Telemetry</a>,
+            <a href="doc.html?d=netzero-surveillance">Net Zero &amp; Climate Data</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Media &amp; Communication</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=information-hygiene">Information Hygiene</a>,
+            <a href="doc.html?d=manipulation-and-gaslighting">Manipulation &amp; Gaslighting</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Community Networks</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=community-action">Community Action</a>,
+            <a href="doc.html?d=mutual-aid">Mutual Aid</a>,
+            <a href="doc.html?d=emergency-preparedness">Emergency Preparedness</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Food &amp; Land</div>
+          <div class="territory-docs">
+            <a href="doc.html?d=food-growing">Food Growing</a>,
+            <a href="doc.html?d=food-system">Food System</a>,
+            <a href="doc.html?d=grocery-cheat-sheet">Grocery Cheat Sheet</a>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Justice System / Defence &amp; Security</div>
+          <div class="territory-docs" style="font-style:italic; color: var(--ink-deep);">
+            No dedicated docs yet. Touched by Legal Framework and Surveillance Systems entries.
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Transport / Local Government</div>
+          <div class="territory-docs" style="font-style:italic; color: var(--ink-deep);">
+            No dedicated docs yet. Touched by Housing, Surveillance Cameras (ANPR), and Energy Grid.
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">Trade &amp; Commerce</div>
+          <div class="territory-docs" style="font-style:italic; color: var(--ink-deep);">
+            No dedicated docs yet. Touched by Consumer Rights and Food System entries.
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-name">History &amp; Context</div>
+          <div class="territory-docs" style="font-style:italic; color: var(--ink-deep);">
+            Embedded throughout the library rather than treated as a standalone doc.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="map-caveat">
+        The territories without dedicated documents are honest. They are real parts of the Australian civic
+        landscape that we have not yet written about. Some may get their own documents as the library grows.
+        Others remain implicit, touched by neighbouring docs without their own entry.
+        The map shows what is. The library shows what we have covered so far.
+      </div>
+
+      <hr>
+
+      <h2>The living Root Map</h2>
+
+      <p>
+        There is now an interactive version. Every one of the guides in the library is a glowing seed in the
+        dark, grouped by topic. Point at a cluster to open it and watch its roots grow, then tap any guide to
+        read it. There is a search box, and a plain list view too, whatever suits you best.
+      </p>
+
+      <p style="text-align:center;margin:1.6rem 0;">
+        <a href="map.html" style="display:inline-block;padding:14px 28px;background:#d0a860;color:#120d09;border-radius:10px;text-decoration:none;font-weight:700;letter-spacing:.03em;">Open the Root Map &#8594;</a>
+      </p>
+
+      <p>
+        The static map above is the calm overview. The <a href="library.html">Library</a> is the full A to Z,
+        and the Root Map is for wandering and discovering how it all connects.
+      </p>
+
+    </article>
+
+    <footer>
+      <div class="footer-meta">
+        <span>This project is non-profit and reader-supported.</span>
+        <a href="about.html">About this project</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+<script src="safety.js"></script>
+
+<script>
+// Make the whole territory card clickable — opens the first link inside it.
+// Individual links still work normally because we only trigger when the click
+// target isn't already an <a>.
+document.querySelectorAll('.territory').forEach(function(card){
+  const firstLink = card.querySelector('a[href]');
+  if (!firstLink) return;
+  card.setAttribute('role', 'link');
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('aria-label', (card.querySelector('.territory-name')?.textContent || '') + ' — open ' + firstLink.textContent);
+  card.addEventListener('click', function(e){
+    if (e.target.closest('a')) return;
+    window.location.href = firstLink.href;
+  });
+  card.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      window.location.href = firstLink.href;
+    }
+  });
+});
+</script>
+<script>
+// Cluster explorer — only on the larger map page. Loads manifest, renders one
+// collapsible card per cluster with every doc inside it.
+(async function(){
+  try {
+    const data = await (await fetch('docs-manifest.json')).json();
+    const root = document.getElementById('sm-clusters');
+    if (!root) return;
+    const clusters = data.clusters || {};
+    const docs = data.docs || [];
+    const order = ['government','law','health','money','social','education','community','technology','environment','work','safety','chemistry','identity','infrastructure','energy','transport','finance','foreign-affairs','media','culture','sport'];
+    const sortedKeys = Object.keys(clusters).sort((a,b) => {
+      const ai = order.indexOf(a); const bi = order.indexOf(b);
+      if (ai < 0 && bi < 0) return a.localeCompare(b);
+      if (ai < 0) return 1;
+      if (bi < 0) return -1;
+      return ai - bi;
+    });
+
+    root.innerHTML = '';
+    sortedKeys.forEach(key => {
+      const c = clusters[key];
+      const clusterDocs = docs.filter(d => (d.cluster || '').toLowerCase() === key.toLowerCase()).sort((a,b) => (a.title||a.slug).localeCompare(b.title||b.slug));
+      if (!clusterDocs.length) return;
+
+      const details = document.createElement('details');
+      details.style.cssText = 'background:rgba(15,13,11,0.45); border:1px solid var(--gold-soft); border-radius:3px; padding:0; overflow:hidden;';
+
+      const summary = document.createElement('summary');
+      summary.style.cssText = 'cursor:pointer; padding:14px 18px; list-style:none; display:flex; justify-content:space-between; align-items:center; font-family:\'Cinzel\',serif; font-size:12px; letter-spacing:2px; color:var(--ink);';
+      summary.innerHTML = '<span><span style="color:var(--gold);">' + (c.label || key).toUpperCase() + '</span> <span style="color:var(--ink-mute); font-size:10px; letter-spacing:1px; margin-left:8px;">' + clusterDocs.length + ' DOCS</span></span><span style="color:var(--gold); font-size:14px;">+</span>';
+      details.appendChild(summary);
+
+      const body = document.createElement('div');
+      body.style.cssText = 'padding:12px 18px 18px; border-top:1px dashed rgba(138,122,92,0.3);';
+      if (c.description) {
+        const desc = document.createElement('p');
+        desc.style.cssText = 'font-family:\'Cormorant Garamond\',serif; font-size:14px; color:var(--ink-mute); font-style:italic; margin:0 0 12px;';
+        desc.textContent = c.description;
+        body.appendChild(desc);
+      }
+      const list = document.createElement('ul');
+      list.style.cssText = 'list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:6px;';
+      clusterDocs.forEach(d => {
+        const li = document.createElement('li');
+        li.innerHTML = '<a href="doc.html?d=' + d.slug + '" style="display:block; padding:6px 10px; color:var(--ink-soft); font-family:\'Cormorant Garamond\',serif; font-size:14px; text-decoration:none; border-left:2px solid var(--rule); transition:all 0.15s;" onmouseover="this.style.color=\'var(--gold)\'; this.style.borderLeftColor=\'var(--gold)\';" onmouseout="this.style.color=\'var(--ink-soft)\'; this.style.borderLeftColor=\'var(--rule)\';">' + (d.title || d.slug) + '</a>';
+        list.appendChild(li);
+      });
+      body.appendChild(list);
+      details.appendChild(body);
+      root.appendChild(details);
+    });
+
+    if (!root.children.length) {
+      root.innerHTML = '<p style="text-align:center; color:var(--ink-mute); padding:30px;">No clusters found.</p>';
+    }
+  } catch (err) {
+    console.warn('Cluster explorer load failed:', err);
+    const root = document.getElementById('sm-clusters');
+    if (root) root.innerHTML = '<p style="text-align:center; color:var(--ink-mute); padding:30px; font-style:italic;">Could not load cluster index.</p>';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free pathways - Roots Grow in the Dark</title>
+<meta name="description" content="Every genuinely free pathway through systems that try to charge you. Books, research, legal, financial, mental health, education, software, AI, media.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .forms-hero { text-align: center; padding: 30px 0 40px; }
+  .forms-hero h1 {
+    font-family: var(--font-body);
+    font-size: clamp(34px, 5vw, 50px);
+    letter-spacing: 4px;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .forms-hero p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .forms-toc {
+    max-width: 1000px;
+    margin: 0 auto 50px;
+    padding: 22px 26px;
+    background: rgba(15, 13, 11, 0.5);
+    border: 1px solid var(--rule-mid);
+  }
+  .forms-toc-label {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .forms-toc ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 6px 18px;
+  }
+  .forms-toc a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px dotted var(--rule-mid);
+    padding: 4px 0;
+    display: block;
+  }
+  .forms-toc a:hover { color: var(--gold); border-color: var(--gold-soft); }
+  .forms-category { margin: 0 auto 56px; max-width: 1000px; }
+  .forms-category-head {
+    border-bottom: 1px solid var(--gold-soft);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .forms-category-head h2 {
+    font-family: var(--font-body);
+    font-size: 26px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .forms-category-head .forms-cat-num {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .forms-category-head p {
+    color: var(--ink-mute);
+    font-size: 14px;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .forms-list { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .form-row:last-child { border-bottom: none; }
+  .form-row-main { min-width: 0; }
+  .form-row-title {
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+  .form-row-title a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gold-soft);
+    padding-bottom: 1px;
+  }
+  .form-row-title a:hover { color: var(--gold); border-color: var(--gold); }
+  .form-row-desc {
+    color: var(--ink-mute);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .form-row-badge {
+    font-family: var(--font-caps);
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 1px solid;
+  }
+  .form-row-badge.free  { color: var(--gold); border-color: var(--gold-soft); }
+  .form-row-badge.lib   { color: #82b482; border-color: rgba(130, 180, 130, 0.5); }
+  .form-row-badge.open  { color: #9bb4d9; border-color: rgba(155, 180, 217, 0.4); }
+  .form-row-badge.gov   { color: var(--gold); border-color: rgba(201, 169, 97, 0.4); }
+  .form-row-badge.aud   { color: var(--ink-soft); border-color: var(--rule-mid); }
+  .shadow-callout {
+    max-width: 1000px;
+    margin: 0 auto 50px;
+    padding: 28px 30px;
+    border-left: 3px solid var(--oxblood-bright);
+    background: rgba(92, 26, 26, 0.08);
+  }
+  .shadow-callout h2 {
+    font-family: var(--font-body);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .shadow-callout p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .shadow-callout p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+    <nav class="nav">
+      <a href="community.html" class="nav-item"><img src="images/community/community-trade-tile.webp" class="nav-img" alt="" loading="lazy">Community Trade</a>
+      <a href="directory.html" class="nav-item"><img src="images/community/business-directory-tile.webp" class="nav-img" alt="" loading="lazy">Business Directory</a>
+      <a href="library.html" class="nav-item"><img src="images/community/library-tile.webp" class="nav-img" alt="" loading="lazy">Library</a>
+      <a href="system-maps.html" class="nav-item"><img src="images/community/system-maps-tile.webp" class="nav-img" alt="" loading="lazy">System Maps</a>
+      <a href="merch.html" class="nav-item"><img src="images/community/merch-tile.webp" class="nav-img" alt="" loading="lazy">Merch</a>
+      <a href="about.html" class="nav-item"><img src="images/community/about-tile.webp" class="nav-img" alt="" loading="lazy">About</a>
+      <a href="join.html" class="nav-item"><img src="images/community/ways-to-contribute-tile.webp" class="nav-img" alt="" loading="lazy">Ways to Contribute</a>
+      <a href="mailto:hello@rootsgrowinthedark.org" class="nav-item"><img src="images/community/get-in-touch-tile.webp" class="nav-img" alt="" loading="lazy">Get in Touch</a>
+    </nav>
+    <div class="sidebar-quote"><p>Everything in this hub is free. Always.</p></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+    </div>
+
+    <section class="forms-hero">
+      <div style="font-family: var(--font-caps); font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px;">FREE PATHWAYS</div>
+      <h1>Every free way through.</h1>
+      <p>A catalogue of the genuinely free alternative to commonly paywalled things. Books, research, legal help, financial help, mental health, physical health, education, software, AI, media. The free way usually exists. It is just less obvious than the paid one.</p>
+    </section>
+
+    <nav class="lib-tabs" aria-label="Library sections" style="display:flex; justify-content:center; gap: 4px; margin: 22px auto 28px; max-width: 700px; flex-wrap: wrap; border-bottom: 1px solid var(--rule-mid);">
+      <a href="library.html" style="font-family:'Cinzel',serif; font-size: 11px; letter-spacing: 2.5px; color: var(--ink-mute); text-decoration: none; padding: 10px 22px; border-bottom: 2px solid transparent; margin-bottom: -1px;">READ &middot; 247 docs</a>
+      <a href="forms.html" style="font-family:'Cinzel',serif; font-size: 11px; letter-spacing: 2.5px; color: var(--ink-mute); text-decoration: none; padding: 10px 22px; border-bottom: 2px solid transparent; margin-bottom: -1px;">DO &middot; form guides</a>
+      <a href="free-pathways.html" style="font-family:'Cinzel',serif; font-size: 11px; letter-spacing: 2.5px; color: var(--gold); text-decoration: none; padding: 10px 22px; border-bottom: 2px solid var(--gold); margin-bottom: -1px;">FREE &middot; pathways</a>
+    </nav>
+
+    <nav class="forms-toc" aria-label="Free pathway categories">
+      <div class="forms-toc-label">Jump to a category</div>
+      <ul>
+        <li><a href="#legal">1. Free legal help</a></li>
+        <li><a href="#financial">2. Free financial help</a></li>
+        <li><a href="#mental">3. Free mental health</a></li>
+        <li><a href="#physical">4. Free physical health</a></li>
+        <li><a href="#books">5. Free books and reading</a></li>
+        <li><a href="#research">6. Free research and academic</a></li>
+        <li><a href="#education">7. Free education and learning</a></li>
+        <li><a href="#media">8. Free media and news</a></li>
+        <li><a href="#software">9. Free software</a></li>
+        <li><a href="#ai">10. Free AI tools</a></li>
+        <li><a href="#creative">11. Free creative resources</a></li>
+        <li><a href="#shadow">12. On shadow libraries</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. LEGAL -->
+    <section class="forms-category" id="legal">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">01</div>
+        <h2>Free legal help</h2>
+        <p>Australia has a substantial free-legal-help layer. Most people do not know it exists.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://clcs.org.au/" target="_blank" rel="noopener">Community Legal Centres Australia</a></div><div class="form-row-desc">Find a free community legal centre near you. Each state has dozens.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.austlii.edu.au/" target="_blank" rel="noopener">AustLII</a></div><div class="form-row-desc">Comprehensive free database of Australian (and NZ) cases, legislation, and law reform reports.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.righttoknow.org.au/" target="_blank" rel="noopener">Right to Know</a></div><div class="form-row-desc">Free portal for Freedom of Information requests to federal agencies.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://welfarerightscentre.org.au/" target="_blank" rel="noopener">Welfare Rights Centre</a></div><div class="form-row-desc">Specialist free help with Centrelink, the ARO, and ART social security appeals.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.tenants.org.au/" target="_blank" rel="noopener">Tenants' Union network</a></div><div class="form-row-desc">State-based free tenant advocacy and legal help.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.legalaid.nsw.gov.au/" target="_blank" rel="noopener">Legal Aid (NSW, VIC, QLD, etc.)</a></div><div class="form-row-desc">State legal aid commissions. Means-tested but free for eligible matters.</div></div><span class="form-row-badge gov">State</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://natsils.org.au/" target="_blank" rel="noopener">Aboriginal Legal Services</a></div><div class="form-row-desc">National network providing free legal services for Aboriginal and Torres Strait Islander people.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://evatt.ai/" target="_blank" rel="noopener">Evatt AI</a></div><div class="form-row-desc">Australian AI legal assistant. 15 free questions per month, no signup card.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://lawaccess.nsw.gov.au/" target="_blank" rel="noopener">LawAccess NSW (and state equivalents)</a></div><div class="form-row-desc">State-based phone lines for free legal information and referrals.</div></div><span class="form-row-badge gov">State</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.justiceconnect.org.au/" target="_blank" rel="noopener">Justice Connect</a></div><div class="form-row-desc">Free pro bono legal help for community organisations and individuals in specific circumstances.</div></div><span class="form-row-badge free">Free</span></div>
+      </div>
+    </section>
+
+    <!-- 2. FINANCIAL -->
+    <section class="forms-category" id="financial">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">02</div>
+        <h2>Free financial help</h2>
+        <p>Financial counsellors are completely free, independent, and federally funded. No financial product is sold to you.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://ndh.org.au/" target="_blank" rel="noopener">National Debt Helpline - 1800 007 007</a></div><div class="form-row-desc">Free, independent financial counsellors. Hardship, debt, budgeting. Average wait time under 10 minutes.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://goodshep.org.au/services/nils/" target="_blank" rel="noopener">NILS no-interest loans (Good Shepherd)</a></div><div class="form-row-desc">Up to $2,000 with zero interest, zero fees. For essentials (white goods, car repairs, dental).</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://goodshep.org.au/services/loans/stepup-loans/" target="_blank" rel="noopener">StepUP loans</a></div><div class="form-row-desc">Low-interest small loans (Good Shepherd) when NILS does not fit. Independent of bank lending standards.</div></div><span class="form-row-badge free">Low fee</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:1800808488">Mob Strong Debt Help - 1800 808 488</a></div><div class="form-row-desc">Free financial counselling specifically for Aboriginal and Torres Strait Islander people.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://opan.org.au/" target="_blank" rel="noopener">OPAN - 1800 700 600</a></div><div class="form-row-desc">Older Persons Advocacy Network. Free advocacy for aged care, retirement, and financial decisions.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://askizzy.org.au/" target="_blank" rel="noopener">AskIzzy</a></div><div class="form-row-desc">Find emergency food, accommodation, material aid near you.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.servicesaustralia.gov.au/crisis-payment" target="_blank" rel="noopener">Centrelink Crisis Payment</a></div><div class="form-row-desc">For eligible recipients in severe financial hardship due to specific events (DV, prison release, humanitarian entrant).</div></div><span class="form-row-badge gov">Official</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://moneysmart.gov.au/" target="_blank" rel="noopener">ASIC Moneysmart</a></div><div class="form-row-desc">Plain-language financial education. Calculators, budgeting tools, fee finder.</div></div><span class="form-row-badge gov">Official</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.foodbank.org.au/" target="_blank" rel="noopener">Foodbank Australia</a></div><div class="form-row-desc">Find food relief in your area.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.afca.org.au/make-a-complaint" target="_blank" rel="noopener">AFCA - free, binding financial complaints</a></div><div class="form-row-desc">Free, independent EDR for banking, super, insurance, financial advice.</div></div><span class="form-row-badge free">Free</span></div>
+      </div>
+    </section>
+
+    <!-- 3. MENTAL HEALTH -->
+    <section class="forms-category" id="mental">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">03</div>
+        <h2>Free mental health support</h2>
+        <p>Crisis lines are free, 24 hours, and answered. The Mental Health Treatment Plan via your GP gives you 20 subsidised psychology sessions a year.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:131114">Lifeline - 13 11 14</a></div><div class="form-row-desc">24 hour crisis support, free, national.</div></div><span class="form-row-badge free">24/7</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:139276">13YARN - 13 92 76</a></div><div class="form-row-desc">First Nations 24 hour crisis line.</div></div><span class="form-row-badge free">24/7</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.beyondblue.org.au/" target="_blank" rel="noopener">Beyond Blue - 1300 22 4636</a></div><div class="form-row-desc">Anxiety, depression, suicide prevention. 24 hours.</div></div><span class="form-row-badge free">24/7</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:1800551800">Kids Helpline - 1800 55 1800</a></div><div class="form-row-desc">Under 25s. Phone, web chat, email. 24 hours.</div></div><span class="form-row-badge free">24/7</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:1300789978">MensLine - 1300 78 99 78</a></div><div class="form-row-desc">Men's relationship and mental health. 24 hours.</div></div><span class="form-row-badge free">24/7</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:1800737732">1800RESPECT - 1800 737 732</a></div><div class="form-row-desc">Family, domestic, and sexual violence. 24 hours.</div></div><span class="form-row-badge free">24/7</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://headspace.org.au/" target="_blank" rel="noopener">Headspace</a></div><div class="form-row-desc">National youth mental health (12-25). Free in-person and online support.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.health.gov.au/our-work/better-access-initiative" target="_blank" rel="noopener">Mental Health Treatment Plan (via GP)</a></div><div class="form-row-desc">20 Medicare-subsidised psychology sessions per calendar year. Many are bulk-billed.</div></div><span class="form-row-badge gov">Medicare</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.smilingmind.com.au/" target="_blank" rel="noopener">Smiling Mind</a></div><div class="form-row-desc">Australian not-for-profit meditation and mindfulness app. Completely free.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://au.reachout.com/" target="_blank" rel="noopener">ReachOut</a></div><div class="form-row-desc">Youth-focused online mental health information and community.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:1800184527">QLife - 1800 184 527</a></div><div class="form-row-desc">LGBTIQA+ peer support. 3pm to midnight every day.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:1800011046">Open Arms - 1800 011 046</a></div><div class="form-row-desc">Veterans and families. 24 hours.</div></div><span class="form-row-badge free">24/7</span></div>
+      </div>
+    </section>
+
+    <!-- 4. PHYSICAL HEALTH -->
+    <section class="forms-category" id="physical">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">04</div>
+        <h2>Free physical health</h2>
+        <p>Medicare covers more than most people use. State sexual health and immunisation clinics are free and confidential.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.healthdirect.gov.au/" target="_blank" rel="noopener">Healthdirect - 1800 022 222</a></div><div class="form-row-desc">24/7 free national health advice, registered nurse-staffed. Symptom checker online.</div></div><span class="form-row-badge gov">24/7</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.healthdirect.gov.au/australian-health-services" target="_blank" rel="noopener">Find a bulk-billed GP near you</a></div><div class="form-row-desc">Healthdirect tool. Filter for clinics that bulk-bill (no out-of-pocket cost).</div></div><span class="form-row-badge gov">Free with Medicare</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.shfpaustralia.org.au/" target="_blank" rel="noopener">State sexual health clinics</a></div><div class="form-row-desc">Free, confidential, no Medicare card needed in many cases. Find your state's.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.familyplanning.org.au/" target="_blank" rel="noopener">Family Planning Australia</a></div><div class="form-row-desc">Sexual and reproductive health. Sliding scale, often bulk-billed.</div></div><span class="form-row-badge gov">Medicare</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.naccho.org.au/find-an-acchs/" target="_blank" rel="noopener">Aboriginal Community Controlled Health Services</a></div><div class="form-row-desc">Free comprehensive primary health care for Aboriginal and Torres Strait Islander people.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="tel:1800882436">Pregnancy, Birth and Baby - 1800 882 436</a></div><div class="form-row-desc">Free national line for pregnancy and early parenting support.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.health.gov.au/health-topics/immunisation/getting-vaccinated/where-to-get-vaccinated" target="_blank" rel="noopener">Free immunisation under the National Immunisation Program</a></div><div class="form-row-desc">Most childhood and many adult vaccines are free under the NIP.</div></div><span class="form-row-badge gov">Official</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.servicesaustralia.gov.au/health-care-card" target="_blank" rel="noopener">Health Care Card / Low Income HCC</a></div><div class="form-row-desc">Reduces cost of PBS medications and gives state-based concessions.</div></div><span class="form-row-badge gov">Means-tested</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.pbs.gov.au/info/healthpro/explanatory-notes/section1/Section_1_2_Explanatory_Notes" target="_blank" rel="noopener">PBS Safety Net</a></div><div class="form-row-desc">Once you spend a threshold on PBS scripts in a year, the rest are cheaper or free.</div></div><span class="form-row-badge gov">Official</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.dentalhealth.org.au/" target="_blank" rel="noopener">State public dental services</a></div><div class="form-row-desc">Free or subsidised dental for eligible card holders. Waitlists vary by state.</div></div><span class="form-row-badge gov">Means-tested</span></div>
+      </div>
+    </section>
+
+    <!-- 5. BOOKS -->
+    <section class="forms-category" id="books">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">05</div>
+        <h2>Free books and reading</h2>
+        <p>Your state library card unlocks tens of thousands of ebooks, audiobooks, and films through Libby, BorrowBox, and similar. Project Gutenberg has 60,000+ public domain books.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a></div><div class="form-row-desc">60,000+ free public domain ebooks. The cultural canon, free.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a></div><div class="form-row-desc">Millions of free books, films, audio, software, and the Wayback Machine.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a></div><div class="form-row-desc">Borrow ebooks. Operated by the Internet Archive.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://libbyapp.com/" target="_blank" rel="noopener">Libby (state library card required)</a></div><div class="form-row-desc">Free ebooks and audiobooks from your state library. Sign up for a library card free.</div></div><span class="form-row-badge lib">Library</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.borrowbox.com/" target="_blank" rel="noopener">BorrowBox (state library card)</a></div><div class="form-row-desc">Same as Libby, different platform, different titles.</div></div><span class="form-row-badge lib">Library</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.hoopladigital.com/" target="_blank" rel="noopener">Hoopla (state library card)</a></div><div class="form-row-desc">Ebooks, audiobooks, films, music. State library card.</div></div><span class="form-row-badge lib">Library</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://librivox.org/" target="_blank" rel="noopener">LibriVox</a></div><div class="form-row-desc">Free public domain audiobooks, volunteer-recorded.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://trove.nla.gov.au/" target="_blank" rel="noopener">Trove</a></div><div class="form-row-desc">National Library of Australia. Free access to books, newspapers, photos, maps, archives.</div></div><span class="form-row-badge gov">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://standardebooks.org/" target="_blank" rel="noopener">Standard Ebooks</a></div><div class="form-row-desc">Beautifully typeset public domain ebooks.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://manybooks.net/" target="_blank" rel="noopener">ManyBooks</a></div><div class="form-row-desc">Free ebook directory across many genres.</div></div><span class="form-row-badge free">Free</span></div>
+
+        <!-- Herbal medicine and food-as-medicine classics — all out-of-copyright / freely hosted -->
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://botanical.com/" target="_blank" rel="noopener">Mrs. Grieve — A Modern Herbal (full text)</a></div><div class="form-row-desc">Maud Grieve's 1931 reference work on culinary, medicinal and economic uses of plants. Still widely referenced today. Read as history and starting point, not prescription.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.gutenberg.org/ebooks/49513" target="_blank" rel="noopener">Culpeper — The Complete Herbal (1653)</a></div><div class="form-row-desc">Nicholas Culpeper's classic English herbal. Historical, opinionated, and the source many modern guides quote. Project Gutenberg edition.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.henriettes-herb.com/eclectic/kings/" target="_blank" rel="noopener">King's American Dispensatory</a></div><div class="form-row-desc">19th-century medical reference covering hundreds of plants in detail. Hosted by Henriette's Herbal — a respected free archive of historical herbal texts.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.bushfoodforestgardens.com.au/" target="_blank" rel="noopener">Bush Tucker resources (open guides)</a></div><div class="form-row-desc">Australian native edible plants — guides, identification, and traditional uses. Cross-check with Indigenous-led sources before harvesting.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.csiro.au/en/research/plants" target="_blank" rel="noopener">CSIRO plant research (open papers)</a></div><div class="form-row-desc">Australia's national science agency publishes open-access botanical and food-system research.</div></div><span class="form-row-badge gov">Open access</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.anbg.gov.au/anbg/" target="_blank" rel="noopener">Australian National Botanic Gardens</a></div><div class="form-row-desc">Plant identification, photo databases, and free educational material on Australian flora.</div></div><span class="form-row-badge gov">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.eatforhealth.gov.au/" target="_blank" rel="noopener">Eat For Health (federal dietary guidelines)</a></div><div class="form-row-desc">The Australian government's evidence-based dietary advice. Plain-language version of the National Health and Medical Research Council guidelines.</div></div><span class="form-row-badge gov">Official</span></div>
+      </div>
+      <div style="margin-top: 14px; padding: 14px 18px; background: rgba(92, 26, 26, 0.10); border-left: 2px solid var(--oxblood-bright); font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-mute); line-height: 1.6; font-style: italic;">
+        Herbal and food-as-medicine books are for understanding, not self-prescription. Plants interact with prescribed medications. If you're managing a condition, talk to a doctor or pharmacist before changing anything. The texts above are starting points for curiosity — not a substitute for clinical advice.
+      </div>
+    </section>
+
+    <!-- 6. RESEARCH -->
+    <section class="forms-category" id="research">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">06</div>
+        <h2>Free research and academic</h2>
+        <p>Most academic papers exist in free form somewhere. Author webpages, ResearchGate, ArXiv, PubMed, SSRN, DOAJ. Or just email the author and ask - most will send it.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a></div><div class="form-row-desc">Index of academic literature. Look for the "[PDF]" link next to results.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://arxiv.org/" target="_blank" rel="noopener">ArXiv</a></div><div class="form-row-desc">Preprints in physics, mathematics, computer science, biology, statistics.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.ssrn.com/" target="_blank" rel="noopener">SSRN</a></div><div class="form-row-desc">Social Sciences Research Network. Free preprints in law, economics, business, social sciences.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.ncbi.nlm.nih.gov/pmc/" target="_blank" rel="noopener">PubMed Central</a></div><div class="form-row-desc">Free full-text biomedical literature archive.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://doaj.org/" target="_blank" rel="noopener">DOAJ - Directory of Open Access Journals</a></div><div class="form-row-desc">Vetted list of fully open-access scholarly journals across all disciplines.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.austlii.edu.au/" target="_blank" rel="noopener">AustLII</a></div><div class="form-row-desc">Free Australian and NZ legal databases. Cases, legislation, journals.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.researchgate.net/" target="_blank" rel="noopener">ResearchGate</a></div><div class="form-row-desc">Authors upload free copies of their papers. Request a paper from the author with one click.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></div><div class="form-row-desc">Useful starting point. Always check the references section - that is where the real sources are.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.aihw.gov.au/" target="_blank" rel="noopener">AIHW</a></div><div class="form-row-desc">Australian Institute of Health and Welfare. Free data and reports across health and social welfare.</div></div><span class="form-row-badge gov">Official</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.abs.gov.au/" target="_blank" rel="noopener">Australian Bureau of Statistics</a></div><div class="form-row-desc">All ABS data is free. Census, economic, social, environmental.</div></div><span class="form-row-badge gov">Official</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://data.gov.au/" target="_blank" rel="noopener">data.gov.au</a></div><div class="form-row-desc">Open government datasets - including ATO Corporate Tax Transparency.</div></div><span class="form-row-badge gov">Official</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title">Email the author</div><div class="form-row-desc">Last resort but works. Most academics will email you their paper free if you ask politely. Their email is usually on the journal page or their university profile.</div></div><span class="form-row-badge free">Free</span></div>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION -->
+    <section class="forms-category" id="education">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">07</div>
+        <h2>Free education and learning</h2>
+        <p>The free education stack is enormous now. Most university content is somewhere online for free if you skip the certificate.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">Khan Academy</a></div><div class="form-row-desc">School maths, science, humanities, economics. Free, comprehensive, well-structured.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OpenCourseWare</a></div><div class="form-row-desc">Free access to materials from MIT undergraduate and graduate courses.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera (audit mode)</a></div><div class="form-row-desc">Most courses are free if you "audit" them. You skip the certificate but get the lectures and materials.</div></div><span class="form-row-badge free">Audit free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.edx.org/" target="_blank" rel="noopener">edX (audit mode)</a></div><div class="form-row-desc">Same model as Coursera. Harvard, MIT, and many others.</div></div><span class="form-row-badge free">Audit free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.open.edu/openlearn/" target="_blank" rel="noopener">OpenLearn (Open University)</a></div><div class="form-row-desc">Free online courses from the UK Open University.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.futurelearn.com/" target="_blank" rel="noopener">FutureLearn</a></div><div class="form-row-desc">Free time-limited access to many courses; pay only for certificate or extended access.</div></div><span class="form-row-badge free">Audit free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.skills.gov.au/" target="_blank" rel="noopener">Free TAFE</a></div><div class="form-row-desc">Many TAFE courses are free under federal-state agreements. Eligibility varies by state and course.</div></div><span class="form-row-badge gov">State-funded</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.codecademy.com/" target="_blank" rel="noopener">Codecademy (free tier)</a></div><div class="form-row-desc">Interactive programming lessons. Free tier covers many languages.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp</a></div><div class="form-row-desc">Free, comprehensive coding curriculum with certifications.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></div><div class="form-row-desc">Free web development references and tutorials.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title">State library free workshops</div><div class="form-row-desc">State libraries run free programs - languages, tech, writing, careers. Search "[your state] library programs."</div></div><span class="form-row-badge lib">Library</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title">Adult and Community Education (ACE) providers</div><div class="form-row-desc">State-subsidised courses for adults. Often free or near-free for eligible learners.</div></div><span class="form-row-badge gov">State-subsidised</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.education.wa.edu.au/children-with-special-educational-needs" target="_blank" rel="noopener">WA: Children with special educational needs</a></div><div class="form-row-desc">Western Australian Department of Education's hub for parents and carers of children with disability or additional needs — diagnosis pathways, school supports, IEPs, complaint mechanisms.</div></div><span class="form-row-badge gov">WA Govt</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://education.nsw.gov.au/teaching-and-learning/disability-learning-and-support" target="_blank" rel="noopener">NSW: Disability, learning and support</a></div><div class="form-row-desc">NSW Department of Education's equivalent hub — funding, NCCD adjustments, complaint pathway.</div></div><span class="form-row-badge gov">NSW Govt</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.education.vic.gov.au/parents/additional-needs/Pages/default.aspx" target="_blank" rel="noopener">Vic: Children with additional needs</a></div><div class="form-row-desc">Victorian Department of Education's family-facing guidance for additional-needs supports.</div></div><span class="form-row-badge gov">Vic Govt</span></div>
+      </div>
+    </section>
+
+    <!-- 8. MEDIA -->
+    <section class="forms-category" id="media">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">08</div>
+        <h2>Free media and news</h2>
+        <p>The public broadcasters (ABC, SBS) are free and substantial. The Conversation publishes academic-grade journalism, free.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://iview.abc.net.au/" target="_blank" rel="noopener">ABC iView</a></div><div class="form-row-desc">All ABC TV on demand. Free, no ads.</div></div><span class="form-row-badge gov">Public</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.sbs.com.au/ondemand" target="_blank" rel="noopener">SBS On Demand</a></div><div class="form-row-desc">All SBS TV plus international film and TV. Free with minimal ads.</div></div><span class="form-row-badge gov">Public</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.abc.net.au/listen" target="_blank" rel="noopener">ABC Listen</a></div><div class="form-row-desc">All ABC radio, podcasts, and audio. Free.</div></div><span class="form-row-badge gov">Public</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://theconversation.com/au" target="_blank" rel="noopener">The Conversation</a></div><div class="form-row-desc">Academic journalists explaining their research. Free, no ads, evidence-based.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://insidestory.org.au/" target="_blank" rel="noopener">Inside Story</a></div><div class="form-row-desc">Free Australian long-form journalism.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.theguardian.com/au" target="_blank" rel="noopener">The Guardian Australia</a></div><div class="form-row-desc">Free online news. Reader-supported model, no paywall.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title">Kanopy (state library card)</div><div class="form-row-desc">Free streaming of documentaries, art-house and indie films via your state library.</div></div><span class="form-row-badge lib">Library</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title">Beamafilm (state library card)</div><div class="form-row-desc">Australian streaming of documentaries and indie features. Free via library.</div></div><span class="form-row-badge lib">Library</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://archive.org/details/audio" target="_blank" rel="noopener">Internet Archive Audio</a></div><div class="form-row-desc">Live music, podcasts, radio archives.</div></div><span class="form-row-badge free">Free</span></div>
+      </div>
+    </section>
+
+    <!-- 9. SOFTWARE -->
+    <section class="forms-category" id="software">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">09</div>
+        <h2>Free software</h2>
+        <p>Almost every paid productivity tool has a free open-source alternative that works just as well.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.libreoffice.org/" target="_blank" rel="noopener">LibreOffice</a></div><div class="form-row-desc">Complete office suite. Free alternative to Microsoft Office. Reads and writes Word, Excel, PowerPoint.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.gimp.org/" target="_blank" rel="noopener">GIMP</a></div><div class="form-row-desc">Free image editor. Photoshop alternative.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://inkscape.org/" target="_blank" rel="noopener">Inkscape</a></div><div class="form-row-desc">Free vector graphics. Illustrator alternative.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a></div><div class="form-row-desc">Free 3D animation, modelling, video editing. Industry-grade.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.audacityteam.org/" target="_blank" rel="noopener">Audacity</a></div><div class="form-row-desc">Free audio editor and recorder.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://obsproject.com/" target="_blank" rel="noopener">OBS Studio</a></div><div class="form-row-desc">Free streaming and recording software.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve (free)</a></div><div class="form-row-desc">Hollywood-grade video editor. Free tier covers most uses.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VLC Media Player</a></div><div class="form-row-desc">Free media player. Plays everything.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://bitwarden.com/" target="_blank" rel="noopener">Bitwarden</a></div><div class="form-row-desc">Free, open source password manager. Cross-device sync free.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://signal.org/" target="_blank" rel="noopener">Signal</a></div><div class="form-row-desc">Free encrypted messaging. The privacy-focused alternative to WhatsApp.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://proton.me/" target="_blank" rel="noopener">Proton Mail / Proton Drive</a></div><div class="form-row-desc">Free encrypted email and file storage. Swiss-based. Generous free tier.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://brave.com/" target="_blank" rel="noopener">Brave</a></div><div class="form-row-desc">Privacy-focused browser. Built-in ad blocker.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener">Firefox</a></div><div class="form-row-desc">Open-source browser from the non-profit Mozilla Foundation.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://librecad.org/" target="_blank" rel="noopener">LibreCAD / FreeCAD</a></div><div class="form-row-desc">Free 2D and 3D CAD software.</div></div><span class="form-row-badge open">Open</span></div>
+      </div>
+    </section>
+
+    <!-- 10. AI -->
+    <section class="forms-category" id="ai">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">10</div>
+        <h2>Free AI tools</h2>
+        <p>Free tiers change often. Verify limits before relying on them. Don't paste private information into AI tools - your input may be used for training.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://chat.openai.com/" target="_blank" rel="noopener">ChatGPT (free tier)</a></div><div class="form-row-desc">Limited GPT-4 access plus unlimited GPT-3.5. Usable for most tasks.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://claude.ai/" target="_blank" rel="noopener">Claude (free tier)</a></div><div class="form-row-desc">Anthropic's Claude. Limited daily queries free, no card required.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://gemini.google.com/" target="_blank" rel="noopener">Google Gemini (free tier)</a></div><div class="form-row-desc">Google's AI. Free tier available with a Google account.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity</a></div><div class="form-row-desc">AI search engine. Cites sources. Free tier.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://evatt.ai/" target="_blank" rel="noopener">Evatt AI (legal)</a></div><div class="form-row-desc">Australian-focused legal AI. 15 free questions per month.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://huggingface.co/spaces" target="_blank" rel="noopener">Hugging Face Spaces</a></div><div class="form-row-desc">Try thousands of AI models free in the browser.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.deepl.com/translator" target="_blank" rel="noopener">DeepL Translate</a></div><div class="form-row-desc">AI translation. Often more natural than Google Translate. Free tier.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title">Whisper transcription (via various interfaces)</div><div class="form-row-desc">OpenAI's open-source speech-to-text. Run locally or via free interfaces.</div></div><span class="form-row-badge open">Open</span></div>
+      </div>
+    </section>
+
+    <!-- 11. CREATIVE -->
+    <section class="forms-category" id="creative">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">11</div>
+        <h2>Free creative resources</h2>
+        <p>Stock photos, music, fonts, design tools - all free with proper licensing.</p>
+      </div>
+      <div class="forms-list">
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></div><div class="form-row-desc">Free high-quality stock photography. Generous licence.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a></div><div class="form-row-desc">Free stock photos and videos.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a></div><div class="form-row-desc">Free images, illustrations, vectors, music, videos.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.bensound.com/" target="_blank" rel="noopener">Bensound</a></div><div class="form-row-desc">Royalty-free music for projects. Attribution required for free use.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://freemusicarchive.org/" target="_blank" rel="noopener">Free Music Archive</a></div><div class="form-row-desc">Curated free music with clear Creative Commons licensing.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://fonts.bunny.net/" target="_blank" rel="noopener">Bunny Fonts</a></div><div class="form-row-desc">Privacy-respecting Google Fonts mirror. Free, no tracking.</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></div><div class="form-row-desc">Free open-source typography. (Use Bunny Fonts for privacy.)</div></div><span class="form-row-badge free">Free</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva (free tier)</a></div><div class="form-row-desc">Free design tool. Generous free tier with templates.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://www.figma.com/" target="_blank" rel="noopener">Figma (free tier)</a></div><div class="form-row-desc">Free interface design. Industry standard.</div></div><span class="form-row-badge free">Free tier</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://heroicons.com/" target="_blank" rel="noopener">Heroicons / Feather / Lucide</a></div><div class="form-row-desc">Free open-source icon sets.</div></div><span class="form-row-badge open">Open</span></div>
+        <div class="form-row"><div class="form-row-main"><div class="form-row-title"><a href="https://coolors.co/" target="_blank" rel="noopener">Coolors / Adobe Color</a></div><div class="form-row-desc">Free colour palette generators.</div></div><span class="form-row-badge free">Free</span></div>
+      </div>
+    </section>
+
+    <!-- 12. ON SHADOW LIBRARIES -->
+    <section class="forms-category" id="shadow">
+      <div class="forms-category-head">
+        <div class="forms-cat-num">12</div>
+        <h2>On shadow libraries</h2>
+        <p>The editorial position, plain.</p>
+      </div>
+      <div class="shadow-callout">
+        <h2>Z-library, LibGen, Sci-Hub, Anna's Archive.</h2>
+        <p>Sites that share copyrighted books and papers without permission. Copyright infringement in Australia. We don't link to them.</p>
+        <p><strong>For papers:</strong> try the author's webpage, ResearchGate, ArXiv, SSRN, PubMed Central — or email the author. Most send their paper free if you ask.</p>
+        <p><strong>For books:</strong> your state library (Libby, BorrowBox, Hoopla, physical loan). Inter-library loan reaches what your branch doesn't have.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-meta">
+        <span>Everything in this hub is genuinely free</span>
+        <a href="library.html">Browse all documents</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+  </main>
+
+</div>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+<script src="safety.js"></script>
+</body>
+</html>

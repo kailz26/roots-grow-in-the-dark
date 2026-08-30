@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter Generator - Roots Grow in the Dark</title>
+<meta name="description" content="Free templates for FOI requests, Centrelink appeals, AFCA complaints, AHRC complaints, tenancy notices, and hardship requests. Fill the form, copy the letter, send it.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .lt-wrap { max-width: 1000px; margin: 0 auto; padding: 28px 22px 80px; }
+  .lt-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .lt-back:hover { color: var(--ink); }
+  .lt-top { text-align: center; margin-bottom: 28px; }
+  .lt-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .lt-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .lt-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 640px; margin: 0 auto; font-style: italic; }
+
+  .lt-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 28px 0; }
+  @media (min-width: 600px) { .lt-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .lt-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .lt-pick {
+    padding: 18px 20px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+    text-align: left;
+  }
+  .lt-pick:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .lt-pick.active { border-color: var(--gold); background: rgba(201, 169, 97, 0.06); }
+  .lt-pick h3 { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2px; color: var(--gold); margin: 0 0 6px; font-weight: 500; }
+  .lt-pick p { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.45; margin: 0; }
+
+  .lt-editor { display: none; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
+  .lt-editor.active { display: grid; }
+  @media (max-width: 800px) { .lt-editor.active { grid-template-columns: 1fr; } }
+  .lt-form, .lt-output {
+    padding: 22px 24px;
+    background: rgba(15,13,11,0.5);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .lt-form h2, .lt-output h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin: 0 0 16px;
+    font-weight: 500;
+  }
+  .lt-field { margin-bottom: 14px; }
+  .lt-field label { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-soft); margin-bottom: 5px; }
+  .lt-field input, .lt-field textarea, .lt-field select {
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    box-sizing: border-box;
+  }
+  .lt-field input:focus, .lt-field textarea:focus, .lt-field select:focus { outline: none; border-color: var(--gold); }
+  .lt-field textarea { resize: vertical; min-height: 80px; }
+  .lt-field .hint { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--ink-mute); margin-top: 4px; font-style: italic; line-height: 1.4; }
+
+  .lt-letter {
+    background: #faf6ec;
+    color: #2a1f14;
+    padding: 24px;
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    min-height: 320px;
+    border: 1px solid #c4a463;
+    margin-bottom: 14px;
+  }
+
+  .lt-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .lt-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 9px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .lt-btn:hover { background: rgba(201, 169, 97, 0.08); }
+
+  .lt-notes {
+    margin-top: 26px;
+    padding: 18px 22px;
+    background: rgba(92, 26, 26, 0.10);
+    border-left: 3px solid var(--oxblood-bright);
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .lt-notes strong { color: var(--oxblood-bright); }
+
+  .lt-pick-back { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); background: none; border: none; cursor: pointer; margin-bottom: 12px; padding: 0; }
+  .lt-pick-back:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="lt-wrap">
+
+  <a href="index.html" class="lt-back">&larr; HOME</a>
+
+  <div class="lt-top">
+    <div class="lt-eyebrow">LETTER GENERATOR</div>
+    <h1 class="lt-h1">Turn reading into action</h1>
+    <p class="lt-intro">
+      Six common letters Australians need to write to government agencies, banks, landlords, or regulators. Fill in your details. Copy. Send.
+    </p>
+  </div>
+
+  <div class="lt-grid" id="lt-grid"></div>
+
+  <div class="lt-editor" id="lt-editor">
+    <div class="lt-form">
+      <button class="lt-pick-back" id="lt-pick-back">&larr; Pick a different template</button>
+      <h2 id="lt-form-title">Your details</h2>
+      <div id="lt-fields"></div>
+    </div>
+    <div class="lt-output">
+      <h2>Your letter</h2>
+      <div class="lt-letter" id="lt-letter">Fill in your details on the left.</div>
+      <div class="lt-actions">
+        <button class="lt-btn" id="lt-copy">COPY TO CLIPBOARD</button>
+        <button class="lt-btn" id="lt-download">DOWNLOAD .TXT</button>
+        <button class="lt-btn" id="lt-print">PRINT</button>
+      </div>
+      <div class="lt-notes">
+        <strong>Before you send:</strong> Read it once with fresh eyes. Check the names, addresses, dates, and reference numbers. Keep a copy of what you sent. Note the date.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="safety.js"></script>
+<script>
+const TEMPLATES = [
+  {
+    id: 'foi',
+    title: 'FOI Request',
+    desc: 'Ask a federal agency for documents under the Freedom of Information Act 1982.',
+    fields: [
+      {k:'agency',  label:'Agency name', hint:'e.g. Department of Home Affairs'},
+      {k:'agency_address', label:'Agency address or FOI email', hint:'Check their FOI contact page'},
+      {k:'your_name', label:'Your full name'},
+      {k:'your_address', label:'Your address', type:'textarea'},
+      {k:'your_email', label:'Your email'},
+      {k:'docs', label:'Documents you want', type:'textarea', hint:'Describe by topic, date range, and subject. Be specific.'},
+      {k:'reason', label:'Why (optional)', type:'textarea', hint:'You do NOT have to give a reason. Skip if you prefer.'},
+    ],
+    build: (v) => `${v.your_name}
+${v.your_address}
+${v.your_email}
+
+[Date]
+
+The FOI Officer
+${v.agency}
+${v.agency_address}
+
+FREEDOM OF INFORMATION REQUEST
+
+Dear FOI Officer,
+
+I am writing under the Freedom of Information Act 1982 (Cth) to request access to the following documents:
+
+${v.docs}
+
+${v.reason ? 'For context: ' + v.reason + '\\n\\n' : ''}If you decide that any document is exempt, please provide the parts that can be released and identify the exemption you have applied.
+
+Please confirm receipt of this request and provide the reference number. The Act requires a decision within 30 days.
+
+If a charge applies, please advise of the estimate before any work begins.
+
+Yours sincerely,
+
+${v.your_name}`
+  },
+  {
+    id: 'centrelink-appeal',
+    title: 'Centrelink Appeal',
+    desc: 'Ask for an authorised review officer (ARO) to review a Centrelink decision.',
+    fields: [
+      {k:'your_name', label:'Your full name'},
+      {k:'crn', label:'Your CRN (Customer Reference Number)'},
+      {k:'your_address', label:'Your address', type:'textarea'},
+      {k:'your_phone', label:'Your phone'},
+      {k:'decision_date', label:'Date of the decision', hint:'e.g. 14 May 2026'},
+      {k:'decision_summary', label:'What the decision was', type:'textarea', hint:'e.g. "JobSeeker payment cancelled" or "$1,250 debt raised for overpayment"'},
+      {k:'why_wrong', label:'Why the decision was wrong', type:'textarea', hint:'State the facts. Reference any payslips, medical certificates, or other evidence you have.'},
+    ],
+    build: (v) => `${v.your_name}
+CRN: ${v.crn}
+${v.your_address}
+${v.your_phone}
+
+[Date]
+
+Services Australia
+Authorised Review Officer
+GPO Box 9819
+Your capital city
+
+REQUEST FOR REVIEW BY AN AUTHORISED REVIEW OFFICER
+
+Dear Authorised Review Officer,
+
+I am requesting a review of a decision made by Services Australia on ${v.decision_date}.
+
+The decision under review: ${v.decision_summary}
+
+Why I believe the decision is incorrect:
+
+${v.why_wrong}
+
+I am asking that the decision be reviewed by an Authorised Review Officer (ARO). I understand that if the ARO upholds the original decision, I can apply to the Administrative Review Tribunal (ART) for an external review.
+
+Please confirm receipt of this request in writing and let me know the next steps.
+
+Yours sincerely,
+
+${v.your_name}
+CRN: ${v.crn}`
+  },
+  {
+    id: 'afca',
+    title: 'AFCA Complaint',
+    desc: 'Lodge a complaint with the Australian Financial Complaints Authority about a bank, insurer, super fund, or financial adviser.',
+    fields: [
+      {k:'your_name', label:'Your full name'},
+      {k:'your_address', label:'Your address', type:'textarea'},
+      {k:'your_phone', label:'Your phone'},
+      {k:'your_email', label:'Your email'},
+      {k:'firm', label:'Financial firm involved', hint:'e.g. Commonwealth Bank, NRMA Insurance, AMP Super'},
+      {k:'product', label:'Product or service', hint:'e.g. credit card, home loan, car insurance claim'},
+      {k:'what_happened', label:'What happened', type:'textarea', hint:'In sequence. Include dates.'},
+      {k:'loss', label:'What you lost (money, time, stress)', type:'textarea'},
+      {k:'outcome', label:'What you want them to do', type:'textarea', hint:'e.g. refund $X, fix the credit file, pay the claim'},
+      {k:'internal_dispute_outcome', label:'Result of internal dispute resolution', type:'textarea', hint:'You must have first complained to the firm and waited 30 days (or had your complaint rejected).'},
+    ],
+    build: (v) => `${v.your_name}
+${v.your_address}
+${v.your_phone}
+${v.your_email}
+
+[Date]
+
+Australian Financial Complaints Authority
+GPO Box 3
+Melbourne VIC 3001
+Online: www.afca.org.au
+
+COMPLAINT — ${v.firm}
+
+To AFCA,
+
+I am lodging a complaint against ${v.firm} regarding ${v.product}.
+
+WHAT HAPPENED
+
+${v.what_happened}
+
+WHAT IT COST ME
+
+${v.loss}
+
+INTERNAL DISPUTE RESOLUTION
+
+I have already complained to ${v.firm} directly. The result was: ${v.internal_dispute_outcome}
+
+WHAT I AM SEEKING
+
+${v.outcome}
+
+I confirm that I am a consumer eligible to use AFCA's free service. Please confirm receipt of this complaint and provide a case reference number.
+
+Yours sincerely,
+
+${v.your_name}`
+  },
+  {
+    id: 'ahrc',
+    title: 'AHRC Complaint',
+    desc: 'Complain to the Australian Human Rights Commission about discrimination, sexual harassment, or breaches of human rights.',
+    fields: [
+      {k:'your_name', label:'Your full name'},
+      {k:'your_address', label:'Your address', type:'textarea'},
+      {k:'your_phone', label:'Your phone'},
+      {k:'your_email', label:'Your email'},
+      {k:'respondent', label:'Person or organisation you are complaining about', hint:'e.g. employer name, business, government agency'},
+      {k:'discrimination_type', label:'Type of discrimination', hint:'e.g. race, sex, age, disability, sexual orientation, religion, pregnancy'},
+      {k:'when', label:'When it happened', hint:'Dates'},
+      {k:'where', label:'Where it happened'},
+      {k:'what_happened', label:'What happened', type:'textarea', hint:'In sequence. Include witnesses if any.'},
+      {k:'effect_on_you', label:'How it affected you', type:'textarea', hint:'Lost income, medical impact, distress, missed opportunity, etc.'},
+      {k:'outcome', label:'What you want', type:'textarea', hint:'e.g. apology, policy change, compensation, your job back'},
+    ],
+    build: (v) => `${v.your_name}
+${v.your_address}
+${v.your_phone}
+${v.your_email}
+
+[Date]
+
+Australian Human Rights Commission
+GPO Box 5218
+Sydney NSW 2001
+Complaints Infoline: 1300 656 419
+Online: www.humanrights.gov.au
+
+COMPLAINT — ${v.respondent}
+
+To the Australian Human Rights Commission,
+
+I am lodging a complaint of discrimination under federal anti-discrimination law against ${v.respondent}.
+
+GROUND OF COMPLAINT
+
+The discrimination I experienced was on the ground of: ${v.discrimination_type}.
+
+WHEN AND WHERE
+
+When: ${v.when}
+Where: ${v.where}
+
+WHAT HAPPENED
+
+${v.what_happened}
+
+EFFECT ON ME
+
+${v.effect_on_you}
+
+WHAT I AM SEEKING
+
+${v.outcome}
+
+I understand that the Commission will attempt to resolve this through conciliation and that if it cannot be resolved, I may have the right to take the matter to the Federal Court or Federal Circuit and Family Court.
+
+Yours sincerely,
+
+${v.your_name}`
+  },
+  {
+    id: 'tenancy',
+    title: 'Tenancy — Repairs Request',
+    desc: 'Formally request repairs from a landlord or agent. Creates the paper trail you need if you later need to go to tribunal.',
+    fields: [
+      {k:'your_name', label:'Your full name'},
+      {k:'rental_address', label:'Rental address', type:'textarea'},
+      {k:'your_phone', label:'Your phone'},
+      {k:'your_email', label:'Your email'},
+      {k:'agent', label:'Landlord or agent name'},
+      {k:'agent_address', label:'Landlord or agent address or email', type:'textarea'},
+      {k:'tenancy_start', label:'When your tenancy started', hint:'e.g. 1 March 2025'},
+      {k:'urgent', label:'Is this urgent?', hint:'Type yes or no. Urgent = no water/gas/electricity, sewerage blocked, gas leak, dangerous electrical, serious roof leak, broken hot water service.'},
+      {k:'issue', label:'What needs fixing', type:'textarea', hint:'Be specific. Include when you first noticed it.'},
+      {k:'attempts', label:'Previous attempts to get it fixed', type:'textarea', hint:'Dates of any calls, texts, emails.'},
+      {k:'state', label:'Your state or territory', hint:'NSW, VIC, QLD, WA, SA, TAS, ACT, NT'},
+    ],
+    build: (v) => `${v.your_name}
+${v.rental_address}
+${v.your_phone}
+${v.your_email}
+
+[Date]
+
+${v.agent}
+${v.agent_address}
+
+REQUEST FOR REPAIRS — ${v.rental_address}
+
+Dear ${v.agent},
+
+I am writing to formally request repairs at the above rental property. My tenancy began on ${v.tenancy_start}.
+
+REPAIR REQUIRED${v.urgent && v.urgent.toLowerCase().startsWith('y') ? ' (URGENT)' : ''}
+
+${v.issue}
+
+PREVIOUS COMMUNICATION
+
+${v.attempts}
+
+Under the residential tenancy law in ${v.state}, landlords are required to keep the premises in a reasonable state of repair and respond to urgent repairs within a strict timeframe.
+
+${v.urgent && v.urgent.toLowerCase().startsWith('y') ?
+  'As this is an URGENT repair, I expect work to begin within the timeframes set by law. If repairs are not arranged within 24-48 hours, I will exercise my statutory rights, which may include arranging the repair myself and seeking reimbursement, or applying to the state tenancy tribunal.' :
+  'I request a written response within 14 days confirming when the repair will be carried out.'
+}
+
+Please confirm receipt of this letter in writing.
+
+Yours sincerely,
+
+${v.your_name}`
+  },
+  {
+    id: 'hardship',
+    title: 'Hardship Request',
+    desc: 'Ask a bank, energy retailer, telco, or utility for hardship support. They are legally required to consider it.',
+    fields: [
+      {k:'your_name', label:'Your full name'},
+      {k:'account_number', label:'Account or customer number'},
+      {k:'your_address', label:'Your address', type:'textarea'},
+      {k:'your_phone', label:'Your phone'},
+      {k:'your_email', label:'Your email'},
+      {k:'provider', label:'Provider name', hint:'e.g. AGL, Westpac, Telstra'},
+      {k:'product', label:'What you are paying for', hint:'e.g. electricity, home loan, mobile phone'},
+      {k:'amount_owed', label:'Approximate amount owed'},
+      {k:'circumstances', label:'Your circumstances', type:'textarea', hint:'Job loss, illness, family violence, separation, natural disaster, large unexpected bill. Be honest, brief.'},
+      {k:'what_you_can_do', label:'What you CAN do', type:'textarea', hint:'e.g. "I can pay $50 a fortnight" or "I cannot pay anything for three months but can return to normal payments after that."'},
+    ],
+    build: (v) => `${v.your_name}
+Account: ${v.account_number}
+${v.your_address}
+${v.your_phone}
+${v.your_email}
+
+[Date]
+
+${v.provider}
+Hardship Team / Customer Care
+
+REQUEST FOR HARDSHIP ASSISTANCE — Account ${v.account_number}
+
+To Whom It May Concern,
+
+I am writing to request hardship assistance with my ${v.product} account.
+
+CURRENT POSITION
+
+I currently owe approximately ${v.amount_owed} on this account.
+
+CIRCUMSTANCES
+
+${v.circumstances}
+
+WHAT I CAN MANAGE
+
+${v.what_you_can_do}
+
+WHAT I AM REQUESTING
+
+I am asking you to:
+- Pause or reduce my payments while we work out an arrangement
+- Stop interest or fees from accruing during the hardship period
+- Hold any collections, default notices, or credit-file listings
+- Confirm any arrangement in writing
+
+Under the National Credit Code (for credit), the Banking Code of Practice, or the relevant energy/telecommunications hardship rules, you are required to genuinely consider hardship requests and respond within 21 days.
+
+If you cannot agree to a workable arrangement, please tell me in writing so I can take the matter to AFCA (financial), the Energy and Water Ombudsman, or the Telecommunications Industry Ombudsman as relevant.
+
+Yours sincerely,
+
+${v.your_name}`
+  }
+];
+
+const grid = document.getElementById('lt-grid');
+const editor = document.getElementById('lt-editor');
+const fieldsContainer = document.getElementById('lt-fields');
+const formTitle = document.getElementById('lt-form-title');
+const letterOut = document.getElementById('lt-letter');
+let current = null;
+let values = {};
+
+function pickCard(t) {
+  return `
+    <button class="lt-pick" data-id="${t.id}">
+      <h3>${t.title}</h3>
+      <p>${t.desc}</p>
+    </button>
+  `;
+}
+
+grid.innerHTML = TEMPLATES.map(pickCard).join('');
+grid.querySelectorAll('.lt-pick').forEach(btn => {
+  btn.addEventListener('click', () => selectTemplate(btn.dataset.id));
+});
+
+function selectTemplate(id) {
+  current = TEMPLATES.find(t => t.id === id);
+  if (!current) return;
+  values = {};
+  formTitle.textContent = current.title + ' — your details';
+  fieldsContainer.innerHTML = current.fields.map(f => {
+    const isTA = f.type === 'textarea';
+    return `
+      <div class="lt-field">
+        <label for="lt-${f.k}">${f.label}</label>
+        ${isTA ?
+          `<textarea id="lt-${f.k}" data-k="${f.k}"></textarea>` :
+          `<input type="text" id="lt-${f.k}" data-k="${f.k}">`
+        }
+        ${f.hint ? `<div class="hint">${f.hint}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+  fieldsContainer.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      values[el.dataset.k] = el.value;
+      render();
+    });
+  });
+  editor.classList.add('active');
+  grid.style.display = 'none';
+  letterOut.textContent = 'Fill in the fields on the left.';
+  window.scrollTo({top: editor.offsetTop - 20, behavior: 'smooth'});
+}
+
+function render() {
+  if (!current) return;
+  // Build with placeholders for blank fields
+  const safe = {};
+  current.fields.forEach(f => {
+    safe[f.k] = (values[f.k] || '').trim() || `[${f.label}]`;
+  });
+  letterOut.textContent = current.build(safe);
+}
+
+document.getElementById('lt-pick-back').addEventListener('click', () => {
+  editor.classList.remove('active');
+  grid.style.display = '';
+  current = null;
+});
+
+document.getElementById('lt-copy').addEventListener('click', () => {
+  navigator.clipboard.writeText(letterOut.textContent).then(() => {
+    const btn = document.getElementById('lt-copy');
+    const old = btn.textContent;
+    btn.textContent = 'COPIED ✓';
+    setTimeout(() => { btn.textContent = old; }, 1800);
+  });
+});
+
+document.getElementById('lt-download').addEventListener('click', () => {
+  const blob = new Blob([letterOut.textContent], {type: 'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (current ? current.id : 'letter') + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+});
+
+document.getElementById('lt-print').addEventListener('click', () => {
+  const w = window.open('', '_blank');
+  w.document.write('<pre style="font-family:Cormorant Garamond,serif;font-size:14pt;line-height:1.5;padding:40px;">' +
+    letterOut.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>');
+  w.document.close();
+  w.print();
+});
+</script>
+</body>
+</html>

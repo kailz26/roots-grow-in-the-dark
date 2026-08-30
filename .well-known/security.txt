@@ -1,0 +1,7 @@
+# Vulnerability disclosure for rootsgrowinthedark.org
+# If you have found a security issue, please report it responsibly.
+
+Contact: mailto:hello@rootsgrowinthedark.org
+Expires: 2027-06-19T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://rootsgrowinthedark.org/.well-known/security.txt

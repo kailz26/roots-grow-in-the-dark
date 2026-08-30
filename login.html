@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in - Roots Grow in the Dark</title>
+<meta name="description" content="Sign in to Roots Grow in the Dark. Email-only magic link. No password to remember.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .login-wrap {
+    max-width: 480px;
+    margin: 60px auto;
+    padding: 36px 32px;
+    background: rgba(15, 13, 11, 0.5);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .login-wrap h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: var(--ink);
+    margin: 0 0 8px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .login-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .login-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--ink-mute);
+    text-align: center;
+    line-height: 1.6;
+    margin: 0 0 28px;
+  }
+  .login-form label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .login-form input[type="email"] {
+    width: 100%;
+    padding: 12px 14px;
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    box-sizing: border-box;
+  }
+  .login-form input[type="email"]:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .login-submit {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px 22px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .login-submit:hover { background: rgba(201, 169, 97, 0.08); }
+  .login-submit:disabled { opacity: 0.5; cursor: default; }
+  .login-status {
+    text-align: center;
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    min-height: 22px;
+  }
+  .login-note {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(138, 122, 92, 0.3);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--ink-mute);
+    line-height: 1.6;
+  }
+  .login-note a { color: var(--gold); }
+  .login-back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-mute);
+    text-decoration: none;
+  }
+  .login-back:hover { color: var(--ink); }
+
+  /* Code entry: appears after an email is sent. Same email carries a link
+     AND a one-time code (length set by Supabase, 6-10 digits); whichever
+     the person finds easier. */
+  .login-code {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(138, 122, 92, 0.3);
+  }
+  .login-code label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .login-code-row { display: flex; gap: 10px; }
+  .login-code-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 6px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .login-code-row input:focus { outline: none; border-color: var(--gold); }
+  .login-code-row .login-submit {
+    width: auto;
+    margin-top: 0;
+    flex: 0 0 auto;
+    padding: 12px 20px;
+  }
+
+  /* Mode toggle: Returning vs New here */
+  .login-mode {
+    display: flex;
+    gap: 0;
+    margin: 0 0 26px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .login-mode-btn {
+    flex: 1;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    color: var(--ink-mute);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .login-mode-btn + .login-mode-btn {
+    border-left: 1px solid var(--gold-soft);
+  }
+  .login-mode-btn:hover { color: var(--ink); }
+  .login-mode-btn.active {
+    background: rgba(201, 169, 97, 0.12);
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <a href="index.html" class="login-back">← BACK TO ROOTS</a>
+
+  <div class="login-wrap">
+    <div class="login-eyebrow" id="login-eyebrow">SIGN IN</div>
+    <h1 id="login-heading">WELCOME BACK</h1>
+    <p class="login-sub" id="login-sub">
+      Already have an account? Pop in the email you used. We email you a one-time sign-in link.
+    </p>
+
+    <div class="login-mode" role="tablist" aria-label="Returning or new">
+      <button type="button" class="login-mode-btn active" id="mode-returning" role="tab" aria-selected="true">I'M RETURNING</button>
+      <button type="button" class="login-mode-btn" id="mode-new" role="tab" aria-selected="false">I'M NEW HERE</button>
+    </div>
+
+    <form class="login-form" id="login-form" novalidate>
+      <label for="email-input">Your email</label>
+      <input type="email" id="email-input" name="email" autocomplete="email" required placeholder="you@example.com">
+      <button type="submit" class="login-submit" id="login-submit">SEND THE SIGN-IN LINK</button>
+      <div class="login-status" id="login-status"></div>
+    </form>
+
+    <div class="login-code" id="code-section" hidden>
+      <label for="code-input">Or type the code from the email</label>
+      <div class="login-code-row">
+        <input type="text" id="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="00000000" aria-label="Sign-in code from the email">
+        <button type="button" class="login-submit" id="code-submit">SIGN IN</button>
+      </div>
+      <div class="login-status" id="code-status"></div>
+    </div>
+
+    <div class="login-note" id="login-note">
+      <strong>No password.</strong> We email you a link and a code. Click the link, or type the code here. Either way you're in. Both work once and expire in an hour.
+      <br><br>
+      <strong>If you joined the waitlist</strong>, use the same email you signed up with.
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="member-layer.js"></script>
+<script>
+(function(){
+  const form = document.getElementById('login-form');
+  const status = document.getElementById('login-status');
+  const submit = document.getElementById('login-submit');
+  const emailInput = document.getElementById('email-input');
+
+  // Pre-fill email from URL if present
+  const urlEmail = new URLSearchParams(location.search).get('email');
+  if (urlEmail) emailInput.value = urlEmail;
+
+  // Mode toggle: returning vs new here. Same backend (magic link), different copy.
+  const eyebrow = document.getElementById('login-eyebrow');
+  const heading = document.getElementById('login-heading');
+  const sub = document.getElementById('login-sub');
+  const note = document.getElementById('login-note');
+  const btnReturning = document.getElementById('mode-returning');
+  const btnNew = document.getElementById('mode-new');
+
+  const MODES = {
+    returning: {
+      eyebrow: 'SIGN IN',
+      heading: 'WELCOME BACK',
+      sub: "Already have an account? Pop in the email you used. We email you a one-time sign-in link.",
+      submit: 'SEND THE SIGN-IN LINK',
+      note: '<strong>No password.</strong> We email you a link and a code. Click the link, or type the code here. Either way you\'re in. Both work once and expire in an hour.<br><br><strong>If you joined the waitlist</strong>, use the same email you signed up with.'
+    },
+    new: {
+      eyebrow: 'JOIN',
+      heading: 'WELCOME',
+      sub: "First time here? Drop your email and we'll set up your account when you click the link we send.",
+      submit: 'CREATE MY ACCOUNT',
+      note: '<strong>What happens next.</strong> We email you a link and a code. Click the link or type the code here, and your account exists. Browsing the site is free. To <em>post or comment</em> in Community Trade, you\'ll be asked for a one-time $2 contribution once you\'re in.'
+    }
+  };
+
+  function setMode(name){
+    const m = MODES[name];
+    eyebrow.textContent = m.eyebrow;
+    heading.textContent = m.heading;
+    sub.textContent = m.sub;
+    submit.textContent = m.submit;
+    note.innerHTML = m.note;
+    btnReturning.classList.toggle('active', name === 'returning');
+    btnReturning.setAttribute('aria-selected', name === 'returning');
+    btnNew.classList.toggle('active', name === 'new');
+    btnNew.setAttribute('aria-selected', name === 'new');
+  }
+
+  btnReturning.addEventListener('click', () => setMode('returning'));
+  btnNew.addEventListener('click', () => setMode('new'));
+
+  // If URL says ?new=1 (e.g. coming from "Join the Roots" button), open in new-here mode.
+  if (new URLSearchParams(location.search).get('new') === '1') setMode('new');
+
+  // Check for auth callback (signed in already) and redirect
+  (async function checkAlreadySignedIn(){
+    if (!window.RGITD_AUTH) return;
+    const user = await window.RGITD_AUTH.getUser();
+    if (user) {
+      const next = new URLSearchParams(location.search).get('next') || 'member-dashboard.html';
+      location.replace(next);
+    }
+  })();
+
+  // --- Send flow ---------------------------------------------------------
+  // The email Supabase sends carries BOTH a clickable link and a one-time
+  // code. The code is entered right here on this page, so nothing opens in
+  // a new window and the tab you started in is the tab you end up signed
+  // in on. The link still works for people who prefer it.
+  const codeSection = document.getElementById('code-section');
+  const codeInput = document.getElementById('code-input');
+  const codeSubmit = document.getElementById('code-submit');
+  const codeStatus = document.getElementById('code-status');
+  let lastEmail = '';
+  let resendTimer = null;
+
+  function destination(){
+    const next = new URLSearchParams(location.search).get('next');
+    return next ? next.replace(/^\//, '') : 'member-dashboard.html';
+  }
+
+  // Cooldown between sends. Supabase enforces its own gap server-side;
+  // mirroring it in the button stops the "clicked again, got a scary
+  // error" loop. The button always comes back — never stuck disabled.
+  function startResendCountdown(seconds){
+    clearInterval(resendTimer);
+    let left = seconds;
+    submit.disabled = true;
+    submit.textContent = 'SEND AGAIN (' + left + 'S)';
+    resendTimer = setInterval(() => {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(resendTimer);
+        submit.disabled = false;
+        submit.textContent = 'SEND A NEW EMAIL';
+      } else {
+        submit.textContent = 'SEND AGAIN (' + left + 'S)';
+      }
+    }, 1000);
+  }
+
+  function explainSendError(err){
+    const msg = String((err && err.message) || '');
+    const waitMatch = msg.match(/after (\d+) seconds/i);
+    if (waitMatch) {
+      const wait = parseInt(waitMatch[1], 10) || 60;
+      startResendCountdown(wait);
+      return 'One email at a time: please wait ' + wait + ' seconds before asking for another. If an email already arrived, the link and code in it still work.';
+    }
+    if ((err && err.status === 429) || /rate limit|too many/i.test(msg)) {
+      startResendCountdown(120);
+      return 'Too many sign-in emails in a short window, so the mail service is making us wait. If you already have an email from us, its link and code still work. Otherwise give it a few minutes and try again.';
+    }
+    submit.disabled = false;
+    return 'Could not send. Check your connection and try again, or write to hello@rootsgrowinthedark.org and we will sort you out.';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim().toLowerCase();
+    if (!email || !email.includes('@')) {
+      status.textContent = 'Please enter a valid email.';
+      status.style.color = '#c97a7a';
+      return;
+    }
+    submit.disabled = true;
+    status.textContent = 'Sending...';
+    status.style.color = 'var(--ink-mute)';
+
+    if (!window.RGITD_CONFIG.IS_LIVE) {
+      status.textContent = 'Site config missing. Refresh the page or contact hello@rootsgrowinthedark.org.';
+      status.style.color = 'var(--gold)';
+      submit.disabled = false;
+      return;
+    }
+
+    try {
+      const redirectTo = location.origin + '/' + destination();
+      await window.RGITD_AUTH.signInWithMagicLink(email, redirectTo);
+      lastEmail = email;
+      status.innerHTML = 'Sent to <strong>' + email + '</strong>. Click the link in it, or type the code below. Not there in a minute? <strong>Check junk or spam</strong> and mark it "Not spam". Link and code work once and expire in an hour.';
+      status.style.color = 'var(--gold)';
+      codeSection.hidden = false;
+      codeInput.focus();
+      startResendCountdown(60);
+    } catch (err) {
+      console.error(err);
+      lastEmail = email;
+      // Even when sending fails, an EARLIER email may still be live —
+      // let them use its code rather than dead-ending.
+      codeSection.hidden = false;
+      status.textContent = explainSendError(err);
+      status.style.color = '#c97a7a';
+    }
+  });
+
+  // --- Code verify flow ---------------------------------------------------
+  async function verifyCode(){
+    const code = codeInput.value.trim().replace(/\s+/g, '');
+    const email = lastEmail || emailInput.value.trim().toLowerCase();
+    if (!email || !email.includes('@')) {
+      codeStatus.textContent = 'Enter your email above first.';
+      codeStatus.style.color = '#c97a7a';
+      return;
+    }
+    if (!/^\d{6,10}$/.test(code)) {
+      codeStatus.textContent = 'Type the whole code from the email, every digit.';
+      codeStatus.style.color = '#c97a7a';
+      return;
+    }
+    codeSubmit.disabled = true;
+    codeStatus.textContent = 'Checking...';
+    codeStatus.style.color = 'var(--ink-mute)';
+    try {
+      await window.RGITD_AUTH.verifyEmailCode(email, code);
+      codeStatus.textContent = 'You are in. One moment...';
+      codeStatus.style.color = 'var(--gold)';
+      location.replace(destination());
+    } catch (err) {
+      console.error(err);
+      codeSubmit.disabled = false;
+      const msg = String((err && err.message) || '');
+      if (/expired|invalid/i.test(msg)) {
+        codeStatus.textContent = 'That code did not match or has expired. Codes last an hour and only the newest email counts. Check you are using the latest one, or send a fresh email.';
+      } else {
+        codeStatus.textContent = 'Could not check the code just now. Try once more.';
+      }
+      codeStatus.style.color = '#c97a7a';
+    }
+  }
+
+  codeSubmit.addEventListener('click', verifyCode);
+  codeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); verifyCode(); } });
+})();
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

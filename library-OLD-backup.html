@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library - Roots Grow in the Dark</title>
+<meta name="description" content="Every document in the Roots Grow in the Dark knowledge base, organised by topic cluster.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 12 L12 4 L21 12 M5 10 V20 H19 V10"/></svg>Home</a>
+      <a href="about.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8 V8.01 M12 12 V17"/></svg>About</a>
+      <a href="library.html" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 4 H18 V20 H6 Z M9 8 H15 M9 12 H15 M9 16 H13"/></svg>Library</a>
+      <a href="system-maps.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M7 7 L11 13 M17 7 L13 13 M11 15 L7 19 M13 15 L17 19"/></svg>System Maps</a>
+      <a href="merch.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 8 H18 V20 H6 Z M9 8 V6 Q9 4 12 4 Q15 4 15 6 V8"/></svg>Merch</a>
+    </nav>
+
+    <div class="sidebar-quote"><p>Information that is already public should be findable.</p></div>
+  </aside>
+
+  <main>
+
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+      <a href="signup.html" class="btn">
+        <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20 Q3 14 8 14 Q13 14 13 20 M11 20 Q11 14 16 14 Q21 14 21 20"/></svg>
+        Join the Roots
+      </a>
+    </div>
+
+    <section style="text-align:center; margin-bottom: 40px;">
+      <h1 class="hero-title" style="font-size: clamp(32px, 5vw, 52px); letter-spacing: 5px;">LIBRARY</h1>
+      <div class="ornament">
+        <svg viewBox="0 0 60 16">
+          <path d="M0 8 H22 M38 8 H60" stroke="#8a7a5c" stroke-width="0.6" fill="none"/>
+          <circle cx="30" cy="8" r="3" fill="#8a7a5c"/>
+          <path d="M30 4 Q33 8 30 12 Q27 8 30 4" fill="#5c1a1a"/>
+        </svg>
+      </div>
+      <p class="hero-subhead" style="margin-top: 20px;">
+        Forty-seven plain-language guides to Australian civic systems.
+        Browse the clusters below, or scroll for the full list. Cross-referenced. Free.
+      </p>
+
+      <div class="search-row" style="margin-top: 30px;">
+        <form class="search-wrap" onsubmit="return false;">
+          <div class="search-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16 L21 21"/></svg>
+          </div>
+          <input class="search-input" type="text" placeholder="Search the library">
+          <button class="search-submit">Search</button>
+        </form>
+        <a href="random.html" class="btn">
+          <svg viewBox="0 0 24 24"><path d="M4 4 H20 V20 H4 Z M8 8 H8.01 M16 8 H16.01 M12 12 H12.01 M8 16 H8.01 M16 16 H16.01"/></svg>
+          Random Document
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CLUSTER TILES (visual browse, anchored to flat list below) ============ -->
+    <section style="margin-bottom: 60px;">
+      <div style="font-family: var(--font-caps); font-size: 10px; letter-spacing: 4px; color: var(--gold); text-align: center; margin-bottom: 18px;">BROWSE BY TOPIC</div>
+      <div class="cards">
+        <a href="#cluster-law" class="cluster-tile">
+          <div class="tile-tag">29 documents</div>
+          <h3>Law &amp; Rights</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+        <a href="#cluster-government" class="cluster-tile">
+          <div class="tile-tag">69 documents</div>
+          <h3>Government</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+        <a href="#cluster-finance" class="cluster-tile">
+          <div class="tile-tag">26 documents</div>
+          <h3>Finance</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+        <a href="#cluster-infrastructure" class="cluster-tile">
+          <div class="tile-tag">20 documents</div>
+          <h3>Infrastructure</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+        <a href="#cluster-health" class="cluster-tile">
+          <div class="tile-tag">18 documents</div>
+          <h3>Health</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+        <a href="#cluster-technology" class="cluster-tile">
+          <div class="tile-tag">6 documents</div>
+          <h3>Technology</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+        <a href="#cluster-society" class="cluster-tile">
+          <div class="tile-tag">10 documents</div>
+          <h3>Society</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+        <a href="#cluster-international" class="cluster-tile">
+          <div class="tile-tag">3 documents</div>
+          <h3>International</h3>
+          <div class="cta">Jump to cluster &darr;</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ LAW & RIGHTS ============ -->
+    <section class="cluster-block" id="cluster-law">
+      <div class="cluster-head">
+        <div class="cluster-name">Law &amp; Rights</div>
+        <div class="cluster-count">29 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=citizens-companion" class="doc-item">
+          <div class="doc-title">Citizen's Companion</div>
+          <div class="doc-desc">Your rights, complaints pathways, FOI templates, DV safety, NDB response.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=legal-framework" class="doc-item">
+          <div class="doc-title">Legal Framework</div>
+          <div class="doc-desc">Privacy Act, surveillance Acts, TIA Act, SOCI Act, AML/CTF.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=housing-and-rental" class="doc-item">
+          <div class="doc-title">Housing and Rental</div>
+          <div class="doc-desc">Tenancy rights, bonds, evictions, landlord surveillance, neighbour disputes.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=consumer-rights" class="doc-item">
+          <div class="doc-title">Consumer Rights</div>
+          <div class="doc-desc">Australian Consumer Law, right to repair, telematics, mobile unlocking.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=travel-rights" class="doc-item">
+          <div class="doc-title">Travel Rights</div>
+          <div class="doc-desc">Flights, cruises, accommodation, travel insurance, passports.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=austlii-guide" class="doc-item">
+          <div class="doc-title">AustLII Guide</div>
+          <div class="doc-desc">How to research Australian law using the free AustLII database.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=manipulation-and-gaslighting" class="doc-item">
+          <div class="doc-title">Manipulation and Gaslighting</div>
+          <div class="doc-desc">Recognising manipulation in work, news, relationships, family.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=courts-and-tribunals" class="doc-item">
+          <div class="doc-title">Courts and Tribunals</div>
+          <div class="doc-desc">Where to go for what. Federal vs state court systems, state tribunals (NCAT/VCAT/QCAT etc), ART, FCFCOA, High Court, self-representation, court fees.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=legal-aid" class="doc-item">
+          <div class="doc-title">Free Legal Help</div>
+          <div class="doc-desc">Legal Aid by state, Community Legal Centres, duty lawyers, Aboriginal Legal Service, women's legal services, pro bono, when to pay for a lawyer.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=constitution" class="doc-item">
+          <div class="doc-title">The Australian Constitution</div>
+          <div class="doc-desc">What it says, what it doesn't. Separation of powers, the Crown, the High Court, referendums, implied rights, the federal-state divide.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=discrimination-law" class="doc-item">
+          <div class="doc-title">Discrimination Law</div>
+          <div class="doc-desc">Federal AHRC and state equal opportunity bodies, protected attributes, employment vs services vs accommodation, conciliation pathway.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=whistleblower" class="doc-item">
+          <div class="doc-title">Whistleblower Protections</div>
+          <div class="doc-desc">Public Interest Disclosure Act, Corporations Act regime, tax whistleblowing, NACC, retaliation protections, strategic considerations.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=family-law" class="doc-item">
+          <div class="doc-title">Family Law</div>
+          <div class="doc-desc">Separation, divorce, parenting orders, property settlement, FCFCOA, Family Relationship Centres, domestic violence interactions.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=police-complaints" class="doc-item">
+          <div class="doc-title">Police Complaints</div>
+          <div class="doc-desc">Quick guide. State police oversight bodies (LECC, IBAC, CCC etc), AFP oversight, what you can complain about, free legal help.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=accc-consumer" class="doc-item">
+          <div class="doc-title">ACCC and Consumer Rights</div>
+          <div class="doc-desc">Quick guide. Australian Consumer Law, ACCC vs state Fair Trading, Scamwatch, competition law, when to use each pathway.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=art-navigator" class="doc-item">
+          <div class="doc-title">ART Navigator</div>
+          <div class="doc-desc">Quick guide. Administrative Review Tribunal (replaced AAT 2024). Centrelink/NDIS/Child Support/Medicare/tax appeals, free, self-rep.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=royal-commissions" class="doc-item">
+          <div class="doc-title">Royal Commissions</div>
+          <div class="doc-desc">Quick guide. How they work, what they can do, recent major Commissions, how to make a submission, government response.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=stat-decs-jps" class="doc-item">
+          <div class="doc-title">Statutory Declarations and JPs</div>
+          <div class="doc-desc">Quick guide. Stat decs federal vs state, JPs and other authorised witnesses, certifying copies, affidavits.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=adoption" class="doc-item">
+          <div class="doc-title">Adoption in Australia</div>
+          <div class="doc-desc">Quick guide. State authorities, types of adoption, eligibility, post-adoption support, the history.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=patents" class="doc-item">
+          <div class="doc-title">Patents - IP Australia</div>
+          <div class="doc-desc">Quick guide. What patents protect, the application process, costs, and alternatives.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=strata-body-corporate" class="doc-item">
+          <div class="doc-title">Strata and Body Corporate</div>
+          <div class="doc-desc">Quick guide. How strata works, levies, by-laws, meetings, disputes, your rights as an owner.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=native-title" class="doc-item">
+          <div class="doc-title">Native Title Basics</div>
+          <div class="doc-desc">Quick guide. Mabo, the Native Title Act, claims process, ILUAs, compensation, the institutional framework.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=designs-ip" class="doc-item">
+          <div class="doc-title">Designs - IP Australia</div>
+          <div class="doc-desc">Quick guide. What designs protect, the application process, costs, and how designs fit with patents and trade marks.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=coroners-court" class="doc-item">
+          <div class="doc-title">Coroner's Court</div>
+          <div class="doc-desc">Quick guide. What coroners investigate, the inquest process, family rights, and how findings shape policy.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=public-trustees" class="doc-item">
+          <div class="doc-title">Public Trustees</div>
+          <div class="doc-desc">State and Territory Public Trustees - estates, financial management, the 2018 Four Corners investigation, fee concerns, and reform.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=federal-courts" class="doc-item">
+          <div class="doc-title">Federal Courts - High Court, Federal Court, FCFCOA</div>
+          <div class="doc-desc">High Court constitutional jurisdiction, Federal Court, FCFCOA family and migration, the new Administrative Review Tribunal (ART, replaced AAT 2024), special leave, class actions.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=gambling-regulation" class="doc-item">
+          <div class="doc-title">Gambling Regulation and Harm</div>
+          <div class="doc-desc">Pokies, online wagering, the Murphy Review 2023, BetStop self-exclusion, casino scandals, gambling harm services, industry funding and influence.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=ahrc" class="doc-item">
+          <div class="doc-title">AHRC - Australian Human Rights Commission</div>
+          <div class="doc-desc">Federal anti-discrimination complaints, conciliation framework, the Sex/Race/Disability/Age Discrimination Acts, the Respect at Work positive duty, federal Human Rights Act debate.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=anti-slavery" class="doc-item">
+          <div class="doc-title">Modern Slavery and the Anti-Slavery Commissioner</div>
+          <div class="doc-desc">Modern Slavery Act 2018, reporting obligations, federal Anti-Slavery Commissioner (2024), NSW Commissioner, AFP investigations, victim support, supply chain due diligence.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ GOVERNMENT ============ -->
+    <section class="cluster-block" id="cluster-government">
+      <div class="cluster-head">
+        <div class="cluster-name">Government</div>
+        <div class="cluster-count">69 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=political-mechanics" class="doc-item">
+          <div class="doc-title">Political Mechanics</div>
+          <div class="doc-desc">How laws are made, voting, budgets, oversight, public submissions.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=centrelink" class="doc-item">
+          <div class="doc-title">Centrelink</div>
+          <div class="doc-desc">Payments, mutual obligations, social workers, ARO and ART appeals.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=ndis" class="doc-item">
+          <div class="doc-title">NDIS</div>
+          <div class="doc-desc">Access requests, plan funding, reviews, ART appeals, free advocacy.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=child-support" class="doc-item">
+          <div class="doc-title">Child Support</div>
+          <div class="doc-desc">Assessments, objections, the Change of Assessment process, Reason 8 income capacity, court departure orders.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=medicare" class="doc-item">
+          <div class="doc-title">Medicare and the Safety Nets</div>
+          <div class="doc-desc">Bulk billing, the MBS, both Safety Nets, Mental Health Treatment Plans, Chronic Disease Management, Levy and Surcharge.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=pbs" class="doc-item">
+          <div class="doc-title">PBS and the PBS Safety Net</div>
+          <div class="doc-desc">Co-payments, both Safety Net thresholds, 60-day prescribing, authority scripts, Closing the Gap, generics, SAS.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=mygov" class="doc-item">
+          <div class="doc-title">myGov</div>
+          <div class="doc-desc">Account setup, linking services, two-factor auth, phishing recognition, recovery, myID and the Trusted Digital Identity Framework.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=hecs-help" class="doc-item">
+          <div class="doc-title">HECS-HELP and the HELP Loan System</div>
+          <div class="doc-desc">Compulsory repayments, indexation, voluntary payments, the 2024 reforms, the 20% debt reduction, overseas residence, death and bankruptcy.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=dsp" class="doc-item">
+          <div class="doc-title">Disability Support Pension</div>
+          <div class="doc-desc">Impairment Tables, the CITW test, Program of Support, manifest grants, common rejections, ARO and ART appeals.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=carer-payment" class="doc-item">
+          <div class="doc-title">Carer Payment and Carer Allowance</div>
+          <div class="doc-desc">The two payments side by side, who qualifies, the 25-hour rule, application process, what changes when circumstances change, ARO and ART.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=local-council" class="doc-item">
+          <div class="doc-title">Local Council</div>
+          <div class="doc-desc">What councils do and do not do, rates, Development Applications, council meetings, by-laws, state Ombudsman pathway.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=fair-work" class="doc-item">
+          <div class="doc-title">Fair Work</div>
+          <div class="doc-desc">Awards vs Enterprise Agreements, finding yours, unfair dismissal (21-day deadline), general protections, FWO vs FWC, contractors vs employees.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=passport" class="doc-item">
+          <div class="doc-title">Australian Passport</div>
+          <div class="doc-desc">Application, renewal, child passports, expedited processing, lost or stolen, restrictions, travel with multiple citizenships.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=ombudsmen" class="doc-item">
+          <div class="doc-title">Ombudsmen Navigator</div>
+          <div class="doc-desc">Which free referee for which problem. Commonwealth, state, and industry Ombudsmen mapped by problem type, with decision tree.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=education" class="doc-item">
+          <div class="doc-title">Australian Education System</div>
+          <div class="doc-desc">School (public/private/Catholic), Childcare Subsidy, TAFE/VET, university, ATAR, NAPLAN, federal-state divisions.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=defence-aukus" class="doc-item">
+          <div class="doc-title">Defence, AUKUS, National Security</div>
+          <div class="doc-desc">ADF structure, AUKUS submarine deal, Five Eyes, ASIO/ASIS/ASD, defence budget, foreign interference laws, war powers, veterans support.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=aec-voting" class="doc-item">
+          <div class="doc-title">AEC and Voting</div>
+          <div class="doc-desc">Quick guide. Australian Electoral Commission, compulsory voting, enrolling, preferential voting, referendums.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=driver-licence" class="doc-item">
+          <div class="doc-title">Driver Licence (state-by-state)</div>
+          <div class="doc-desc">Quick guide. State authorities, demerit points, suspensions, interstate transfers, renewals.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=visa-basics" class="doc-item">
+          <div class="doc-title">Visas and Immigration</div>
+          <div class="doc-desc">Quick guide. Home Affairs, common visa categories, MARA agents, processing times, ART appeals.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=childcare-subsidy" class="doc-item">
+          <div class="doc-title">Child Care Subsidy</div>
+          <div class="doc-desc">Quick guide. Eligibility, the activity test, per-hour cap, application via myGov, year-end reconciliation.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=name-change" class="doc-item">
+          <div class="doc-title">Name Change (state BDM)</div>
+          <div class="doc-desc">Quick guide. State BDM registries, marriage name change, the formal process, what to update afterwards.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=vehicle-rego" class="doc-item">
+          <div class="doc-title">Vehicle Registration (state-by-state)</div>
+          <div class="doc-desc">Quick guide. State authorities, CTP bundling, transfers, concessions, stamp duty, interstate moves.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=wwcc" class="doc-item">
+          <div class="doc-title">Working with Children Check</div>
+          <div class="doc-desc">Quick guide. State schemes (WWCC, Blue Card, Ochre Card etc), application, refusal appeals, renewals every 5 years.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=marriage-celebrants" class="doc-item">
+          <div class="doc-title">Marriage and Celebrants</div>
+          <div class="doc-desc">Quick guide. Notice of Intended Marriage, choosing a celebrant, the ceremony, after the wedding, name changes, will revocation.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=workforce-australia" class="doc-item">
+          <div class="doc-title">Workforce Australia</div>
+          <div class="doc-desc">Quick guide. Federal employment services (replaced jobactive), Online vs Provider-based, Job Plan, mutual obligations, points system.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=refugee-visas" class="doc-item">
+          <div class="doc-title">Refugee and Protection Visas</div>
+          <div class="doc-desc">Quick guide. Offshore humanitarian program, onshore protection visa, refugee legal services, ART appeals, family reunion.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=des" class="doc-item">
+          <div class="doc-title">Disability Employment Services</div>
+          <div class="doc-desc">Quick guide. Specialist disability employment support, two streams (DMS and ESS), workplace adjustments, employer subsidies.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=birth-death-registration" class="doc-item">
+          <div class="doc-title">Birth and Death Registration</div>
+          <div class="doc-desc">Quick guide. State BDM, birth certificates, death certificates, coronial reports, what to do at the time.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=concession-cards" class="doc-item">
+          <div class="doc-title">Centrelink Concession Cards</div>
+          <div class="doc-desc">Quick guide. PCC, HCC, LIHCC, CSHC - eligibility, what each unlocks, state concessions, application.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=ftb-detail" class="doc-item">
+          <div class="doc-title">Family Tax Benefit - The Detail</div>
+          <div class="doc-desc">Quick guide. FTB A and B, income tests, Maintenance Action Test, supplements, reconciliation.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=apprenticeships" class="doc-item">
+          <div class="doc-title">Australian Apprenticeships</div>
+          <div class="doc-desc">Quick guide. Apprenticeships and traineeships, wages, federal incentives, training providers, common challenges.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=abs-census" class="doc-item">
+          <div class="doc-title">ABS Census and Statistics</div>
+          <div class="doc-desc">Quick guide. The 2026 Census, what's collected, your obligations, accessing free ABS data.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=hansard" class="doc-item">
+          <div class="doc-title">Hansard - Parliamentary Records</div>
+          <div class="doc-desc">Quick guide. The verbatim record of Parliament, how to search it, what it shows, why it matters.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=centrelink-crn" class="doc-item">
+          <div class="doc-title">Centrelink CRN</div>
+          <div class="doc-desc">Quick guide. Your Customer Reference Number, how to get one, retrieve it, security, scams.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=working-holiday" class="doc-item">
+          <div class="doc-title">Working Holiday Visa</div>
+          <div class="doc-desc">Quick guide. Subclass 417 and 462, eligibility, second and third year, specified work, conditions.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=australian-honours" class="doc-item">
+          <div class="doc-title">Australian Honours System</div>
+          <div class="doc-desc">Quick guide. Order of Australia (AC, AO, AM, OAM), bravery decorations, how to nominate, the announcement cycle.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=veterans-affairs" class="doc-item">
+          <div class="doc-title">Veterans' Affairs (DVA)</div>
+          <div class="doc-desc">DVA, the three Acts (VEA, DRCA, MRCA), Gold and White cards, claims process, Open Arms, and the 2024 Royal Commission into Defence and Veteran Suicide.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=migration-system" class="doc-item">
+          <div class="doc-title">The Migration System</div>
+          <div class="doc-desc">Visa categories, pathways to permanent residence, citizenship, the points test, sponsorship, humanitarian programmes, and the 2023 Parkinson Review reforms.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=australian-public-service" class="doc-item">
+          <div class="doc-title">Australian Public Service (APS)</div>
+          <div class="doc-desc">How the federal bureaucracy actually works. Structure, classifications, SES, hiring, APS Values, Code of Conduct, Robodebt lessons, Thodey Review.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=niaa-first-nations" class="doc-item">
+          <div class="doc-title">NIAA and First Nations Services</div>
+          <div class="doc-desc">The federal architecture. Closing the Gap, the 2023 Voice Referendum aftermath, Coalition of Peaks, ACCHOs, justice and incarceration, life expectancy.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=afp-federal-policing" class="doc-item">
+          <div class="doc-title">AFP and Federal Policing</div>
+          <div class="doc-desc">Counter-terrorism, cybercrime, transnational crime, ACT policing, protective services, oversight (Ombudsman, NACC, IGIS), and the AFP vs ASIO vs state police distinction.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=asio-security-intelligence" class="doc-item">
+          <div class="doc-title">ASIO and Security Intelligence</div>
+          <div class="doc-desc">Domestic security intelligence, the AIC (ASIS, ASD, AGO, ONI, DIO), questioning warrants, the Witness K and Collaery case, security clearances, IGIS oversight.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=abs-statistics" class="doc-item">
+          <div class="doc-title">ABS - Australian Bureau of Statistics</div>
+          <div class="doc-desc">The Census, Labour Force Survey, CPI, National Accounts, the 2016 incident, name retention debate, free data access, and TableBuilder.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=public-housing-homelessness" class="doc-item">
+          <div class="doc-title">Public Housing and Homelessness</div>
+          <div class="doc-desc">State housing authorities, community housing, Specialist Homelessness Services, Housing First, the Housing Australia Future Fund, Centrelink Rent Assistance, family violence pathways.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=bureau-of-meteorology" class="doc-item">
+          <div class="doc-title">Bureau of Meteorology (BoM)</div>
+          <div class="doc-desc">Weather, climate, fire weather, flood forecasting, tsunami warnings, the radar network, the 2022 rebrand controversy, ICT modernisation, State of the Climate.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=adf-defence-force" class="doc-item">
+          <div class="doc-title">ADF and Department of Defence</div>
+          <div class="doc-desc">Army, Navy, Air Force, joint operations, recruitment, the 2023 Defence Strategic Review, the Royal Commission into Defence and Veteran Suicide, IGADF, procurement, force structure.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=dfat" class="doc-item">
+          <div class="doc-title">DFAT and Foreign Affairs</div>
+          <div class="doc-desc">Embassies and consulates, Smartraveller, free trade agreements, Australian Aid, sanctions, treaties, consular services, the Pacific Step-up.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=csiro-research" class="doc-item">
+          <div class="doc-title">CSIRO and Federal Research</div>
+          <div class="doc-desc">CSIRO, ARC, NHMRC, Cooperative Research Centres, universities, research integrity, Indigenous data sovereignty, R&amp;D Tax Incentive, the 2024 Australian Universities Accord.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=productivity-commission" class="doc-item">
+          <div class="doc-title">Productivity Commission</div>
+          <div class="doc-desc">The independent advisory body that has shaped most major Australian reforms. Inquiries, Closing the Gap dashboard, Report on Government Services, 5-yearly Productivity Inquiry.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=soci-critical-infrastructure" class="doc-item">
+          <div class="doc-title">SOCI Act and Critical Infrastructure</div>
+          <div class="doc-desc">Security of Critical Infrastructure framework, 11 covered sectors, mandatory cyber reporting, government 'last resort' powers, critical worker assessments.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=ndia" class="doc-item">
+          <div class="doc-title">NDIA - The Agency Behind NDIS</div>
+          <div class="doc-desc">National Disability Insurance Agency, the NDIS Quality and Safeguards Commission, the 2023 Independent Review (Shorten), the Rapid Review, the 2024 NDIS Act, foundational supports.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=oni-national-intelligence" class="doc-item">
+          <div class="doc-title">Office of National Intelligence (ONI)</div>
+          <div class="doc-desc">The 10-agency National Intelligence Community, the L'Estrange-Merchant Review, assessment products, IGIS oversight, PJCIS scrutiny.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=oaic" class="doc-item">
+          <div class="doc-title">OAIC - Privacy and FOI</div>
+          <div class="doc-desc">Federal privacy and FOI regulator. Privacy Act 1988, Australian Privacy Principles, Notifiable Data Breaches Scheme, Consumer Data Right, FOI framework, 2024 reform.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=nacc" class="doc-item">
+          <div class="doc-title">NACC - National Anti-Corruption Commission</div>
+          <div class="doc-desc">The federal corruption body since July 2023. Jurisdiction, investigation powers, public hearings controversy, Robodebt referrals, state equivalents.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=fwc" class="doc-item">
+          <div class="doc-title">Fair Work Commission</div>
+          <div class="doc-desc">Annual Wage Review, Modern Awards (121), enterprise agreements, unfair dismissal, general protections, sexual harassment jurisdiction (2023), the 2022-2024 reforms.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=anao" class="doc-item">
+          <div class="doc-title">ANAO and Auditor-General</div>
+          <div class="doc-desc">Federal audit office, performance audits (Sports rorts, commuter car parks), financial audits, JCPAA oversight, Audit Insights publications.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=national-archives" class="doc-item">
+          <div class="doc-title">National Archives of Australia</div>
+          <div class="doc-desc">Federal records repository, the 20-year rule, Cabinet records, defence service records, immigration records, the Palace Letters case, family history research.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=state-governments" class="doc-item">
+          <div class="doc-title">State and Territory Governments</div>
+          <div class="doc-desc">The 6 states + 2 territories. Federal-state framework, GST distribution, National Cabinet, state functions (hospitals, schools, police, courts), state Parliaments and Ombudsmen.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=office-for-women" class="doc-item">
+          <div class="doc-title">Office for Women and Federal Gender Policy</div>
+          <div class="doc-desc">Office for Women, WGEA workplace reporting, the National Plan to End Violence (2022-2032), Women's Budget Statement, gender pay gap, paid DV leave, 2022-2026 reform.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=royal-commissions-full" class="doc-item">
+          <div class="doc-title">Royal Commissions in Full</div>
+          <div class="doc-desc">Establishment, powers, procedure, federal and state Royal Commissions, significant historical inquiries (Banking, Aged Care, Disability, Robodebt, Defence and Veteran Suicide), implementation.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=federal-cabinet" class="doc-item">
+          <div class="doc-title">Federal Cabinet and the Executive</div>
+          <div class="doc-desc">The PM, Cabinet committees (ERC, NSC), Ministerial responsibility, PM&amp;C department, Cabinet Office, conventions (collective responsibility, caretaker, reserve powers).</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=system-navigation" class="doc-item">
+          <div class="doc-title">System Navigation</div>
+          <div class="doc-desc">Medicare, PBS, banking, insurance, telco. The things that bank on you not knowing.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=state-epas" class="doc-item">
+          <div class="doc-title">State EPAs</div>
+          <div class="doc-desc">State environmental regulators - pollution, licensing, complaints, enforcement.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=land-titles" class="doc-item">
+          <div class="doc-title">Land Titles Offices</div>
+          <div class="doc-desc">State land titles registries - Torrens system, caveats, settlement, easements.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=border-force" class="doc-item">
+          <div class="doc-title">Australian Border Force</div>
+          <div class="doc-desc">Customs, immigration enforcement, passport control, complaints framework.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=climate-change-authority" class="doc-item">
+          <div class="doc-title">Climate Change Authority</div>
+          <div class="doc-desc">Federal climate advisory body - target advice, sector plans, Safeguard Mechanism.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=federal-funding-agreements" class="doc-item">
+          <div class="doc-title">Federal Funding Agreements</div>
+          <div class="doc-desc">National Agreements, NPPs, GST distribution, Commonwealth Grants Commission.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=ndis-commission" class="doc-item">
+          <div class="doc-title">NDIS Quality and Safeguards Commission</div>
+          <div class="doc-desc">NDIS regulator - provider registration, complaints, reportable incidents, worker screening.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=stolen-generations-services" class="doc-item">
+          <div class="doc-title">Stolen Generations Services</div>
+          <div class="doc-desc">Healing Foundation, Link-Up services, federal Reparations Scheme, state schemes.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ FINANCE ============ -->
+    <section class="cluster-block" id="cluster-finance">
+      <div class="cluster-head">
+        <div class="cluster-name">Finance</div>
+        <div class="cluster-count">26 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=cash-and-payment-privacy" class="doc-item">
+          <div class="doc-title">Cash and Payment Privacy</div>
+          <div class="doc-desc">Cash as the only unsurveilled payment, banking metadata, AUSTRAC reporting.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=before-you-die" class="doc-item">
+          <div class="doc-title">Before You Die</div>
+          <div class="doc-desc">Digital legacy, wills, super, executor duties, the immediate aftermath.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=first-guardian-shield" class="doc-item">
+          <div class="doc-title">First Guardian and Shield</div>
+          <div class="doc-desc">The $1 billion super fraud, ASIC enforcement, lead generators, and other major super collapses.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=dispute-processes" class="doc-item">
+          <div class="doc-title">Dispute Processes</div>
+          <div class="doc-desc">IDR and AFCA, ASIC, APRA, CSLR, ART, ombudsmen. Step-by-step with template language.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=rba-government-spending" class="doc-item">
+          <div class="doc-title">RBA and Government Spending</div>
+          <div class="doc-desc">The 16 rate rises, the deficit, who controls what, and why "the RBA is punishing us" misses the mechanism.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=banking" class="doc-item">
+          <div class="doc-title">Australian Banking History</div>
+          <div class="doc-desc">The Commonwealth Bank as it was, the 1991-96 privatisation, Four Pillars, the Hayne Royal Commission, and the post-reform architecture.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=mortgages-credit" class="doc-item">
+          <div class="doc-title">Mortgages and Credit Ratings</div>
+          <div class="doc-desc">How mortgages work, types, application, LMI, refinancing, hardship pathway, credit reports under CCR, free reports, disputing errors, AFCA.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=insurance" class="doc-item">
+          <div class="doc-title">Insurance - Home, Car, Health, Life, Income</div>
+          <div class="doc-desc">The five major types, CTP, MLS, LHC, claims process, AFCA disputes, underinsurance, climate affordability crisis.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=wills-poa" class="doc-item">
+          <div class="doc-title">Wills, Power of Attorney, Guardianship</div>
+          <div class="doc-desc">Wills and intestacy, executor duties, family provision claims, EPOA, guardianship, advance care directives, state variations, Public Trustees.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=abn-business" class="doc-item">
+          <div class="doc-title">Starting a Business (ABN, ASIC, GST)</div>
+          <div class="doc-desc">Quick guide. Business structures, ABN, business name, GST, ASIC, insurance basics, employer obligations.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=asic-search" class="doc-item">
+          <div class="doc-title">ASIC Company Search</div>
+          <div class="doc-desc">Quick guide. Free company register, business name lookup, Director IDs, due diligence, phoenix detection.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=trade-marks" class="doc-item">
+          <div class="doc-title">Trade Marks (IP)</div>
+          <div class="doc-desc">Quick guide. IP Australia, registration, classes, costs, the difference between trade marks and business names, enforcement.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=austrac" class="doc-item">
+          <div class="doc-title">AUSTRAC and AML</div>
+          <div class="doc-desc">Quick guide. Australian Transaction Reports and Analysis Centre, $10k cash threshold, international transfers, what gets reported.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=nugan-hand" class="doc-item">
+          <div class="doc-title">Nugan Hand Bank Scandal</div>
+          <div class="doc-desc">The 1980 Sydney merchant bank collapse, the Stewart Royal Commission, CIA-association allegations carefully framed.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=corporate-tax-transparency" class="doc-item">
+          <div class="doc-title">No Tax for Some - ATO Corporate Tax Transparency</div>
+          <div class="doc-desc">Who pays zero corporate tax and why, ATO CTT data, PRRT, BEPS, Pillar Two global minimum tax.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=tax-returns" class="doc-item">
+          <div class="doc-title">Individual Tax Returns and Offsets</div>
+          <div class="doc-desc">When to lodge, deductions, offsets people miss, how to lodge, audits, tax debt and hardship.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=firb" class="doc-item">
+          <div class="doc-title">Foreign Investment Review Board (FIRB)</div>
+          <div class="doc-desc">Quick guide. Who needs FIRB approval for residential property, business, agricultural land, thresholds and fees.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=bankruptcy" class="doc-item">
+          <div class="doc-title">Bankruptcy and Personal Insolvency</div>
+          <div class="doc-desc">Quick guide. AFSA, bankruptcy vs personal insolvency agreement vs debt agreement, consequences, discharge.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=afca" class="doc-item">
+          <div class="doc-title">AFCA - Financial Complaints Authority</div>
+          <div class="doc-desc">Quick guide. Free external dispute resolution for banks, insurance, super. IDR first, then AFCA. Binding for firms.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=ato" class="doc-item">
+          <div class="doc-title">ATO - The Full Picture</div>
+          <div class="doc-desc">The Australian Taxation Office beyond returns. TFN, ABN, GST, audits, debts, DPNs, hardship, objections, IGTO, and the robodebt-era lessons applied to ATO.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=asic" class="doc-item">
+          <div class="doc-title">ASIC - The Full Picture</div>
+          <div class="doc-desc">Corporations Act framework, director duties, AFSL licensing, the Banking Royal Commission legacy, whistleblower protections, enforcement powers, and the practical action layer.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=apra" class="doc-item">
+          <div class="doc-title">APRA - The Prudential Regulator</div>
+          <div class="doc-desc">Banks (ADIs), insurers, super funds. Capital and liquidity, Financial Claims Scheme, the BEAR/FAR regime, Hayne legacy, and the stress test framework.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=rba-monetary-policy" class="doc-item">
+          <div class="doc-title">RBA and Monetary Policy</div>
+          <div class="doc-desc">The cash rate, the dual mandate, the 2023 RBA Review, the new Monetary Policy Board, transmission lags, and what 'interest rates' actually do.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=treasury" class="doc-item">
+          <div class="doc-title">Treasury and Fiscal Policy</div>
+          <div class="doc-desc">The federal Budget process, fiscal policy, GST distribution, the Productivity Commission, FIRB, intergenerational reports, and federal-state financial relations.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=accc-full" class="doc-item">
+          <div class="doc-title">ACCC - The Full Picture</div>
+          <div class="doc-desc">Competition law, the Australian Consumer Law, merger review, market studies, supermarkets and digital platforms inquiries, Scamwatch and the National Anti-Scam Centre.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=austrac-full" class="doc-item">
+          <div class="doc-title">AUSTRAC - The Full Picture</div>
+          <div class="doc-desc">Financial intelligence, AML/CTF framework, the Westpac and CBA scandals, Tranche 2 reform debate, cryptocurrency framework, FATF mutual evaluation.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ INFRASTRUCTURE ============ -->
+    <section class="cluster-block" id="cluster-infrastructure">
+      <div class="cluster-head">
+        <div class="cluster-name">Infrastructure</div>
+        <div class="cluster-count">20 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=data-centres" class="doc-item">
+          <div class="doc-title">Data Centres</div>
+          <div class="doc-desc">Australian data centres, cloud sovereignty, IRAP certification, SOCI Act.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=energy-grid-telemetry" class="doc-item">
+          <div class="doc-title">Energy Grid Telemetry</div>
+          <div class="doc-desc">Smart meters, NMI, CDR Energy, DER register, AEMO.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=surveillance-cameras" class="doc-item">
+          <div class="doc-title">Surveillance Cameras</div>
+          <div class="doc-desc">CCTV, ANPR, body-worn cameras, facial recognition in public.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=netzero-surveillance" class="doc-item">
+          <div class="doc-title">Net Zero and Climate Data</div>
+          <div class="doc-desc">Clean Energy Regulator, NGER, ACCU, AASB S2 climate disclosure.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=mining" class="doc-item">
+          <div class="doc-title">Mining and Resources</div>
+          <div class="doc-desc">Iron ore, oil paradox, refining collapse, PRRT, Norway vs Future Fund, gas reservation, Juukan Gorge, cloud seeding facts.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=electricity-gentailers" class="doc-item">
+          <div class="doc-title">Electricity and the Big Three Gentailers</div>
+          <div class="doc-desc">AGL, Origin, EnergyAustralia, vertical integration, the NEM, the 2022-23 price crisis, hardship pathways.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=gas-industries" class="doc-item">
+          <div class="doc-title">Australian Gas Industries</div>
+          <div class="doc-desc">WA gas reservation vs east coast, the 2014 LNG export pivot, ADGSM, Victoria's household gas decommissioning.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=nbn-telco" class="doc-item">
+          <div class="doc-title">NBN, Telcos, and the TIO</div>
+          <div class="doc-desc">How the NBN works, choosing a telco, TCP Code consumer rights, the 10-day rule, the TIO complaint pathway, compensation.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=climate-policy" class="doc-item">
+          <div class="doc-title">Climate Policy and the EPBC Act</div>
+          <div class="doc-desc">Climate Change Act 2022, emissions targets, Safeguard Mechanism, ACCU scheme, EPBC Act, federal/state divisions, energy transition.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=acma" class="doc-item">
+          <div class="doc-title">ACMA (Communications regulator)</div>
+          <div class="doc-desc">Quick guide. Telco oversight, broadcasting, spectrum, Do Not Call register, Scamwatch governance, when to use ACMA vs TIO.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=arpansa" class="doc-item">
+          <div class="doc-title">ARPANSA (radiation safety)</div>
+          <div class="doc-desc">Quick guide. Federal radiation regulator, medical imaging safety, 5G/EMF science, smart meters, sun exposure.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=renewable-energy-transition" class="doc-item">
+          <div class="doc-title">Renewable Energy Transition</div>
+          <div class="doc-desc">AEMO, the Integrated System Plan, the Capacity Investment Scheme, transmission build (HumeLink, Marinus, REZs), coal closures, rooftop solar, batteries, EVs, hydrogen.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=casa-aviation-safety" class="doc-item">
+          <div class="doc-title">CASA and Aviation Safety</div>
+          <div class="doc-desc">Civil Aviation Safety Authority, pilot licensing, aircraft registration, drone (RPAS) rules, the ATSB, Airservices Australia, eVTOL, and the institutional safety framework.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=australia-post" class="doc-item">
+          <div class="doc-title">Australia Post</div>
+          <div class="doc-desc">The federal Government Business Enterprise, mail decline, parcels growth, the licensee model, identity services, Community Service Obligations, the 2020 Cartier watches scandal, the 2023 Modernisation Act.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=amsa-maritime" class="doc-item">
+          <div class="doc-title">AMSA and Maritime Safety</div>
+          <div class="doc-desc">Australian Maritime Safety Authority, vessel safety, Search and Rescue, EPIRB registration, marine pollution, port state control, the 2024 Ferguson Royal Commission.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=murray-darling-water" class="doc-item">
+          <div class="doc-title">Murray-Darling Basin and Water Policy</div>
+          <div class="doc-desc">MDBA, the Basin Plan, water trading, the 2019 Royal Commission, the 2023 'Restoring Our Rivers' Act, Indigenous water rights, climate change impact.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=aer" class="doc-item">
+          <div class="doc-title">AER - Australian Energy Regulator</div>
+          <div class="doc-desc">Network regulation, Default Market Offer, retailer compliance, Energy Made Easy, hardship policies, Retailer Reliability Obligation, state Energy and Water Ombudsmen.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=aemo" class="doc-item">
+          <div class="doc-title">AEMO - Australian Energy Market Operator</div>
+          <div class="doc-desc">National Electricity Market operator. The Integrated System Plan (ISP), 5-minute dispatch, system security, 2022 NEM suspension, Capacity Investment Scheme administration.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=aemc" class="doc-item">
+          <div class="doc-title">AEMC - Australian Energy Market Commission</div>
+          <div class="doc-desc">Energy markets rule-making body. National Electricity Rules, National Gas Rules, rule change process, Reliability Standard, market reviews, Power of Choice reform.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=state-public-transport" class="doc-item">
+          <div class="doc-title">State Public Transport Authorities</div>
+          <div class="doc-desc">Transport for NSW, PTV, Translink, Transperth, Adelaide Metro - each state's framework.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ HEALTH ============ -->
+    <section class="cluster-block" id="cluster-health">
+      <div class="cluster-head">
+        <div class="cluster-name">Health</div>
+        <div class="cluster-count">18 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=department-of-health" class="doc-item">
+          <div class="doc-title">Department of Health and Aged Care</div>
+          <div class="doc-desc">Federal health policy and program. Medicare and PBS administration, PBAC, MSAC, aged care reform, mental health policy, federal-state hospital funding, COVID legacy.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=aihw" class="doc-item">
+          <div class="doc-title">AIHW - Australian Institute of Health and Welfare</div>
+          <div class="doc-desc">Federal statistical body. GEN Aged Care, Specialist Homelessness Services Collection, Cancer Data Australia, Mental Health Services, Indigenous health data, Australia's Health/Welfare reports.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=tga-full" class="doc-item">
+          <div class="doc-title">TGA - The Full Picture</div>
+          <div class="doc-desc">Therapeutic Goods Administration. ARTG (Aust R vs Aust L), medicines approval, medical devices, complementary medicines, pharmacovigilance, COVID vaccines, medical cannabis framework.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=ahpra-full" class="doc-item">
+          <div class="doc-title">AHPRA - The Full Picture</div>
+          <div class="doc-desc">16 regulated health professions, the National Boards, notifications and tribunals, accreditation of training, the 2023 reforms, state Health Complaints Commissioners.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=mental-health" class="doc-item">
+          <div class="doc-title">Mental Health</div>
+          <div class="doc-desc">Crisis lines, Mental Health Treatment Plan, therapies, peer support.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=body-literacy" class="doc-item">
+          <div class="doc-title">Body Literacy</div>
+          <div class="doc-desc">TGA framework, herbal medicines, soil-food-body, mineral testing.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=reproductive-hormonal" class="doc-item">
+          <div class="doc-title">Reproductive and Hormonal</div>
+          <div class="doc-desc">Endometriosis, menopause, PCOS, men's hormonal health. The under-served layer.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=foundations" class="doc-item">
+          <div class="doc-title">Foundations</div>
+          <div class="doc-desc">Sleep, movement, sun, breath, connection. The compounding foundations.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=food-growing" class="doc-item">
+          <div class="doc-title">Food Growing</div>
+          <div class="doc-desc">Climate zones, native bush foods, soil safety, seed saving, backyard chickens.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=food-system" class="doc-item">
+          <div class="doc-title">Food System</div>
+          <div class="doc-desc">Supermarket navigation, labels, microplastics, hexane, meat ethics, duopoly.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=grocery-cheat-sheet" class="doc-item">
+          <div class="doc-title">Grocery Cheat Sheet</div>
+          <div class="doc-desc">Printable in-aisle reference for label reading and additive numbers.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=cancer-research-funding" class="doc-item">
+          <div class="doc-title">Cancer Research Funding</div>
+          <div class="doc-desc">Where the money goes, why some cancers have moved and others have not, charity efficiency, the rare cancer funding gap.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=tga-pharmacovigilance" class="doc-item">
+          <div class="doc-title">TGA Pharmacovigilance</div>
+          <div class="doc-desc">DAEN, the BlackTriangle scheme, how to report adverse events, vaccine adverse event monitoring, the under-reporting problem.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=ahpra" class="doc-item">
+          <div class="doc-title">AHPRA (practitioner complaints)</div>
+          <div class="doc-desc">Quick guide. Health practitioner regulator, notifications, public register, state Health Complaints Commissioners.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=voluntary-assisted-dying" class="doc-item">
+          <div class="doc-title">Voluntary Assisted Dying</div>
+          <div class="doc-desc">Quick guide. State-by-state laws (now in every state and territory), eligibility, process, navigators, conscientious objection.</div>
+          <div class="doc-meta">Quick guide · June 2026</div>
+        </a>
+        <a href="doc.html?d=covid-australia-timeline" class="doc-item">
+          <div class="doc-title">COVID-19 in Australia Timeline</div>
+          <div class="doc-desc">Sourced timeline from January 2020 through the 2024 COVID-19 Response Inquiry. Both successes and failures.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=aged-care" class="doc-item">
+          <div class="doc-title">Aged Care in Australia</div>
+          <div class="doc-desc">Royal Commission findings, the new Aged Care Act 2024, AN-ACC funding, Star Ratings, Support at Home, ACAT pathway, family action layer.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=apvma-fsanz" class="doc-item">
+          <div class="doc-title">APVMA and FSANZ</div>
+          <div class="doc-desc">Pesticides and food standards regulators - APVMA chemical registration, FSANZ food labelling and standards.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ TECHNOLOGY ============ -->
+    <section class="cluster-block" id="cluster-technology">
+      <div class="cluster-head">
+        <div class="cluster-name">Technology</div>
+        <div class="cluster-count">6 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=acsc-cyber-security" class="doc-item">
+          <div class="doc-title">ACSC and Cyber Security Strategy</div>
+          <div class="doc-desc">Australian Cyber Security Centre, ReportCyber, ASD's Essential Eight, the 2023-2030 Cyber Security Strategy, REDSPICE, the Optus and Medibank breaches.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=esafety" class="doc-item">
+          <div class="doc-title">eSafety Commissioner</div>
+          <div class="doc-desc">World-first online safety regulator. Online Safety Act 2021, image-based abuse, cyberbullying of children, adult cyber abuse, Basic Online Safety Expectations, AI deepfakes, X (Twitter) case.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=identity" class="doc-item">
+          <div class="doc-title">Identity Layer</div>
+          <div class="doc-desc">Digital ID Act, NDLFRS, FVS, TEx, state digital licence apps.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=workplace-surveillance" class="doc-item">
+          <div class="doc-title">Workplace Surveillance</div>
+          <div class="doc-desc">NSW WSA, ACT WPA, M365 telemetry, biometric attendance.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=cyber-security" class="doc-item">
+          <div class="doc-title">Cyber Security</div>
+          <div class="doc-desc">ACSC priority three, MFA, password managers, recovery contacts, breach response.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=information-hygiene" class="doc-item">
+          <div class="doc-title">Information Hygiene</div>
+          <div class="doc-desc">Manipulation, propaganda, algorithmic amplification, media literacy.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ SOCIETY ============ -->
+    <section class="cluster-block" id="cluster-society">
+      <div class="cluster-head">
+        <div class="cluster-name">Society</div>
+        <div class="cluster-count">10 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=abc-sbs-public-broadcasting" class="doc-item">
+          <div class="doc-title">ABC, SBS, and Public Broadcasting</div>
+          <div class="doc-desc">The Australian public broadcasters, their charters, editorial independence, funding pressure, NITV, the News Media Bargaining Code, and media ownership concentration.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=sport-integrity" class="doc-item">
+          <div class="doc-title">Sport Integrity Australia</div>
+          <div class="doc-desc">Federal sport integrity body. Anti-doping (replaced ASADA), match-fixing, child safeguarding, Member Protection, National Sport Tribunal, the 2018 Wood Review.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=cultural-institutions" class="doc-item">
+          <div class="doc-title">Australian Cultural Institutions</div>
+          <div class="doc-desc">National Library (Trove), National Gallery, National Museum, Australian War Memorial, NFSA, Creative Australia. The 2023 'Revive' national cultural policy, AWM redevelopment controversy.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=tertiary-education" class="doc-item">
+          <div class="doc-title">Tertiary Education - Universities, TAFE, VET</div>
+          <div class="doc-desc">43+ universities, 75 TAFE, 4,500 RTOs. TEQSA, ASQA, HECS-HELP, VET Student Loans, the 2024 Universities Accord, international students framework.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=childcare-sector" class="doc-item">
+          <div class="doc-title">Childcare Sector</div>
+          <div class="doc-desc">~1.4 million children, ACECQA federal regulator, National Quality Framework, Child Care Subsidy, the 2024 Productivity Commission inquiry, universal access debate.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+        <a href="doc.html?d=community-action" class="doc-item">
+          <div class="doc-title">Community Action</div>
+          <div class="doc-desc">Pooling resources, organising, mutual aid, advocacy groups, burnout prevention.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=mutual-aid" class="doc-item">
+          <div class="doc-title">Mutual Aid</div>
+          <div class="doc-desc">Skill swaps, tool libraries, time banking, information swapping, Buy Nothing.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=emergency-preparedness" class="doc-item">
+          <div class="doc-title">Emergency Preparedness</div>
+          <div class="doc-desc">Bushfire, flood, cyclone, heatwave, blackout. Australian disaster reality.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=kids-skills" class="doc-item">
+          <div class="doc-title">Practical Skills the School System Doesn't Teach</div>
+          <div class="doc-desc">Money basics, cooking, repair, contracts, civic engagement, conflict mediation, asking for help.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=actu-trade-unions" class="doc-item">
+          <div class="doc-title">ACTU and Trade Unions</div>
+          <div class="doc-desc">Australian Council of Trade Unions, member unions, enterprise bargaining, right of entry, union joining.</div>
+          <div class="doc-meta">Verified June 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ INTERNATIONAL ============ -->
+    <section class="cluster-block" id="cluster-international">
+      <div class="cluster-head">
+        <div class="cluster-name">International</div>
+        <div class="cluster-count">3 documents</div>
+      </div>
+      <div class="doc-list">
+        <a href="doc.html?d=un" class="doc-item">
+          <div class="doc-title">The United Nations</div>
+          <div class="doc-desc">What the UN actually is, the Charter and Article 2.7 sovereignty clause, Australia's engagement, documented failures, evaluated claims.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=who" class="doc-item">
+          <div class="doc-title">The World Health Organization</div>
+          <div class="doc-desc">WHO Constitution and what it can and cannot do, IHR 2024 amendments, the Pandemic Accord, funding concentration, Australian engagement.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+        <a href="doc.html?d=wef" class="doc-item">
+          <div class="doc-title">The World Economic Forum</div>
+          <div class="doc-desc">A private Swiss foundation, the Great Reset, Young Global Leaders, real democratic-deficit concerns, careful disentangling from UN/WHO conflation.</div>
+          <div class="doc-meta">Verified May 2026</div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-meta">
+        <span>181 documents</span>
+        <span>Last library update: June 2026</span>
+        <a href="about.html">About this project</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Events - Roots Grow in the Dark</title>
+<meta name="description" content="Australian community events — working bees, gatherings, learning circles, fundraisers. Posted by members for members.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .ev-wrap { max-width: 1000px; margin: 0 auto; padding: 28px 22px 80px; }
+  .ev-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .ev-back:hover { color: var(--ink); }
+  .ev-top { text-align: center; margin-bottom: 28px; }
+  .ev-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .ev-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .ev-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 620px; margin: 0 auto; font-style: italic; }
+
+  .ev-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+    padding: 16px 18px;
+    background: rgba(15,13,11,0.5);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .ev-controls input, .ev-controls select {
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    padding: 9px 12px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    flex: 1 1 180px;
+    box-sizing: border-box;
+  }
+  .ev-controls input:focus, .ev-controls select:focus { outline: none; border-color: var(--gold); }
+
+  .ev-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+  @media (min-width: 700px) { .ev-grid { grid-template-columns: 1fr 1fr; } }
+
+  .ev-event {
+    padding: 20px 22px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    transition: border-color 0.15s;
+  }
+  .ev-event:hover { border-color: var(--gold); }
+  .ev-event .when { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--gold); margin: 0 0 6px; }
+  .ev-event h3 { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 1px; color: var(--ink); margin: 0 0 8px; font-weight: 500; }
+  .ev-event .where { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-mute); margin: 0 0 8px; font-style: italic; }
+  .ev-event .what { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 10px; }
+  .ev-event .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .ev-event .tag { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1px; color: var(--ink-mute); padding: 3px 8px; background: rgba(0,0,0,0.2); border: 1px solid var(--rule); border-radius: 2px; }
+  .ev-event .contact { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(138, 122, 92, 0.25); }
+  .ev-event .contact a { color: var(--gold); }
+
+  .ev-empty {
+    padding: 30px 24px;
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    grid-column: 1 / -1;
+  }
+
+  .ev-post {
+    margin-top: 40px;
+    padding: 24px 28px;
+    background: rgba(92, 26, 26, 0.10);
+    border-left: 3px solid var(--oxblood-bright);
+    border-radius: 2px;
+    text-align: center;
+  }
+  .ev-post h2 { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 3px; color: var(--gold); margin: 0 0 14px; font-weight: 500; }
+  .ev-post p { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 14px; }
+  .ev-post a.btn {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .ev-post a.btn:hover { background: rgba(201, 169, 97, 0.08); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="ev-wrap">
+
+  <a href="community.html" class="ev-back">&larr; COMMUNITY</a>
+
+  <div class="ev-top">
+    <div class="ev-eyebrow">COMMUNITY EVENTS</div>
+    <h1 class="ev-h1">What's on near you</h1>
+    <p class="ev-intro">
+      Working bees, learning circles, community markets, fundraisers, gatherings. Things to come along to, by yourself or with someone.
+    </p>
+  </div>
+
+    <nav style="display:flex; flex-wrap:wrap; gap:10px; margin: 8px 0 26px; padding:14px 16px; background:rgba(15,13,11,0.5); border:1px solid var(--gold-soft); border-radius:3px; align-items:center;">
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-right:6px;">ALSO IN COMMUNITY:</span>
+    <a href="trade.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY TRADE</a>
+    <a href="directory.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">BUSINESS DIRECTORY</a>
+    <a href="producers.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">LOCAL PRODUCERS & FARMERS</a>
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--gold); border:1px solid var(--gold); padding:6px 12px; border-radius:2px; background:rgba(201,169,97,0.10); cursor:default;">COMMUNITY EVENTS</span>
+    <a href="vetting-framework.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">VETTING</a>
+    </nav>
+
+
+  <div class="ev-controls">
+    <input type="search" id="ev-q" placeholder="Search by event, town, or topic">
+    <select id="ev-state">
+      <option value="">All states</option>
+      <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option>
+      <option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
+    </select>
+    <select id="ev-type">
+      <option value="">All event types</option>
+      <option>working-bee</option>
+      <option>learning</option>
+      <option>community-market</option>
+      <option>fundraiser</option>
+      <option>support-group</option>
+      <option>gathering</option>
+      <option>protest-action</option>
+    </select>
+  </div>
+
+  <div class="ev-grid" id="ev-grid"></div>
+
+  <div class="ev-post">
+    <h2>HAVE AN EVENT TO POST?</h2>
+    <p>Events are posted by members and reviewed before publishing. Free. Keep it relevant to community: no MLM, no ticket-selling for profit-driven events, no political party fundraisers.</p>
+    <a href="mailto:hello@rootsgrowinthedark.org?subject=Community%20Event%20Submission" class="btn">SUBMIT AN EVENT</a>
+  </div>
+
+</div>
+
+<script src="safety.js"></script>
+<script>
+(async function(){
+  let events;
+  try {
+    events = await (await fetch('content/events.json')).json();
+  } catch(err) {
+    events = {events: []};
+  }
+
+  const grid = document.getElementById('ev-grid');
+  const qInput = document.getElementById('ev-q');
+  const stateSel = document.getElementById('ev-state');
+  const typeSel = document.getElementById('ev-type');
+
+  function fmtDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return iso;
+    const opts = {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'};
+    return d.toLocaleDateString('en-AU', opts);
+  }
+
+  function render() {
+    const q = qInput.value.toLowerCase().trim();
+    const stateF = stateSel.value;
+    const typeF = typeSel.value;
+    grid.innerHTML = '';
+
+    const filtered = events.events
+      .filter(e => !stateF || e.state === stateF)
+      .filter(e => !typeF || e.type === typeF)
+      .filter(e => !q || (e.title + ' ' + (e.tags || []).join(' ') + ' ' + e.suburb + ' ' + e.what).toLowerCase().includes(q))
+      .sort((a, b) => (a.when || '').localeCompare(b.when || ''));
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="ev-empty">No events posted yet that match. Be the first &mdash; submit one below!</div>';
+      return;
+    }
+
+    filtered.forEach(e => {
+      const tags = (e.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+      const card = document.createElement('article');
+      card.className = 'ev-event';
+      card.innerHTML = `
+        <div class="when">${fmtDate(e.when)} ${e.time ? ' &middot; ' + e.time : ''}</div>
+        <h3>${e.title}</h3>
+        <div class="where">${e.suburb}${e.suburb ? ', ' : ''}${e.state}</div>
+        <p class="what">${e.what}</p>
+        <div class="tags">${tags}</div>
+        ${e.contact ? `<div class="contact">Contact: ${e.contact}</div>` : ''}
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  qInput.addEventListener('input', render);
+  stateSel.addEventListener('change', render);
+  typeSel.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Deploy artefacts (built with tools/build-zip.py, never committed)
+*.zip
+rgitd-deploy-*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node (not used to build, but keep it out if it ever appears)
+node_modules/
+
+# Supabase CLI local state
+supabase/.temp/
+
+# Environment / secrets (there are none in this repo, keep it that way)
+.env
+.env.*
+*.key
+*.pem
+
+# Editor and OS junk
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

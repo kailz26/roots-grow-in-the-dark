@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unsubscribe from digest - Roots Grow in the Dark</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .du-wrap { max-width: 480px; margin: 80px auto; padding: 36px 32px; background: rgba(15, 13, 11, 0.5); border: 1px solid var(--gold-soft); border-radius: 3px; text-align: center; }
+  .du-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .du-title { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; }
+  .du-body { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-soft); line-height: 1.7; margin: 0 0 22px; }
+  .du-btn { display: inline-block; padding: 12px 24px; border: 1px solid var(--gold); color: var(--gold); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; text-decoration: none; border-radius: 2px; background: transparent; cursor: pointer; }
+  .du-btn:hover { background: rgba(201, 169, 97, 0.08); }
+  .du-back { display: block; margin-top: 18px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .du-status { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--gold); margin-top: 16px; min-height: 22px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <div class="du-wrap">
+    <div class="du-eyebrow">DIGEST EMAILS</div>
+    <h1 class="du-title">STOP DAILY EMAILS?</h1>
+    <p class="du-body">If you want a quieter inbox, we can turn these off. You can re-enable any time from your dashboard.</p>
+    <button id="du-btn" class="du-btn">YES, STOP THE EMAILS</button>
+    <div class="du-status" id="du-status"></div>
+    <a href="index.html" class="du-back">← BACK TO ROOTS</a>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+  const cfg = window.RGITD_CONFIG;
+  const params = new URLSearchParams(location.search);
+  const token = params.get('t');
+  const btn = document.getElementById('du-btn');
+  const status = document.getElementById('du-status');
+  if (!token) { status.textContent = 'No token in the link. Please use the unsubscribe link from the email.'; btn.disabled = true; }
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    status.textContent = 'Updating…';
+    try {
+      const sb = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+      const { error } = await sb.from('profiles').update({ digest_enabled: false }).eq('digest_token', token);
+      if (error) throw error;
+      status.textContent = 'Done. You will not receive any more digest emails from us.';
+      btn.style.display = 'none';
+    } catch (err) {
+      btn.disabled = false;
+      status.textContent = 'Could not update. The link may have expired. Try from your dashboard instead.';
+    }
+  });
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

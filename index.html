@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roots Grow in the Dark</title>
+<meta name="description" content="We explore the systems that shape our world and share what we learn. Plain language. Because understanding is how we support each other.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- PWA: installable on home screen on Android + iOS + desktop Chrome -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0908">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roots">
+<script src="pwa.js" defer></script>
+</head>
+<body class="page-home-full">
+<style>
+  /* Homepage takes over the whole viewport — sidebar hidden, main is
+     edge-to-edge. The hero image IS the nav on this page; sidebar
+     re-appears on every other page. */
+  body.page-home-full .app {
+    grid-template-columns: 1fr;
+  }
+  body.page-home-full .sidebar { display: none; }
+  body.page-home-full main {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body.page-home-full .home-hero-artwork {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  body.page-home-full .home-hero-container {
+    border-radius: 0;
+  }
+  body.page-home-full .home-hero-img {
+    object-fit: cover;
+  }
+  /* Kayla 2026-07-05 (round 2): full-bleed hero, no letterbox rectangle.
+     The art fills everything below the crisis strip and topbar, cropping
+     the sides or top/bottom as the window shape demands (object-fit:
+     cover). Hotspots are placed by the script at the bottom of this page,
+     which computes exactly where the cropped image is drawn, so hover
+     zones land on the icons at every window size. */
+  @media (min-width: 820px) {
+    body.page-home-full .home-hero-container {
+      width: 100%;
+      height: calc(100vh - 96px);
+      min-height: 480px;
+    }
+  }
+</style>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<div class="app">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+
+    <nav class="nav">
+      <a href="community.html" class="nav-item"><img src="images/community/community-trade-tile.webp" class="nav-img" alt="" loading="lazy">Community Trade</a>
+      <a href="directory.html" class="nav-item"><img src="images/community/business-directory-tile.webp" class="nav-img" alt="" loading="lazy">Business Directory</a>
+      <a href="library.html" class="nav-item"><img src="images/community/library-tile.webp" class="nav-img" alt="" loading="lazy">Library</a>
+      <a href="system-maps.html" class="nav-item"><img src="images/community/system-maps-tile.webp" class="nav-img" alt="" loading="lazy">System Maps</a>
+      <a href="merch.html" class="nav-item"><img src="images/community/merch-tile.webp" class="nav-img" alt="" loading="lazy">Merch</a>
+      <a href="about.html" class="nav-item"><img src="images/community/about-tile.webp" class="nav-img" alt="" loading="lazy">About</a>
+      <a href="join.html" class="nav-item"><img src="images/community/ways-to-contribute-tile.webp" class="nav-img" alt="" loading="lazy">Ways to Contribute</a>
+      <a href="mailto:hello@rootsgrowinthedark.org" class="nav-item"><img src="images/community/get-in-touch-tile.webp" class="nav-img" alt="" loading="lazy">Get in Touch</a>
+    </nav>
+
+    <div class="sidebar-quote">
+      <p>Information that is already public should be findable.</p>
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main>
+
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="login.html" class="btn" id="topbar-signin">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21 Q5 14 12 14 Q19 14 19 21"/></svg>
+          Sign in
+        </a>
+        <a href="login.html?new=1" style="font-family:var(--font-caps); font-size:10px; letter-spacing:2px; color:var(--ink-mute); text-decoration:none; border-bottom:1px dotted var(--gold-soft); padding-bottom:1px;" id="topbar-join">or join</a>
+      </div>
+    </div>
+
+    <!-- Kayla 2026-07-02: New homepage hero. Single full-bleed artwork with
+         9 clickable hotspots positioned over each icon. The image itself
+         carries the title, subhead, section labels, and closing tagline;
+         the HTML overlays invisible link areas so clicks route to the
+         right pages. Mobile fallback below is a text list of the same
+         sections in case the image scales too small to click accurately. -->
+    <section class="home-hero-artwork">
+      <h1 class="visually-hidden">Roots Grow in the Dark — We explore the systems that shape our world and share what we learn. Plain language. Because understanding is how we support each other.</h1>
+      <div class="home-hero-container">
+        <img class="home-hero-img"
+             src="images/community/homepage-hero.webp"
+             alt="A vast dark tree. Its silver-pewter branches loom nameless above a soil line. Below, a glowing golden root network fills the lower frame, cradling nine small vignettes: a small round door in the trunk (Home), an open book (Library), a rolled map (System Maps), two hands exchanging seeds and bread (Community Trade), a lit shopfront (Business Directory), two hands cupping a seedling (Ways to Contribute), a sealed letter (Get in Touch), a woman's profile in root lines (About), and a folded garment (Merch). At the centre, in gold serif: Roots Grow in the Dark.">
+
+          <!-- Kayla 2026-07-05 (round 2): each hotspot carries its centre and
+               size in IMAGE pixels (the art is 1672x941). The script at the
+               bottom of the page converts those to on-screen positions from
+               wherever the cover-cropped image actually got drawn, every
+               load and every resize. The style percentages are only a
+               fallback for the moment before the script runs. -->
+
+          <a class="home-hot" href="library.html" data-cx="348" data-cy="270" data-w="190" data-h="105" style="left: 15.1%; top: 23.1%; width: 11.4%; height: 11.2%;" aria-label="Library - 316 plain-language guides" data-tip="LIBRARY"></a>
+
+          <a class="home-hot" href="system-maps.html" data-cx="1272" data-cy="285" data-w="190" data-h="105" style="left: 70.4%; top: 24.7%; width: 11.4%; height: 11.2%;" aria-label="System Maps - The branches we live inside" data-tip="SYSTEM MAPS"></a>
+
+          <a class="home-hot" href="community.html" data-cx="368" data-cy="452" data-w="190" data-h="105" style="left: 16.3%; top: 42.5%; width: 11.4%; height: 11.2%;" aria-label="Community Trade - Skills, hours, tools, food, help" data-tip="COMMUNITY TRADE"></a>
+
+          <a class="home-hot" href="directory.html" data-cx="1330" data-cy="470" data-w="190" data-h="105" style="left: 73.9%; top: 44.4%; width: 11.4%; height: 11.2%;" aria-label="Business Directory - Vetted, Australian-owned" data-tip="BUSINESS DIRECTORY"></a>
+
+          <a class="home-hot" href="index.html" data-cx="865" data-cy="510" data-w="190" data-h="105" style="left: 46.1%; top: 48.6%; width: 11.4%; height: 11.2%;" aria-label="Home - Where it all begins" data-tip="HOME"></a>
+
+          <a class="home-hot" href="join.html" data-cx="560" data-cy="655" data-w="190" data-h="105" style="left: 27.8%; top: 64.0%; width: 11.4%; height: 11.2%;" aria-label="Ways to Contribute - Post, comment, translate, share" data-tip="WAYS TO CONTRIBUTE"></a>
+
+          <a class="home-hot" href="mailto:hello@rootsgrowinthedark.org" data-cx="1062" data-cy="630" data-w="190" data-h="105" style="left: 57.8%; top: 61.4%; width: 11.4%; height: 11.2%;" aria-label="Get in Touch - Email us" data-tip="GET IN TOUCH"></a>
+
+          <a class="home-hot" href="about.html" data-cx="330" data-cy="758" data-w="190" data-h="105" style="left: 14.1%; top: 75.0%; width: 11.4%; height: 11.2%;" aria-label="About - Who's here, why, and what we're not" data-tip="ABOUT"></a>
+
+          <a class="home-hot" href="merch.html" data-cx="1272" data-cy="786" data-w="190" data-h="105" style="left: 70.4%; top: 77.9%; width: 11.4%; height: 11.2%;" aria-label="Merch - Support items, coming soon" data-tip="MERCH"></a>
+
+          <p class="home-action-line">
+            Something just happened to you? <a href="action.html">Start here &rarr;</a>
+            <span class="home-action-sep">&middot;</span>
+            <a href="search.html">Search 316 guides</a>
+          </p>
+      </div>
+    </section>
+
+    <!-- Crisis-moment entry styles: the line itself lives INSIDE the hero
+         container above, overlaid at the bottom of the art like a caption.
+         Hidden on small screens, where the mobile nav below carries the
+         same link as its first entry. -->
+    <style>
+      .home-action-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 14px;
+        z-index: 6;
+        margin: 0;
+        text-align: center;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 17px;
+        font-style: italic;
+        color: var(--ink-soft);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
+      }
+      .home-action-line a {
+        color: var(--gold);
+        border-bottom: 1px dotted var(--gold-soft);
+        text-decoration: none;
+      }
+      .home-action-sep { margin: 0 10px; color: var(--ink-mute); }
+      @media (max-width: 819px) {
+        .home-action-line { display: none; }
+      }
+    </style>
+
+    <!-- Mobile fallback nav: shown below the image on narrow screens so
+         hotspots don't become impossible to tap. Also serves as extra
+         accessibility scaffolding for screen readers. -->
+    <nav class="home-mobile-nav" aria-label="Site sections">
+      <a href="action.html"><strong>Something just happened?</strong><span>Start here — quick help by situation</span></a>
+      <a href="community.html"><strong>Community Trade</strong><span>Skills, hours, tools, food, help</span></a>
+      <a href="directory.html"><strong>Business Directory</strong><span>Vetted, Australian-owned</span></a>
+      <a href="library.html"><strong>Library</strong><span>316 plain-language guides</span></a>
+      <a href="system-maps.html"><strong>System Maps</strong><span>The branches we live inside</span></a>
+      <a href="merch.html"><strong>Merch</strong><span>Support items, coming soon</span></a>
+      <a href="about.html"><strong>About</strong><span>Who's here, why, and what we're not</span></a>
+      <a href="join.html"><strong>Ways to Contribute</strong><span>Post, comment, translate, share</span></a>
+      <a href="mailto:hello@rootsgrowinthedark.org"><strong>Get in Touch</strong><span>Email us</span></a>
+    </nav>
+
+    <style>
+      .visually-hidden {
+        position: absolute; width: 1px; height: 1px; padding: 0;
+        margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0);
+        white-space: nowrap; border: 0;
+      }
+      .home-hero-artwork {
+        margin: 0 auto 24px;
+        max-width: 1600px;
+        padding: 0 8px;
+      }
+      .home-hero-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #0a0908;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .home-hero-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .home-hot {
+        position: absolute;
+        display: block;
+        cursor: pointer;
+        border-radius: 3px;
+        transition: box-shadow 0.28s ease, background 0.28s ease;
+        text-decoration: none;
+      }
+      .home-hot:hover, .home-hot:focus-visible {
+        background: rgba(201, 169, 97, 0.10);
+        box-shadow:
+          0 0 28px 6px rgba(201, 169, 97, 0.28),
+          inset 0 0 16px rgba(201, 169, 97, 0.16);
+        outline: none;
+      }
+      /* Tooltip appears on hover with the section name so people know where
+         they're about to click without having to guess from the icon. */
+      .home-hot::after {
+        content: attr(data-tip);
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%) translateY(4px);
+        background: rgba(15, 13, 11, 0.95);
+        color: var(--gold);
+        font-family: 'Cinzel', serif;
+        font-size: 10px;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border: 1px solid var(--gold-soft);
+        border-radius: 2px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 5;
+      }
+      .home-hot:hover::after, .home-hot:focus-visible::after {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .home-mobile-nav { display: none; }
+      @media (max-width: 720px) {
+        .home-hero-artwork { display: none; }
+        .home-mobile-nav {
+          display: grid;
+          gap: 10px;
+          padding: 20px 16px 30px;
+        }
+        .home-mobile-nav a {
+          display: block;
+          padding: 16px 18px;
+          background: rgba(20, 18, 16, 0.5);
+          border: 1px solid var(--rule-mid);
+          border-radius: 3px;
+          text-decoration: none;
+          transition: border-color 0.18s ease, background 0.18s ease;
+        }
+        .home-mobile-nav a:hover, .home-mobile-nav a:focus-visible {
+          border-color: var(--gold-soft);
+          background: rgba(30, 26, 20, 0.6);
+        }
+        .home-mobile-nav a strong {
+          font-family: 'Cinzel', serif;
+          font-size: 12px;
+          letter-spacing: 2.5px;
+          color: var(--gold);
+          display: block;
+          margin-bottom: 4px;
+        }
+        .home-mobile-nav a span {
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 15px;
+          font-style: italic;
+          color: var(--ink-mute);
+        }
+      }
+    </style>
+
+    <footer>
+      <div class="footer-meta">
+        
+        <span>This project is non-profit and reader-supported.</span>
+        <a href="about.html">Learn more</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg>
+        </a>
+        <a href="support.html" aria-label="Grow the Roots">
+          <svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg>
+        </a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+// Hotspot positioner. The hero image is drawn with object-fit: cover, which
+// crops it differently at every window shape - so percentage-of-container
+// positions can never reliably land on the icons. This computes where the
+// image actually got drawn and places each hotspot from its image-pixel
+// coordinates (data-cx/data-cy/data-w/data-h against the 1672x941 art).
+(function () {
+  var IW = 1672, IH = 941;
+  var container = document.querySelector('.home-hero-container');
+  var img = document.querySelector('.home-hero-img');
+  var hots = document.querySelectorAll('.home-hot[data-cx]');
+  if (!container || !img || !hots.length) return;
+
+  function place() {
+    var cw = container.clientWidth, ch = container.clientHeight;
+    if (!cw || !ch) return;
+    var s = Math.max(cw / IW, ch / IH);     // cover scale factor
+    var ox = (cw - IW * s) / 2;             // horizontal offset (negative = cropped)
+    var oy = (ch - IH * s) / 2;             // vertical offset
+    hots.forEach(function (a) {
+      var cx = parseFloat(a.dataset.cx), cy = parseFloat(a.dataset.cy);
+      var w = parseFloat(a.dataset.w) * s, h = parseFloat(a.dataset.h) * s;
+      a.style.left = (ox + cx * s - w / 2) + 'px';
+      a.style.top = (oy + cy * s - h / 2) + 'px';
+      a.style.width = w + 'px';
+      a.style.height = h + 'px';
+    });
+  }
+
+  window.addEventListener('resize', place);
+  if (img.complete) place();
+  else img.addEventListener('load', place);
+  // Late layout shifts (fonts, sticky topbar settling) - place once more.
+  setTimeout(place, 300);
+})();
+</script>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+
+<script>
+  // Homepage arrival ritual. Runs once per browser session.
+  // Skips for return visitors and for visitors with reduced-motion preference.
+  (function(){
+    try {
+      if (sessionStorage.getItem('rgitd_seen_intro')) return;
+      // Honour OS-level reduced-motion preference - skip the ritual
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('rgitd_seen_intro', '1');
+        return;
+      }
+      document.body.classList.add('intro-anim');
+      sessionStorage.setItem('rgitd_seen_intro', '1');
+      // Remove the class after the longest animation ends so it does not
+      // affect anything else (resize, theme change, etc.)
+      setTimeout(function(){ document.body.classList.remove('intro-anim'); }, 5500);
+    } catch (e) {}
+  })();
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

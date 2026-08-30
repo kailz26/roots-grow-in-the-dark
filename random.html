@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Document - Roots Grow in the Dark</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding: 40px;">
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<div>
+  <h1 style="font-family: var(--font-body); font-weight: 500; font-size: 32px; letter-spacing: 4px; color: var(--ink); margin-bottom: 16px;">Picking a thread...</h1>
+  <p style="color: var(--ink-mute); font-style: italic; margin-bottom: 24px;">Choosing a document at random.</p>
+  <p style="color: var(--ink-deep); font-size: 12px;"><a href="library.html" style="color: var(--gold);">Or browse the library &rarr;</a></p>
+</div>
+
+<script>
+const DOCS = [
+  'citizens-companion','legal-framework','housing-and-rental','consumer-rights','travel-rights',
+  'austlii-guide','manipulation-and-gaslighting','political-mechanics','centrelink','system-navigation',
+  'cash-and-payment-privacy','before-you-die','data-centres','energy-grid-telemetry','surveillance-cameras',
+  'netzero-surveillance','mental-health','body-literacy','reproductive-hormonal','foundations',
+  'food-growing','food-system','grocery-cheat-sheet','identity','workplace-surveillance',
+  'cyber-security','information-hygiene','community-action','mutual-aid','emergency-preparedness'
+];
+const pick = DOCS[Math.floor(Math.random() * DOCS.length)];
+setTimeout(() => { window.location.href = 'doc.html?d=' + pick; }, 600);
+</script>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+<script src="safety.js"></script>
+</body>
+</html>

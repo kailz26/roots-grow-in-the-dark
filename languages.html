@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help in your language - Roots Grow in the Dark</title>
+<meta name="description" content="Translators are free for government services. Mental health, family violence, money help and legal help available in your language.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600|noto-sans-arabic:400,500|noto-sans-sc:400,500|noto-sans-tc:400,500|noto-sans-devanagari:400,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .lang-wrap { max-width: 920px; margin: 0 auto; padding: 26px 22px 80px; }
+  .lang-top { text-align: center; margin-bottom: 30px; }
+  .lang-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .lang-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .lang-intro { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink-mute); line-height: 1.55; max-width: 620px; margin: 0 auto; font-style: italic; }
+
+  .lang-tis {
+    margin: 26px 0;
+    padding: 22px 24px;
+    background: rgba(92, 26, 26, 0.18);
+    border-left: 4px solid var(--oxblood-bright);
+    border-radius: 2px;
+  }
+  .lang-tis h2 { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 3px; color: var(--gold); margin: 0 0 10px; font-weight: 500; }
+  .lang-tis p { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
+  .lang-tis-phone { display: inline-block; font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: 3px; color: var(--ink); background: rgba(15,13,11,0.4); padding: 10px 18px; border: 1px solid var(--gold-soft); border-radius: 2px; text-decoration: none; }
+  .lang-tis-phone:hover { background: rgba(15,13,11,0.6); border-color: var(--gold); }
+
+  .lang-numbers {
+    margin: 30px 0;
+    padding: 22px 24px;
+    background: rgba(15,13,11,0.4);
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+  }
+  .lang-numbers h2 { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 3px; color: var(--gold); margin: 0 0 14px; font-weight: 500; }
+  .lang-numbers-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 600px) { .lang-numbers-grid { grid-template-columns: 1fr 1fr; } }
+  .lang-num-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(138, 122, 92, 0.2); font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); }
+  .lang-num-row a { color: var(--gold); font-weight: 500; white-space: nowrap; }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  @media (min-width: 700px) { .lang-grid { grid-template-columns: 1fr 1fr; } }
+
+  .lang-card {
+    padding: 22px 22px;
+    background: rgba(15,13,11,0.5);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .lang-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin: 0 0 4px;
+    font-weight: 500;
+  }
+  .lang-card .native {
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .lang-card .native.arabic { font-family: 'Noto Sans Arabic', sans-serif; direction: rtl; }
+  .lang-card .native.cn { font-family: 'Noto Sans SC', 'Noto Sans TC', sans-serif; }
+  .lang-card .native.hi { font-family: 'Noto Sans Devanagari', sans-serif; }
+  .lang-card .native.default { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .lang-card p { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.55; margin: 0 0 8px; }
+  .lang-card .ask { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-mute); font-style: italic; padding: 10px 14px; background: rgba(0,0,0,0.25); border-left: 2px solid var(--gold-soft); margin-top: 10px; }
+
+  .lang-bottom { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--rule); text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-mute); line-height: 1.6; }
+  .lang-bottom a { color: var(--gold); }
+  .lang-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .lang-back:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="lang-wrap">
+
+  <a href="index.html" class="lang-back">&larr; HOME</a>
+
+  <div class="lang-top">
+    <div class="lang-eyebrow">HELP IN YOUR LANGUAGE</div>
+    <h1 class="lang-h1">If English is not your first language</h1>
+    <p class="lang-intro">
+      You can use a free interpreter for almost every government service in Australia.
+      The interpreter speaks your language. They do not tell anyone what you say.
+    </p>
+  </div>
+
+  <div class="lang-tis">
+    <h2>TIS NATIONAL &mdash; THE MASTER LINE</h2>
+    <p>
+      <strong>Translating and Interpreting Service.</strong>
+      Run by the federal government. Free for government services, Medicare, Centrelink, police, hospitals, and most community services.
+    </p>
+    <p>Call this number. Tell them your language. They connect you to a human interpreter on the line.</p>
+    <a href="tel:131450" class="lang-tis-phone">CALL 13 14 50</a>
+    <p style="margin-top: 16px; font-size: 14px; color: var(--ink-mute);">
+      Open 24 hours, 7 days. Works from any phone, including a payphone.
+    </p>
+  </div>
+
+  <div class="lang-numbers">
+    <h2>SERVICES WITH MULTILINGUAL HELP</h2>
+    <div class="lang-numbers-grid">
+      <div class="lang-num-row"><span>Emergency (police, fire, ambulance)</span> <a href="tel:000">000</a></div>
+      <div class="lang-num-row"><span>Lifeline (mental health, any language via TIS)</span> <a href="tel:131114">13 11 14</a></div>
+      <div class="lang-num-row"><span>1800RESPECT (family violence, multilingual)</span> <a href="tel:1800737732">1800 737 732</a></div>
+      <div class="lang-num-row"><span>Centrelink Multilingual Phone Service</span> <a href="tel:131202">13 12 02</a></div>
+      <div class="lang-num-row"><span>ATO (tax help in other languages)</span> <a href="tel:131450">via 13 14 50</a></div>
+      <div class="lang-num-row"><span>Medicare (general)</span> <a href="tel:132011">13 20 11</a></div>
+      <div class="lang-num-row"><span>Beyond Blue (mental health)</span> <a href="tel:1300224636">1300 22 4636</a></div>
+      <div class="lang-num-row"><span>Kids Helpline (5&ndash;25 years)</span> <a href="tel:1800551800">1800 55 1800</a></div>
+    </div>
+  </div>
+
+  <h2 style="font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 3px; color: var(--gold); text-align: center; margin: 36px 0 8px; font-weight: 500;">TOP COMMUNITY LANGUAGES IN AUSTRALIA</h2>
+  <p style="text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--ink-mute); margin: 0 0 18px;">
+    Tell the operator what you want in English ("interpreter, please"), and the name of your language.
+  </p>
+
+  <div class="lang-grid">
+
+    <div class="lang-card">
+      <h3>MANDARIN</h3>
+      <div class="native cn">普通话 / 国语</div>
+      <p>Largest non-English language in Australia (ABS Census 2021).</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Mandarin."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>ARABIC</h3>
+      <div class="native arabic">العربية</div>
+      <p>Second-largest community language. Many dialects supported.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Arabic."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>VIETNAMESE</h3>
+      <div class="native default">Tiếng Việt</div>
+      <p>Third-largest community language. TIS has Vietnamese-speaking interpreters on call.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Vietnamese."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>CANTONESE</h3>
+      <div class="native cn">廣東話 / 粵語</div>
+      <p>Different from Mandarin. Specify which Chinese language you need.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Cantonese."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>PUNJABI</h3>
+      <div class="native default">ਪੰਜਾਬੀ</div>
+      <p>Fastest-growing community language. TIS coverage strong.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Punjabi."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>GREEK</h3>
+      <div class="native default">Ελληνικά</div>
+      <p>Long-established community. Most services have Greek-speaking interpreters.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Greek."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>ITALIAN</h3>
+      <div class="native default">Italiano</div>
+      <p>Long-established community. Interpreters readily available.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Italian."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>HINDI</h3>
+      <div class="native hi">हिन्दी</div>
+      <p>Growing community. TIS has Hindi-speaking interpreters on call.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Hindi."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>SPANISH</h3>
+      <div class="native default">Español</div>
+      <p>Spoken by many Latin-American communities in Australia.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Spanish."</strong></div>
+    </div>
+
+    <div class="lang-card">
+      <h3>TAGALOG / FILIPINO</h3>
+      <div class="native default">Tagalog</div>
+      <p>Largest Pacific community language. Tagalog and Filipino interpreters both available.</p>
+      <div class="ask">Say to the operator: <strong>"Interpreter please. Tagalog."</strong></div>
+    </div>
+
+  </div>
+
+  <div class="lang-bottom">
+    <p>
+      <strong>Your language isn't here?</strong><br>
+      TIS National covers more than 150 languages.
+      Just call <a href="tel:131450"><strong>13 14 50</strong></a> and name your language.
+    </p>
+    <p style="margin-top: 18px;">
+      Need plain English? <a href="easy.html">Easy English page &rarr;</a>
+    </p>
+    <p style="margin-top: 20px;">
+      <a href="index.html">&larr; Back to home</a>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

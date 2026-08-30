@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Saved Docs - Roots Grow in the Dark</title>
+<meta name="description" content="Your saved reading list — docs you've bookmarked from the library, stored on this device.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .sv-wrap { max-width: 800px; margin: 0 auto; padding: 28px 22px 80px; }
+  .sv-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .sv-back:hover { color: var(--ink); }
+  .sv-top { text-align: center; margin-bottom: 28px; }
+  .sv-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .sv-h1 { font-family: 'Cinzel', serif; font-size: 28px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .sv-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 580px; margin: 0 auto; font-style: italic; }
+  .sv-list { list-style: none; padding: 0; margin: 26px 0; }
+  .sv-item {
+    padding: 16px 20px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.15s;
+  }
+  .sv-item:hover { border-color: var(--gold); }
+  .sv-item-body { flex: 1; min-width: 0; }
+  .sv-item-body h3 { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 1px; color: var(--ink); margin: 0 0 4px; font-weight: 500; }
+  .sv-item-body h3 a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--gold-soft); }
+  .sv-item-body h3 a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .sv-item-meta { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); font-style: italic; }
+  .sv-rm {
+    background: none;
+    border: 1px solid var(--rule-mid);
+    color: var(--ink-mute);
+    padding: 6px 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .sv-rm:hover { border-color: #c97a7a; color: #c97a7a; }
+  .sv-empty {
+    padding: 40px 24px;
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    line-height: 1.6;
+  }
+  .sv-empty a { color: var(--gold); }
+  .sv-note {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: rgba(0,0,0,0.2);
+    border-left: 3px solid var(--gold-soft);
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--ink-mute);
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="sv-wrap">
+
+  <a href="library.html" class="sv-back">&larr; LIBRARY</a>
+
+  <div class="sv-top">
+    <div class="sv-eyebrow">MY SAVED DOCS</div>
+    <h1 class="sv-h1">Your reading list</h1>
+    <p class="sv-intro">
+      Docs you've saved from the library. Stored on this device — clear your browser and they're gone.
+    </p>
+  </div>
+
+  <div id="sv-content"></div>
+
+  <div class="sv-note">
+    <strong>About:</strong> Saved docs are stored in your browser's local storage on this device only. They aren't synced across devices or to our server. If you want server-side syncing across devices, sign in and we'll add that as a feature for members.
+  </div>
+
+</div>
+
+<script src="safety.js"></script>
+<script>
+(function(){
+  const SAVED_KEY = 'rgitd-saved-docs';
+
+  function getSavedDocs() {
+    try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); }
+    catch (e) { return []; }
+  }
+  function setSavedDocs(arr) {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function render() {
+    const root = document.getElementById('sv-content');
+    const list = getSavedDocs();
+    if (!list.length) {
+      root.innerHTML = `<div class="sv-empty">
+        <p>No saved docs yet.</p>
+        <p style="margin-top:10px;">Browse the <a href="library.html">library</a>, then click <strong>Save</strong> on any doc to bookmark it here.</p>
+      </div>`;
+      return;
+    }
+    const items = list
+      .sort((a, b) => (b.savedAt || '').localeCompare(a.savedAt || ''))
+      .map(d => `
+        <li class="sv-item">
+          <div class="sv-item-body">
+            <h3><a href="doc.html?d=${d.slug}">${d.title || d.slug}</a></h3>
+            <div class="sv-item-meta">Saved ${d.savedAt || 'recently'}</div>
+          </div>
+          <button class="sv-rm" data-slug="${d.slug}">REMOVE</button>
+        </li>`).join('');
+    root.innerHTML = '<ul class="sv-list">' + items + '</ul>';
+    root.querySelectorAll('.sv-rm').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        setSavedDocs(getSavedDocs().filter(d => d.slug !== slug));
+        render();
+      });
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

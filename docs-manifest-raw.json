@@ -1,0 +1,1622 @@
+[
+  {
+    "slug": "abc-sbs-public-broadcasting",
+    "title": "ABC, SBS, and Public Broadcasting in Full",
+    "lead": "A detailed guide to Australia's public broadcasters - the ABC, SBS, and the broader media regulatory landscape."
+  },
+  {
+    "slug": "abn-business",
+    "title": "Starting a Business - ABN, ASIC, GST, Insurance",
+    "lead": "A quick guide to starting a small business in Australia. ABN registration, ASIC requirements, GST registration, choosing a business structure, insurance, and the basic compliance picture."
+  },
+  {
+    "slug": "aboriginal-self-determination",
+    "title": "Aboriginal Self-Determination in Australia — Sector, Structure, History",
+    "lead": "The principle, the institutions, the community-controlled sector, and how decision-making by First Nations people about their own affairs has been recognised (and rolled back) in Australian policy."
+  },
+  {
+    "slug": "abs-census",
+    "title": "Australian Bureau of Statistics - Census and Statistics",
+    "lead": "A quick guide to the Australian Bureau of Statistics (ABS), the five-yearly Census, and other statistical surveys. What you must respond to, what your data is used for, and how to access ABS information."
+  },
+  {
+    "slug": "abs-statistics",
+    "title": "ABS - The Australian Bureau of Statistics in Full",
+    "lead": "A detailed guide to the Australian Bureau of Statistics. The Census, household and business surveys, the Consumer Price Index, the labour force survey, national accounts, the legislative framework around confidentiality,…"
+  },
+  {
+    "slug": "accc-consumer",
+    "title": "ACCC and Consumer Rights - The Federal Consumer Regulator",
+    "lead": "A quick guide to the Australian Competition and Consumer Commission. Australian Consumer Law (ACL), where to get help, when ACCC steps in vs when state Fair Trading does."
+  },
+  {
+    "slug": "accc-full",
+    "title": "ACCC in Full - The Australian Competition and Consumer Commission",
+    "lead": "A detailed guide to the ACCC. Competition law, consumer law, market studies, supermarket scrutiny, mergers, scams, the News Media Bargaining Code, infrastructure regulation, and the practical action layer for consumers,…"
+  },
+  {
+    "slug": "acma",
+    "title": "ACMA - The Telecommunications and Media Regulator",
+    "lead": "A quick guide to the Australian Communications and Media Authority. Spectrum regulation, telco oversight, broadcasting standards, scam regulation, and how to make complaints."
+  },
+  {
+    "slug": "acsc-cyber-security",
+    "title": "ACSC and Australian Cyber Security Strategy in Full",
+    "lead": "A detailed guide to the Australian Cyber Security Centre (ACSC) - the federal cyber security agency. ReportCyber, ASD's Essential Eight, the 2023-2030 Cyber Security Strategy, the National Office of Cyber Security, REDSP…"
+  },
+  {
+    "slug": "actu-trade-unions",
+    "title": "ACTU and Trade Unions in Full",
+    "lead": "A detailed guide to the Australian Council of Trade Unions (ACTU) and the trade union movement in Australia."
+  },
+  {
+    "slug": "acupuncture-functional-medicine",
+    "title": "Acupuncture and Functional Medicine in Australia - What They Are, What the Evidence Says, How to Find Practitioners",
+    "lead": "Australian traditional Chinese medicine (acupuncture, Chinese herbal medicine), functional medicine, and integrative practitioners."
+  },
+  {
+    "slug": "adf-defence-force",
+    "title": "Australian Defence Force (ADF) and Department of Defence in Full",
+    "lead": "A detailed guide to the ADF and Department of Defence beyond AUKUS. Structure (Army, Navy, Air Force), recruitment, current operations, the 2023 Defence Strategic Review, Defence procurement, the Inspector-General of the…"
+  },
+  {
+    "slug": "adhd-australia",
+    "title": "ADHD in Australia — Diagnosis, Treatment, and Support",
+    "lead": "What ADHD actually is, what diagnosis looks like in Australia in 2026, what treatments are available, what's covered (and what isn't), and where the support sits."
+  },
+  {
+    "slug": "adoption",
+    "title": "Adoption in Australia - State Processes",
+    "lead": "A quick guide to adoption in Australia. State-based processes, types of adoption, the assessment journey, costs, and post-adoption support."
+  },
+  {
+    "slug": "aec-voting",
+    "title": "AEC, Voting, and Elections - The Basics",
+    "lead": "A quick guide to the Australian Electoral Commission, voting, enrolling, and referendums. Sibling to the political mechanics, constitution, and citizens companion documents."
+  },
+  {
+    "slug": "aemc",
+    "title": "AEMC in Full - Australian Energy Market Commission",
+    "lead": "A detailed guide to the AEMC - the rule-making body for Australian energy markets. The National Electricity Rules, National Gas Rules, the rule change process, the Reliability Standard, market reviews, the Power of Choic…"
+  },
+  {
+    "slug": "aemo",
+    "title": "AEMO in Full - Australian Energy Market Operator",
+    "lead": "A detailed guide to AEMO - the operator of Australia's National Electricity Market (NEM), the gas markets, and the WA SWIS market."
+  },
+  {
+    "slug": "aer",
+    "title": "AER in Full - Australian Energy Regulator",
+    "lead": "A detailed guide to the Australian Energy Regulator (AER) - the federal regulator for energy markets, network pricing, and energy retail."
+  },
+  {
+    "slug": "afca",
+    "title": "AFCA - Australian Financial Complaints Authority",
+    "lead": "A guide to AFCA, the free external dispute resolution scheme for banking, insurance, super, and other financial complaints. How to lodge a complaint, what AFCA covers, and how its binding decisions work."
+  },
+  {
+    "slug": "afp-federal-policing",
+    "title": "AFP and Federal Policing in Full",
+    "lead": "A detailed guide to the Australian Federal Police (AFP), Australia's federal law enforcement and protective service."
+  },
+  {
+    "slug": "aged-care",
+    "title": "Aged Care in Australia - The Sector, the Royal Commission, and the Path Through",
+    "lead": "A primary-source guide to how Australian aged care actually works in 2026. The Royal Commission findings, the AN-ACC funding model that replaced ACFI, the Star Ratings transparency system, the Support at Home program rep…"
+  },
+  {
+    "slug": "ahpra-full",
+    "title": "AHPRA in Full - Australian Health Practitioner Regulation Agency",
+    "lead": "A detailed guide to AHPRA and the National Registration and Accreditation Scheme (NRAS). Registration of 16 health professions, the National Boards, mandatory notifications, complaints process, accreditation of training…"
+  },
+  {
+    "slug": "ahpra",
+    "title": "AHPRA - The Health Practitioner Regulator",
+    "lead": "A quick guide to the Australian Health Practitioner Regulation Agency. Notifications, registration, professional standards, and how to make a complaint about a registered health practitioner."
+  },
+  {
+    "slug": "ahrc",
+    "title": "AHRC in Full - Australian Human Rights Commission",
+    "lead": "A detailed guide to the AHRC - Australia's federal human rights body. The Commissioners, the federal anti-discrimination legislation, complaint pathways, conciliation, the Children's Rights and Sex Discrimination Commiss…"
+  },
+  {
+    "slug": "ai-data-centres-environment",
+    "title": "AI, Data Centres, and the Environmental Cost",
+    "lead": "What the rapid build-out of AI infrastructure is doing to electricity grids, water supplies, and emissions targets — in Australia and globally."
+  },
+  {
+    "slug": "aihw",
+    "title": "AIHW in Full - Australian Institute of Health and Welfare",
+    "lead": "A detailed guide to AIHW - the federal statistical and research body for health and welfare data. The GEN Aged Care, Specialist Homelessness Services Collection (SHSC), National Hospital Morbidity Database, mental health…"
+  },
+  {
+    "slug": "amsa-maritime",
+    "title": "AMSA in Full - Australian Maritime Safety Authority",
+    "lead": "A detailed guide to AMSA - Australia's maritime safety regulator and Search and Rescue (SAR) authority."
+  },
+  {
+    "slug": "anao",
+    "title": "ANAO and Auditor-General in Full",
+    "lead": "A detailed guide to the Australian National Audit Office (ANAO) and the Auditor-General. Performance audits, financial audits, parliamentary accountability, the Joint Committee of Public Accounts and Audit (JCPAA), and h…"
+  },
+  {
+    "slug": "anti-slavery",
+    "title": "Modern Slavery and the Anti-Slavery Commissioner in Full",
+    "lead": "A detailed guide to Australia's anti-slavery framework. The Modern Slavery Act 2018, reporting obligations on large entities, the Anti-Slavery Commissioner (federal, from 2024), state-based commissioners, supply chain du…"
+  },
+  {
+    "slug": "apprenticeships",
+    "title": "Australian Apprenticeships and Traineeships",
+    "lead": "A quick guide to apprenticeships and traineeships in Australia. The system, getting started, payments and incentives, and where to get help. Sibling to the education, fair-work, centrelink, and des documents."
+  },
+  {
+    "slug": "apps-safe-food-products",
+    "title": "Apps for Checking What's Actually in Your Food and Products",
+    "lead": "A short reference to the mobile apps Australians use to scan barcodes and look up ingredients in food, cosmetics, and household products. What each app actually does, where its ratings come from, and the honest limits."
+  },
+  {
+    "slug": "apra",
+    "title": "APRA - The Australian Prudential Regulation Authority in Full",
+    "lead": "A detailed guide to APRA, Australia's prudential regulator for banks, insurers, and super funds. The Banking Act framework, capital requirements, BEAR/FAR, stress testing, the 2008 GFC legacy, the Hayne Royal Commission…"
+  },
+  {
+    "slug": "apvma-fsanz",
+    "title": "APVMA and FSANZ - Pesticides and Food Safety in Full",
+    "lead": "A detailed guide to APVMA (Australian Pesticides and Veterinary Medicines Authority) and FSANZ (Food Standards Australia New Zealand) - the federal regulators for agricultural chemicals, veterinary medicines, and food sa…"
+  },
+  {
+    "slug": "arpansa",
+    "title": "ARPANSA - Radiation Safety, 5G, X-rays, EMF",
+    "lead": "A quick guide to ARPANSA (the Australian Radiation Protection and Nuclear Safety Agency). What it does, the science vs the concerns about EMF and 5G, X-ray and CT safety, and where to read primary sources."
+  },
+  {
+    "slug": "art-navigator",
+    "title": "Administrative Review Tribunal - The Federal Tribunal That Hears Almost Everything",
+    "lead": "A quick guide to the Administrative Review Tribunal (ART), which replaced the AAT in October 2024. Where it sits in the legal system, what it hears, how to apply, costs, and self-representation."
+  },
+  {
+    "slug": "artificial-food-colours",
+    "title": "Artificial Food Colours — What's in the Food, What's Banned Where, What the Evidence Shows",
+    "lead": "The synthetic dyes that turn lollies, drinks, snacks, and packaged foods bright colours — what they are, which ones are restricted in some countries but allowed in others, what the evidence shows about children's behavio…"
+  },
+  {
+    "slug": "artificial-intelligence",
+    "title": "Artificial Intelligence — What It Actually Is, How It Works, What It Means for Australia",
+    "lead": "A plain-language navigator for the technology that has reshaped public conversation since late 2022. Not hype, not panic — what these systems are, what they can and cannot do, where they are heading, and what Australian…"
+  },
+  {
+    "slug": "asic-search",
+    "title": "ASIC Company Search - How to Look Up a Business",
+    "lead": "A quick guide to using ASIC's public registers to look up companies, directors, and business names. Useful when checking who you're dealing with, due diligence, or before signing a contract."
+  },
+  {
+    "slug": "asic",
+    "title": "ASIC - The Australian Securities and Investments Commission in Full",
+    "lead": "A detailed guide to ASIC, Australia's corporate, markets, and financial services regulator. The Corporations Act framework, director duties, registries, licensing, enforcement, the Banking Royal Commission legacy, and th…"
+  },
+  {
+    "slug": "asio-security-intelligence",
+    "title": "ASIO and Australian Security Intelligence in Full",
+    "lead": "A detailed guide to ASIO, the Australian Security Intelligence Organisation, and the broader Australian Intelligence Community."
+  },
+  {
+    "slug": "ato",
+    "title": "ATO - The Australian Taxation Office in Full",
+    "lead": "A detailed guide to the Australian Taxation Office, beyond the individual tax return. Identifiers and registrations (TFN, ABN, GST, BAS), audits, disputes, debt management, penalties, the Taxation Ombudsman (formerly Ins…"
+  },
+  {
+    "slug": "austlii-guide",
+    "title": "How to Use AustLII - Free Australian Law for Citizens",
+    "lead": "A practical guide to finding cases, legislation, and legal commentary using AustLII, the free public access legal research platform."
+  },
+  {
+    "slug": "austrac-full",
+    "title": "AUSTRAC in Full - Australian Transaction Reports and Analysis Centre",
+    "lead": "A detailed guide to AUSTRAC - Australia's financial intelligence and AML/CTF regulator. The reporting framework, the Westpac and CBA scandals, the Tranche 2 reform debate, the Financial Action Task Force (FATF) framework…"
+  },
+  {
+    "slug": "austrac",
+    "title": "AUSTRAC and Anti-Money Laundering Reporting",
+    "lead": "A quick guide to AUSTRAC (the Australian Transaction Reports and Analysis Centre), the Anti-Money Laundering and Counter-Terrorism Financing regime, what gets reported, and what it means for individuals."
+  },
+  {
+    "slug": "australia-post",
+    "title": "Australia Post in Full",
+    "lead": "A detailed guide to Australia Post - the federal government-owned postal service. The Community Service Obligations, declining mail and growing parcels, the 2023 reform debate, identity verification services, the license…"
+  },
+  {
+    "slug": "australian-history-navigator",
+    "title": "Australian History — A Civilian's Map of the Major Events",
+    "lead": "A chronological and thematic navigator to Australian history — pre-contact, colonisation, federation, war and post-war, the present. Where to read primary sources and the key historiography."
+  },
+  {
+    "slug": "australian-honours",
+    "title": "Australian Honours System",
+    "lead": "A quick guide to the Australian Honours System - the Order of Australia (OAM, AM, AC), Australian Bravery Decorations, and other awards. How nominations work, the process, and how to look up recipients."
+  },
+  {
+    "slug": "australian-public-service",
+    "title": "Australian Public Service - How the APS Actually Works",
+    "lead": "A detailed guide to the Australian Public Service (APS), the federal bureaucracy that delivers most policy and services to Australians."
+  },
+  {
+    "slug": "autism-australia",
+    "title": "Autism in Australia — Diagnosis, NDIS, and Support",
+    "lead": "What autism actually is in 2026, how diagnosis works in Australia, what NDIS access looks like, the supports available across life stages, and how to find decent information without falling for cures, fads, or harmful 'i…"
+  },
+  {
+    "slug": "banking",
+    "title": "Australian Banking - The People's Bank That Wasn't, the Four Pillars, and the Royal Commission",
+    "lead": "A primary-source guide to how Australian banking actually works, where it came from, why \"the Commonwealth Bank used to be ours\" is a true statement that needs unpacking, and what the Banking Royal Commission found."
+  },
+  {
+    "slug": "bankruptcy",
+    "title": "Bankruptcy and Personal Insolvency (AFSA)",
+    "lead": "A quick guide to bankruptcy and personal insolvency in Australia. What bankruptcy is, alternatives, the process, consequences, and discharge. Sibling to the mortgages-credit, accc-consumer, and centrelink documents."
+  },
+  {
+    "slug": "basic-first-aid",
+    "title": "Basic First Aid — What Every Australian Adult Should Know",
+    "lead": "The ten or fifteen practical things you should know to keep someone alive until paramedics arrive. Not a substitute for a real first aid course (which everyone should do, and which is much cheaper than people think)."
+  },
+  {
+    "slug": "before-you-die",
+    "title": "Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia",
+    "lead": "A practical, plain-language guide to what happens to your money, your data, and your surveillance footprint after you die - and what you can do now so your family is not left dealing with avoidable mess."
+  },
+  {
+    "slug": "big-words-plain-english",
+    "title": "Big Words in Plain English - A Glossary for Reading Australian Government, Legal, Medical, and Financial Documents",
+    "lead": "The jargon Australians run into when they interact with government agencies, courts, banks, and health systems, in plain language. Sibling to the [easy-english-layer](easy.html), [critical-thinking](doc."
+  },
+  {
+    "slug": "birth-death-registration",
+    "title": "Birth and Death Registration - State BDM Process",
+    "lead": "A quick guide to registering births and deaths in Australia. Each state has its own Births, Deaths and Marriages (BDM) registry."
+  },
+  {
+    "slug": "body-literacy",
+    "title": "Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters",
+    "lead": "A practical guide to understanding your own body, the food you eat, the supplements and herbs available in Australia, and the soil-to-plate continuum that determines how nutrient-dense any of it actually is."
+  },
+  {
+    "slug": "border-force",
+    "title": "Australian Border Force in Full",
+    "lead": "A detailed guide to the Australian Border Force (ABF) - the federal border control and customs body. Powers, the smuggling investigation framework, Operation Sovereign Borders, immigration detention, the Maritime Border…"
+  },
+  {
+    "slug": "bpa-bisphenols",
+    "title": "BPA and the Bisphenol Family — Receipts, Can Linings, and the Regrettable Substitution Problem",
+    "lead": "A plain-language guide to Bisphenol A (BPA) and its substitutes (BPS, BPF, BPAP, others): what they are, where they appear in everyday Australian life (thermal paper receipts, food and drink can linings, polycarbonate pl…"
+  },
+  {
+    "slug": "breast-implant-illness",
+    "title": "Breast Implant Illness (BII) and Implant-Associated Cancers in Australia: Recognition, Explant, Recovery, and Support",
+    "lead": "For years, women who became sick after breast implants said so, with crushing fatigue, brain fog, joint pain, rashes, and autoimmune-like flares, and were often told it was in their heads. Some doctors listened."
+  },
+  {
+    "slug": "budgeting-basics",
+    "title": "Budgeting Basics — Knowing Where Your Money Goes",
+    "lead": "A practical guide to setting up a household budget, tracking spending, finding the leaks, and building a buffer."
+  },
+  {
+    "slug": "bullying",
+    "title": "Bullying — Workplace, School, Online, Neighbour. What It Is, What It Isn't, and What Actually Works",
+    "lead": "A plain-language guide to bullying across the contexts where it happens: workplace (Fair Work Commission anti-bullying jurisdiction, Respect at Work positive duty, psychosocial hazards), schools (state Department complai…"
+  },
+  {
+    "slug": "bureau-of-meteorology",
+    "title": "Bureau of Meteorology (BoM) in Full",
+    "lead": "A detailed guide to the Australian Bureau of Meteorology - the federal agency for weather, climate, water, and ocean services."
+  },
+  {
+    "slug": "burnout",
+    "title": "Burnout — What It Is, What It Isn't, and What Actually Helps",
+    "lead": "A plain-language guide to burnout: the research-backed signs, the difference between burnout and depression, how it shows up in Australian workplaces, what works in the short and medium term, and the rights and supports…"
+  },
+  {
+    "slug": "buy-nothing-groups",
+    "title": "Buy Nothing Groups — How to Find One, Join One, or Start One",
+    "lead": "Buy Nothing is a gift-economy movement. People in a small geographic area give things they don't need to neighbours who do — for free, no strings, no money."
+  },
+  {
+    "slug": "cancer-patient-navigator",
+    "title": "Cancer in Australia — Patient Navigator",
+    "lead": "A plain-language map of what happens after a cancer diagnosis. The Australian cancer care system, public vs private, what costs are real, what supports exist, where to get a second opinion, and what the data actually sho…"
+  },
+  {
+    "slug": "cancer-research-funding",
+    "title": "Cancer Research Funding in Australia - Where the Money Goes and Where It Does Not",
+    "lead": "A primary-source guide to how cancer research is funded in Australia, what it has and has not achieved, and why the answer to \"has it got us anywhere\" depends entirely on which cancer you mean."
+  },
+  {
+    "slug": "capitalism-communism-fascism",
+    "title": "Capitalism, Communism, Fascism - Plain English",
+    "lead": "Three words used constantly in Australian politics. Often as slurs, often without anyone defining what they mean."
+  },
+  {
+    "slug": "carer-payment",
+    "title": "Carer Payment and Carer Allowance - The Payments Most Carers Are Missing",
+    "lead": "A practical guide to Carer Payment and Carer Allowance - the difference between them, who qualifies, the 25-hour rule, the application process, what changes when circumstances change, and the appeal pathway."
+  },
+  {
+    "slug": "casa-aviation-safety",
+    "title": "CASA and Aviation Safety in Full",
+    "lead": "A detailed guide to the Civil Aviation Safety Authority (CASA), Australia's aviation safety regulator."
+  },
+  {
+    "slug": "cash-and-payment-privacy",
+    "title": "Cash and Payment Privacy in Australia",
+    "lead": "A practical guide to using cash, understanding what your bank knows, and navigating the financial surveillance built into every digital transaction."
+  },
+  {
+    "slug": "centrelink-crn",
+    "title": "Centrelink CRN - Customer Reference Number",
+    "lead": "A quick guide to the Centrelink Customer Reference Number (CRN). How to get one, what it does, what to do if you've lost it, and how it works with linked services."
+  },
+  {
+    "slug": "centrelink",
+    "title": "Centrelink and Services Australia - Navigation Guide",
+    "lead": "A practical guide to Centrelink payments, claim mistakes that delay payments, mutual obligations, social workers, and the appeals process."
+  },
+  {
+    "slug": "child-support",
+    "title": "Child Support in Australia - Assessments, Objections, and the Change of Assessment Process",
+    "lead": "A practical guide to how Child Support is calculated, what to do when the formula misses your situation, the Change of Assessment process, objections, and court departure orders."
+  },
+  {
+    "slug": "childcare-sector",
+    "title": "Childcare Sector in Full",
+    "lead": "A detailed guide to the Australian childcare sector. Long day care, family day care, outside school hours care, preschool/kindergarten, the National Quality Framework, ACECQA regulator, Child Care Subsidy reform, the 202…"
+  },
+  {
+    "slug": "childcare-subsidy",
+    "title": "Child Care Subsidy - The Federal Payment That Pays Childcare",
+    "lead": "A quick guide to the Child Care Subsidy (CCS), the federal payment that reduces childcare fees for eligible families. Sibling to the Centrelink, education, family law, and citizens companion documents."
+  },
+  {
+    "slug": "chronic-diseases",
+    "title": "Chronic Diseases in Australia — A Patient's Navigator",
+    "lead": "A thorough guide to living with chronic illness in Australia. The most common chronic conditions, the diagnostic odyssey for poorly-understood ones, Medicare Chronic Disease Management plans, NDIS pathways, work and insu…"
+  },
+  {
+    "slug": "chronic-pain-fibro",
+    "title": "Chronic Pain, Fibromyalgia and Nerve Pain in Australia",
+    "lead": "Persistent pain is one of the most common and least understood health problems in the country, and one of the most disbelieved."
+  },
+  {
+    "slug": "citizens-companion",
+    "title": "The Citizen's Companion - Acting on Your Rights in Australia",
+    "lead": "A practical guide to rights, requests, complaints, and oversight access. Sibling to the data centres, surveillance cameras, identity, energy grid telemetry, workplace surveillance, legal framework, and net zero source ma…"
+  },
+  {
+    "slug": "civil-lawsuits",
+    "title": "Civil Lawsuits and Disputes — When to Sue, When to Settle, When to Walk Away",
+    "lead": "Australian civil legal disputes — small claims, debt recovery, neighbour disputes, contract issues, personal injury, defamation, consumer claims."
+  },
+  {
+    "slug": "civilian-rights",
+    "title": "Your Rights as an Australian — A Civilian's Guide",
+    "lead": "A plain-language map of what the law actually says you can do, refuse, and demand. Sibling to the constitution, courts-and-tribunals, ahrc, oaic, legal-aid-clc, ombudsmen-navigator, and discrimination-law documents in th…"
+  },
+  {
+    "slug": "clearing-digital-history",
+    "title": "Clearing Your Digital History — Phones, Computers, Accounts",
+    "lead": "What to clear, where it actually lives, and what 'clearing' does and doesn't do. Practical step-by-step for iPhone, Android, Windows, macOS, and the big online accounts (Google, Apple, Microsoft, Facebook, banking, brows…"
+  },
+  {
+    "slug": "climate-change-authority",
+    "title": "Climate Change Authority in Full",
+    "lead": "A detailed guide to the Climate Change Authority (CCA) - Australia's federal climate advisory body. Function, the Climate Change Act 2022, target advice, the Safeguard Mechanism, the 2024 sectoral plans, the abolition-th…"
+  },
+  {
+    "slug": "climate-policy",
+    "title": "Australian Climate Policy and the EPBC Act - Targets, Schemes, and Environmental Law",
+    "lead": "A practical guide to Australian climate and environmental policy. The Climate Change Act 2022, emissions reduction targets, the Safeguard Mechanism, ACCU scheme, EPBC Act protections, federal-state divisions, Indigenous…"
+  },
+  {
+    "slug": "closing-the-gap",
+    "title": "Closing the Gap — The National Agreement, Targets, and Where Progress Stands",
+    "lead": "The national framework for addressing the substantial disparities between Aboriginal and Torres Strait Islander people and other Australians."
+  },
+  {
+    "slug": "clothing-chemistry",
+    "title": "Clothing Chemistry — Formaldehyde, PFAS, Dyes, Flame Retardants, and What Your Skin Touches All Day",
+    "lead": "A plain-language guide to the chemistry in clothing: formaldehyde-based wrinkle resistance, PFAS in waterproof and stain-resistant treatments, azo dyes, antimicrobial silver and triclosan, flame retardants, heavy metals…"
+  },
+  {
+    "slug": "coding-tech-pathways",
+    "title": "Coding and Tech Skills Pathways in Australia — Free to Career-Ready",
+    "lead": "Free and low-cost ways to build coding, cybersecurity, data, and IT skills in Australia. From kids' first programming through to mid-career changers."
+  },
+  {
+    "slug": "community-action",
+    "title": "Community and Collective Action - Doing It Together",
+    "lead": "A practical guide to organising, pooling resources, and building durable infrastructure for surveillance accountability and privacy advocacy."
+  },
+  {
+    "slug": "community-gardens",
+    "title": "Community Gardens — How to Find One, Join One, or Start One",
+    "lead": "A community garden is a shared piece of land — often on council, school, church, or private land — where local people grow food and plants together."
+  },
+  {
+    "slug": "concession-cards",
+    "title": "Centrelink Concession Cards - PCC, HCC, LIHCC, CSHC",
+    "lead": "A quick guide to the major Centrelink concession cards. Pensioner Concession Card, Health Care Card, Low Income Health Care Card, and Commonwealth Seniors Health Card."
+  },
+  {
+    "slug": "confirmation-bias",
+    "title": "Confirmation Bias — Why You See What You Expect",
+    "lead": "The single most documented cognitive bias in human reasoning: we notice, remember, and weight evidence that confirms what we already believe, and we filter, forget, or dismiss evidence that challenges it."
+  },
+  {
+    "slug": "constitution",
+    "title": "The Australian Constitution - What It Says, What It Doesn't, How It Constrains Power",
+    "lead": "A practical guide to the Australian Constitution. The text and what it does, separation of powers, the Crown and Governor-General, the High Court's role, referendums, implied rights, what the Constitution does NOT contai…"
+  },
+  {
+    "slug": "consumer-rights",
+    "title": "Consumer Rights in Australia - Australian Consumer Law and Right to Repair",
+    "lead": "A practical guide to the Australian Consumer Law (ACL), digital rights, right to repair, and the consumer guarantees that apply to almost everything you buy."
+  },
+  {
+    "slug": "coroners-court",
+    "title": "Coroner's Court - Investigating Deaths",
+    "lead": "A quick guide to the Coroner's Court. What coroners do, what gets investigated, the inquest process, and your rights as a family member. Sibling to the courts-and-tribunals, legal-aid, and police-complaints documents."
+  },
+  {
+    "slug": "corporate-tax-transparency",
+    "title": "No Tax for Some - Who Pays Zero Australian Corporate Tax and Why",
+    "lead": "A primary-source guide to the ATO Corporate Tax Transparency dataset, the documented pattern of large Australian companies paying zero corporate income tax in specific years, the legitimate-versus-aggressive distinction,…"
+  },
+  {
+    "slug": "cosmetics-chemistry",
+    "title": "Cosmetics + Personal Care Chemistry — The ~11 vs ~1,400 Banned Ingredient Gap",
+    "lead": "A plain-language guide to the chemistry in cosmetics, skincare, haircare, deodorant, sunscreen, and nail products: parabens, phthalates in fragrance, PEG / 1,4-dioxane, ethanolamines, aluminium chlorohydrate, talc (and t…"
+  },
+  {
+    "slug": "courts-and-tribunals",
+    "title": "Australian Courts and Tribunals - Where to Go for What",
+    "lead": "A practical guide to the Australian court hierarchy, the difference between courts and tribunals, what each level does, how appeals work, the state civil tribunals (NCAT, VCAT, QCAT, etc), self-representation, court fees…"
+  },
+  {
+    "slug": "covid-australia-timeline",
+    "title": "COVID-19 in Australia - A Sourced Timeline",
+    "lead": "A primary-source timeline of the Australian COVID-19 pandemic response from January 2020 through to the formal end of the national public health emergency and the COVID-19 Response Inquiry."
+  },
+  {
+    "slug": "creative-industries",
+    "title": "Creative Industries in Australia — Funding, Rights, Pathways",
+    "lead": "The Australian creative sector: where funding lives, what rights creators have, what pathways exist for arts and entertainment careers."
+  },
+  {
+    "slug": "critical-thinking",
+    "title": "Critical Thinking — How to Read Claims, Evidence, and Sources",
+    "lead": "A navigator for the skills nobody is formally taught in Australian schools: how to evaluate a claim, weigh evidence, notice manipulation, and update your beliefs without becoming cynical."
+  },
+  {
+    "slug": "cryptocurrency",
+    "title": "Cryptocurrency — What It Is, How It's Regulated, and Where the Scams Live",
+    "lead": "What Bitcoin, Ethereum, and the broader crypto market actually are; how Australian regulators (ASIC, AUSTRAC, ATO) treat them; and the scam patterns that have cost Australians hundreds of millions of dollars per year."
+  },
+  {
+    "slug": "csiro-research",
+    "title": "CSIRO and Federal Research System in Full",
+    "lead": "A detailed guide to CSIRO, the Australian Research Council (ARC), the National Health and Medical Research Council (NHMRC), Cooperative Research Centres (CRCs), Universities Australia's role, and the architecture of Aust…"
+  },
+  {
+    "slug": "cultural-institutions",
+    "title": "Australian Cultural Institutions in Full",
+    "lead": "A detailed guide to Australia's federal cultural institutions - National Library of Australia (NLA), National Gallery of Australia (NGA), National Museum of Australia (NMA), Australian War Memorial (AWM), National Film a…"
+  },
+  {
+    "slug": "cyber-security",
+    "title": "Cyber Security Basics for Australians",
+    "lead": "A practical guide to protecting yourself from cyber attacks, grounded in Australian government guidance."
+  },
+  {
+    "slug": "data-centres",
+    "title": "Data Centres",
+    "lead": ""
+  },
+  {
+    "slug": "defence-aukus",
+    "title": "Defence, AUKUS, and the National Security Apparatus",
+    "lead": "A practical guide to the Australian Defence Force, the AUKUS submarine deal, Five Eyes intelligence alliance, ASIO/ASIS/ASD, defence budget and procurement, foreign interference laws, war powers, and oversight."
+  },
+  {
+    "slug": "dental-health",
+    "title": "Dental Health in Australia: Why It Is Hard, What Help Exists",
+    "lead": "For as long as Medicare has existed, Australians have said the same thing about the dentist: they cannot afford it, so they go only when it is agony. That was never hidden."
+  },
+  {
+    "slug": "department-of-health",
+    "title": "Department of Health and Aged Care in Full",
+    "lead": "A detailed guide to the federal Department of Health and Aged Care. The Australian health system architecture, Medicare and PBS administration, the Pharmaceutical Benefits Advisory Committee (PBAC), the Medical Services…"
+  },
+  {
+    "slug": "des",
+    "title": "Disability Employment Services (DES) - The Parallel Pathway",
+    "lead": "A quick guide to Disability Employment Services. Specialist employment support for people with disability or chronic illness. Sibling to the DSP, NDIS, fair-work, and centrelink documents."
+  },
+  {
+    "slug": "designs-ip",
+    "title": "Designs - IP Australia",
+    "lead": "A quick guide to design registration in Australia. What designs protect, how to apply, costs, and where it fits in the IP picture. Sibling to the patents, trade-marks, and abn-business documents."
+  },
+  {
+    "slug": "dfat",
+    "title": "DFAT - Department of Foreign Affairs and Trade in Full",
+    "lead": "A detailed guide to the Department of Foreign Affairs and Trade. Embassies and consulates, the Smartraveller service, free trade agreements, the Australian Aid programme, AUKUS, sanctions, ATSE technical cooperation, and…"
+  },
+  {
+    "slug": "discrimination-law",
+    "title": "Discrimination Law - Federal and State Protections, Complaints Pathways",
+    "lead": "A practical guide to Australian anti-discrimination law. The four federal Acts, the AHRC complaints pathway, state equal opportunity bodies, protected attributes, employment vs services vs accommodation contexts, concili…"
+  },
+  {
+    "slug": "dismissal-1975",
+    "title": "The Dismissal of 1975 — Reserve Powers, Whitlam, Kerr",
+    "lead": "What happened on 11 November 1975, what powers were used, what the documented record shows about who knew what, and what it means for constitutional practice today."
+  },
+  {
+    "slug": "dispute-processes",
+    "title": "Dispute Processes - AFCA, ASIC, APRA, and the Complaint Pathway",
+    "lead": "A practical, plain-language guide to formal dispute resolution in Australian finance and superannuation. How to complain, where, in what order, and what to expect at each step."
+  },
+  {
+    "slug": "driver-licence",
+    "title": "Driver Licence - State-by-State Basics",
+    "lead": "A quick guide to driver licences in Australia. Application, renewals, demerit points, suspensions, and the differences between states. Sibling to the identity, passport, and citizens companion documents."
+  },
+  {
+    "slug": "dsp",
+    "title": "Disability Support Pension - The Pension That Is Hardest to Get",
+    "lead": "A practical guide to the Disability Support Pension - who qualifies, the medical and non-medical tests, the Impairment Tables, Program of Support, common rejection reasons, the application process, and the appeal pathway…"
+  },
+  {
+    "slug": "editorial-position",
+    "title": "Why we don't list certain companies — our editorial position",
+    "lead": "A public statement of what gets excluded from the Roots Grow in the Dark business directory, and why. We separate two kinds of exclusion: hard rules based on documented public-record findings, and editorial positions we…"
+  },
+  {
+    "slug": "education",
+    "title": "The Australian Education System - Schools, TAFE, Universities, Childcare",
+    "lead": "A practical guide to Australian education from early childhood through tertiary. School systems (public/private/Catholic), how funding works (Gonski/SRS), NAPLAN, HSC/VCE/equivalents, TAFE/VET, university entry, HECS-HEL…"
+  },
+  {
+    "slug": "electricity-gentailers",
+    "title": "Electricity, the Big Three Gentailers, and the East Coast Market",
+    "lead": "A primary-source guide to how Australian electricity retail works, who the big three gentailers are, what vertical integration means in practice, and how the bill you receive each quarter is structured."
+  },
+  {
+    "slug": "emergency-preparedness",
+    "title": "Emergency Preparedness in Australia - Bushfire, Flood, Cyclone, Heat, and Blackout",
+    "lead": "A practical guide to preparing for, responding to, and recovering from the natural disasters that shape Australian life."
+  },
+  {
+    "slug": "emf-5g-wireless",
+    "title": "EMFs, 5G, and Wireless Radiation — Claims, Evidence, Uncertainty",
+    "lead": "Electromagnetic fields (EMFs) — including the radio waves from mobile networks, Wi-Fi, and power lines — are one of the most-asked-about and most-polarised topics in everyday science."
+  },
+  {
+    "slug": "endocrine-disruptors",
+    "title": "Endocrine Disruptors — What They Are, How They Work, and Why Australian Regulation Lags",
+    "lead": "A plain-language guide to endocrine disrupting chemicals (EDCs): what they actually do to the body's hormone system, the categories that matter, the science behind non-monotonic dose response and critical windows, the ga…"
+  },
+  {
+    "slug": "endometriosis-pcos",
+    "title": "Endometriosis, Adenomyosis and PCOS in Australia: The Under-Diagnosed Layer",
+    "lead": "For generations, girls and women said their periods were not normal, that the pain doubled them over, ruled their lives, and stole their fertility, and they were told it was just bad periods, or a low pain threshold, or…"
+  },
+  {
+    "slug": "energy-grid-telemetry",
+    "title": "Energy Grid Telemetry and Household Data Flows in Australia",
+    "lead": "A source-mapped reference on smart meter data, distributor and retailer data splits, market access rules, and what energy telemetry reveals about household life patterns."
+  },
+  {
+    "slug": "environment-umbrella",
+    "title": "The Australian Environment — Who Manages, Who Regulates, Where to Find Information",
+    "lead": "The umbrella navigator for Australian environmental laws, agencies, and citizen action pathways. Sibling to climate-policy, walking-tracks, pesticides-umbrella, csiro-research documents."
+  },
+  {
+    "slug": "equal-pay",
+    "title": "Equal Pay, the Gender Pay Gap and WGEA — Where Australia Sits",
+    "lead": "What \\\\\"equal pay\\\\\" means in Australia, what the gender pay gap actually measures, what WGEA reports, what rights you have if you think you're being paid less, and what's changed under the 2022–2024 reforms."
+  },
+  {
+    "slug": "esafety",
+    "title": "eSafety Commissioner in Full",
+    "lead": "A detailed guide to the eSafety Commissioner - Australia's world-first federal online safety regulator."
+  },
+  {
+    "slug": "fair-work",
+    "title": "Fair Work - Awards, Enterprise Agreements, Unfair Dismissal, and Workplace Rights",
+    "lead": "A practical guide to Australian workplace law. The Fair Work system, awards vs enterprise agreements, how to find your agreement, minimum pay and conditions, unfair dismissal, general protections, the Fair Work Ombudsman…"
+  },
+  {
+    "slug": "family-law",
+    "title": "Family Law - Separation, Divorce, Parenting Orders, Property",
+    "lead": "A practical guide to the Australian family law system. Separation and divorce, parenting orders and best interests of the child, property settlement, the Federal Circuit and Family Court (FCFCOA), mediation through Famil…"
+  },
+  {
+    "slug": "family-trusts",
+    "title": "Family Trusts in Australia — How They Actually Work",
+    "lead": "A plain-language guide to what a family trust is, what it does, why so many wealthier Australians have one, when it's worth setting one up, and when it really isn't."
+  },
+  {
+    "slug": "federal-cabinet",
+    "title": "Federal Cabinet and the Executive in Full",
+    "lead": "A detailed guide to the federal Cabinet, the Executive, the Prime Minister's role, Ministerial responsibility, Cabinet committees, the Department of Prime Minister and Cabinet (PM&C), the Cabinet Office, and the conventi…"
+  },
+  {
+    "slug": "federal-courts",
+    "title": "Federal Courts in Full - High Court, Federal Court, FCFCOA",
+    "lead": "A detailed guide to the federal court system in Australia. The High Court, Federal Court, Federal Circuit and Family Court of Australia (FCFCOA), the Administrative Review Tribunal (ART, replaced AAT in 2024), constituti…"
+  },
+  {
+    "slug": "federal-funding-agreements",
+    "title": "Federal Funding Agreements and National Agreements in Full",
+    "lead": "A detailed guide to Australia's federal funding architecture - how federal money flows to states for hospitals, schools, infrastructure, and services."
+  },
+  {
+    "slug": "fertility-postnatal",
+    "title": "Fertility, Pregnancy, Loss, and the Postnatal Year — What's Going On and What Helps",
+    "lead": "A plain-language guide to fertility, conception, pregnancy, pregnancy loss, birth, and the first postnatal year."
+  },
+  {
+    "slug": "financial-counselling",
+    "title": "Personal Finance and Financial Counselling — Free Help When You're Behind",
+    "lead": "When money is the thing that keeps you awake. Plain-language guide to free financial counselling, hardship rights, debt-collection law, bankruptcy basics, credit-file repair, and the most common Australian help that cost…"
+  },
+  {
+    "slug": "firb",
+    "title": "Foreign Investment Review Board (FIRB)",
+    "lead": "A quick guide to FIRB - the Foreign Investment Review Board. Who needs approval, what the rules are, and how to apply. Sibling to the mortgages-credit, abn-business, and constitution documents."
+  },
+  {
+    "slug": "first-guardian-shield",
+    "title": "First Guardian and Shield - The $1 Billion Superannuation Fraud",
+    "lead": "A primary-source guide to one of the largest financial scandals in Australian history, with a survey of other major superannuation failures."
+  },
+  {
+    "slug": "fitness-australia",
+    "title": "Fitness in Australia - Cheap and Free Ways to Stay Strong",
+    "lead": "Movement is medicine. This is the practical guide to staying fit in Australia without paying a fortune to a gym. Sibling to the [walking-tracks-australia](doc.html?d=walking-tracks), [body-literacy](doc."
+  },
+  {
+    "slug": "fluoridation-policy",
+    "title": "Fluoridation in Australia — Public Health Policy, Coverage, and the Scientific Debate",
+    "lead": "How Australia fluoridates drinking water, the evidence base, the recent contested studies, and what your options are if you'd prefer to avoid fluoride."
+  },
+  {
+    "slug": "foi-requests",
+    "title": "Freedom of Information — Requesting Government Documents in Australia",
+    "lead": "How to use FOI laws to access government documents (federal, state, and territory) — what you can request, the costs, the timelines, and what to do when an agency refuses."
+  },
+  {
+    "slug": "follow-the-money-au",
+    "title": "Follow the Money - Unemployment, Underemployment, and Who Benefits in Australia",
+    "lead": "The Australian labour market has doubled its rate of underemployment while headline unemployment has stayed low, wages have stagnated, and profits have grown."
+  },
+  {
+    "slug": "food-growing",
+    "title": "Growing Food in Australia - The Low-Data Alternative",
+    "lead": "A practical guide to growing fruit, vegetables, and herbs at home in Australia. Sibling to the surveillance, identity, energy grid, workplace, legal framework, citizens companion, net zero, community action, cyber securi…"
+  },
+  {
+    "slug": "food-system",
+    "title": "The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley",
+    "lead": "A practical guide to navigating the Australian supermarket and food supply chain. Sibling to the body literacy, food growing, mutual aid, citizens companion, and community action documents in this folder."
+  },
+  {
+    "slug": "foundations",
+    "title": "Foundations - Sleep, Movement, Sun, Breath, and Connection in Australia",
+    "lead": "A practical guide to the underlying foundations of health that compound with everything else in this folder."
+  },
+  {
+    "slug": "free-websites-digital-tools",
+    "title": "Free Websites and Digital Tools for Australians",
+    "lead": "A curated list of useful, free Australian-relevant online tools — government, charity, and well-vetted private — that solve real problems for people on a tight budget."
+  },
+  {
+    "slug": "frontier-wars",
+    "title": "The Frontier Wars — Contested History of the Australian Colonial Period",
+    "lead": "What is meant by 'the Frontier Wars,' what the historical record actually shows, the major academic accounts and the methodological debate, and how Australian institutions are now reckoning with it."
+  },
+  {
+    "slug": "ftb-detail",
+    "title": "Family Tax Benefit - The Detail",
+    "lead": "A quick guide focused specifically on Family Tax Benefit (FTB) Parts A and B. Eligibility, income thresholds, the maintenance income test, lump sums, common confusion."
+  },
+  {
+    "slug": "fwc",
+    "title": "Fair Work Commission in Full",
+    "lead": "A detailed guide to the Fair Work Commission - Australia's federal industrial relations tribunal. Awards, enterprise agreements, unfair dismissal, general protections, sexual harassment jurisdiction (since 2023), the 202…"
+  },
+  {
+    "slug": "gambling-regulation",
+    "title": "Gambling Regulation and Harm in Full",
+    "lead": "A detailed guide to Australian gambling - the world's most gambling-intensive country per capita. State-based regulation, the pokies/EGM industry, online wagering, the 2023 Murphy Review, BetStop self-exclusion, gambling…"
+  },
+  {
+    "slug": "gas-industries",
+    "title": "Australian Gas Industries - East Coast, West Coast, and the Domestic Reservation Story",
+    "lead": "A primary-source guide to how Australian gas works: where it comes from, why WA has a domestic gas reservation policy and the east coast does not, what the 2014 LNG export pivot did to household gas prices, and what the…"
+  },
+  {
+    "slug": "geoengineering-contrails",
+    "title": "Geoengineering, Weather Modification, and Contrails - What Is Documented, What Is Proposed, What Is Contested",
+    "lead": "The atmospheric and climate programs that have actually been documented and acknowledged, the ones proposed but not yet operating at scale, and the specific claims made in \"chemtrails\" discourse that are not supported by…"
+  },
+  {
+    "slug": "giving-birth",
+    "title": "Giving Birth in Australia — Your Choices, Your Rights, Your Costs",
+    "lead": "What the maternity system actually offers, how to choose between models of care, what costs are real, and the rights that survive whatever the institution says."
+  },
+  {
+    "slug": "glyphosate-apvma-iarc",
+    "title": "Glyphosate — Why Regulators Disagree, What the Evidence Actually Says",
+    "lead": "A careful look at why the World Health Organization's IARC classified glyphosate as 'probably carcinogenic' while Australia, US, EU, and Canadian agencies maintain registration."
+  },
+  {
+    "slug": "grief",
+    "title": "Grief — What It Is, What It Isn't, and How to Walk Through It",
+    "lead": "A plain-language guide to grief: the research-backed models, what the body and brain do, the different shapes of loss (sudden, expected, ambiguous, perinatal, suicide bereavement, pet, divorce), when grief becomes compli…"
+  },
+  {
+    "slug": "grocery-cheat-sheet",
+    "title": "Grocery Shopping Cheat Sheet - Australia",
+    "lead": "A printable, save-to-phone, fit-on-the-fridge reference for navigating the Australian supermarket. Companion to [food-system](doc."
+  },
+  {
+    "slug": "growing-vegetables-properly",
+    "title": "Growing Your Own Vegetables Properly — Australian Climate Zones, What Works",
+    "lead": "A practical guide to home food growing in Australia. Climate zones, soil, water, the rhythm of the planting calendar, and the realistic time vs. yield trade-off. Companion to the [food-growing](doc."
+  },
+  {
+    "slug": "gut-health",
+    "title": "Gut Health and the Microbiome — Evidence vs Marketing",
+    "lead": "What the gut actually does, what the microbiome actually is, what the evidence supports about food and gut health, and what is being sold based on speculation rather than science."
+  },
+  {
+    "slug": "hansard",
+    "title": "Hansard - Parliamentary Records",
+    "lead": "A quick guide to Hansard, the official record of debates in the Australian Parliament. What it covers, how to search it, and why it matters. Sibling to the constitution, ombudsmen, and citizens-companion documents."
+  },
+  {
+    "slug": "hecs-help",
+    "title": "HECS-HELP and the HELP Loan System",
+    "lead": "A practical guide to how HECS-HELP works, the other HELP loan types (FEE-HELP, OS-HELP, SA-HELP, VET Student Loans), indexation, compulsory repayments, voluntary repayments, what happens when you go overseas or die or go…"
+  },
+  {
+    "slug": "historical-injustices-navigator",
+    "title": "Historical and Systemic Injustices in Australia — Recognition and Redress Pathways",
+    "lead": "A navigator for people seeking recognition, redress, or research about historical and systemic injustices in Australia. What schemes exist, what their limits are, and who to contact."
+  },
+  {
+    "slug": "home-loans-australian",
+    "title": "Home Loans — Australian-Owned Lenders, Mutuals, and How to Verify",
+    "lead": "Who actually owns Australia's home loan lenders. The Big Four, the mid-tier banks, mutuals, online lenders, and the foreign-owned. How to check ownership before you borrow."
+  },
+  {
+    "slug": "homeschooling",
+    "title": "Homeschooling in Australia — How Each State Actually Works",
+    "lead": "The legal frameworks, registration requirements, exemptions for distance education, and the support networks. Sibling to education, school-curriculum, and constitution documents."
+  },
+  {
+    "slug": "household-chemistry",
+    "title": "Household Chemistry — Cleaning Products, Air Fresheners, Cookware, Dry Cleaning, and Why Indoor Air Is Usually Dirtier Than Outdoor",
+    "lead": "A plain-language guide to the chemistry in everyday household items: cleaning products (surfactants, fragrance phthalates, quats, formaldehyde-releasers), air fresheners + plug-ins + scented candles (the worst single cat…"
+  },
+  {
+    "slug": "housing-affordability-younger",
+    "title": "Housing Affordability for Younger Australians - Why the Ladder Got Pulled Up",
+    "lead": "Why Australians under 40 are locked out of the housing market compared to their parents' generation, what the data actually shows, which policies drove it, and what practical options remain."
+  },
+  {
+    "slug": "housing-and-rental",
+    "title": "Housing, Rental, and Neighbour Disputes in Australia",
+    "lead": "A practical guide to tenancy rights, repairs, bonds, eviction, surveillance by landlords, and disputes with neighbours over trees, fences, and noise."
+  },
+  {
+    "slug": "how-a-bill-becomes-law",
+    "title": "How a Bill Becomes a Law in Australia",
+    "lead": "Legislation gets created in a recognisable sequence: a Minister or backbencher introduces a Bill, the lower house debates and votes, the upper house debates and votes, the Bill goes back if amended, then the Governor-Gen…"
+  },
+  {
+    "slug": "how-electricity-reaches-your-house",
+    "title": "How Electricity Actually Reaches Your House",
+    "lead": "Electricity travels through a chain of physical infrastructure and commercial relationships from generator to your meter."
+  },
+  {
+    "slug": "how-food-gets-to-the-supermarket",
+    "title": "How Food Actually Gets to the Supermarket",
+    "lead": "From paddock to plate sounds like a poetic phrase. The reality is a multi-stage supply chain involving growers, packers, transporters, wholesalers, processors, distribution centres, and finally the supermarket shelf."
+  },
+  {
+    "slug": "how-petrol-prices-are-set",
+    "title": "How Petrol Prices Are Actually Set in Australia",
+    "lead": "Why does fuel cost what it does at the bowser? Who decides? Why do prices swing 50 cents a litre over a few weeks? This doc walks through the entire chain — from crude oil markets to the final price you pay — and explain…"
+  },
+  {
+    "slug": "how-the-internet-reaches-you",
+    "title": "How the Internet Actually Reaches You",
+    "lead": "When you click a link in Sydney to load a page hosted in Virginia, the data travels through your home Wi-Fi, your NBN connection, a series of routers, undersea cables across the Pacific, more routers, and the destination…"
+  },
+  {
+    "slug": "how-to-check-credit-score",
+    "title": "How to Check Your Credit Score (and What to Do If It's Wrong)",
+    "lead": "Your credit score affects whether you get approved for loans, credit cards, mortgages, and sometimes rental properties and phone contracts."
+  },
+  {
+    "slug": "how-to-compare-energy-plans",
+    "title": "How to Compare Energy Plans — Without Getting Tricked",
+    "lead": "Most Australian households can save $300-$800 per year by switching energy retailer or plan. The catch is that the comparison process is deliberately confusing, the bills don't look like the offers, and retailers play ga…"
+  },
+  {
+    "slug": "how-to-find-bulk-billing-gp",
+    "title": "How to Find a Bulk-Billing GP in Australia",
+    "lead": "Bulk-billing means the GP charges only what Medicare pays — you pay nothing out of pocket for the consultation."
+  },
+  {
+    "slug": "how-to-get-a-police-check",
+    "title": "How to Get a Police Check in Australia",
+    "lead": "A practical guide to the different police checks available in Australia, when you need each one, how to apply, how long they take, and what to do if something on your record causes problems."
+  },
+  {
+    "slug": "how-to-negotiate",
+    "title": "How to Negotiate (Anything)",
+    "lead": "Most adults negotiate constantly without realising — pay, rent, contracts, hardship arrangements with banks, fees waived at a hotel, refunds, time off work, the kids' bedtime. Most do it badly because nobody teaches it."
+  },
+  {
+    "slug": "how-to-read-a-contract",
+    "title": "How to Read a Contract (Without a Lawyer)",
+    "lead": "Most adults will sign dozens of contracts in their life — leases, employment agreements, gym memberships, mobile phone plans, insurance, loans, sale contracts. Most don't read them properly."
+  },
+  {
+    "slug": "hypermobility-eds",
+    "title": "Hypermobility, EDS and HSD in Australia: The Diagnostic Odyssey and How to Navigate It",
+    "lead": "If your joints move further than most people's, you dislocate or sprain easily, you bruise without knowing why, and you have spent years being told your scattered symptoms are unrelated or \"just anxiety\", this is for you…"
+  },
+  {
+    "slug": "identity",
+    "title": "The Identity Layer in Australia - Source Map",
+    "lead": "A research index of the federal and state systems that decide \"who you are\" online and in person in Australia."
+  },
+  {
+    "slug": "information-hygiene",
+    "title": "Information Hygiene - Recognising Manipulation Without Losing Your Mind",
+    "lead": "A practical guide to navigating a media environment designed to capture your attention, amplify your emotions, and shape your behaviour, without becoming either a conspiracy theorist or a cynical nihilist."
+  },
+  {
+    "slug": "insurance",
+    "title": "Insurance - Home, Car, Health, Life, Income",
+    "lead": "A practical guide to the major insurance types in Australia. Home and contents, vehicle (CTP, third party, comprehensive), private health insurance, life insurance, and income protection."
+  },
+  {
+    "slug": "interest-rates",
+    "title": "Interest Rates in Australia — Who Sets Them, How They Move, What They Do to You",
+    "lead": "The RBA cash rate, the lender's variable rates, how decisions cascade to your mortgage, savings, credit card, and small business loan. Plain-language explanation of monetary policy."
+  },
+  {
+    "slug": "ivf-australia",
+    "title": "IVF in Australia - Access, Cost, Success Rates, Regulation",
+    "lead": "The Australian assisted reproduction landscape. What IVF actually is, who can access it, what it costs, what success rates look like honestly, how Medicare and private cover interact, and the ethical and legal framework."
+  },
+  {
+    "slug": "jobs-ai-cannot-replace",
+    "title": "Jobs AI Cannot Do - The Practical Guide to Human-Skill Work",
+    "lead": "The Australian occupations that AI is least likely to replace in the next 20 years, why they resist automation, what training pathways exist, and how to think about career choices in an age of accelerating technology."
+  },
+  {
+    "slug": "kids-skills",
+    "title": "Practical Skills the School System Doesn't Teach",
+    "lead": "A practical reference for the life skills Australian schools mostly do not cover, with credible Australian sources and age-appropriate notes."
+  },
+  {
+    "slug": "land-titles",
+    "title": "Land Titles and the Torrens System in Full",
+    "lead": "A detailed guide to Australia's Torrens land titles system - the world-first system invented in South Australia (1858)."
+  },
+  {
+    "slug": "leadership-board-service",
+    "title": "Leadership and Board Service in Australia — Pathways and Duties",
+    "lead": "How to get into governance, what directors actually do, the legal duties that come with the role, and the free training that exists."
+  },
+  {
+    "slug": "legal-aid",
+    "title": "Free Legal Help - Legal Aid, Community Legal Centres, Duty Lawyers",
+    "lead": "A practical guide to the free legal system in Australia. Legal Aid by state, Community Legal Centres, Aboriginal Legal Service, women's legal services, duty lawyers at court, pro bono schemes, when to pay for a lawyer, a…"
+  },
+  {
+    "slug": "legal-framework",
+    "title": "Legal Framework: Australian Surveillance and Infrastructure",
+    "lead": "A source-mapped guide to the statutes, regulators, and oversight bodies that govern surveillance, data, identity, and critical infrastructure in Australia."
+  },
+  {
+    "slug": "local-council-typology",
+    "title": "Local Council Typology — The Different Kinds of Councils in Australia",
+    "lead": "Not all councils are the same. Inner-city, regional, rural, remote, Indigenous local government — each has different powers, funding, and accountability mechanisms. Companion to the [local-council](doc."
+  },
+  {
+    "slug": "local-council",
+    "title": "Local Council - The Government Closest to You",
+    "lead": "A practical guide to local councils in Australia. What councils do (and do not do), how rates work and how to challenge them, development applications, council meetings and how to engage, by-laws, animal management, and…"
+  },
+  {
+    "slug": "logical-fallacies",
+    "title": "Logical Fallacies — Common Patterns of Broken Reasoning",
+    "lead": "A practical guide to the most common ways arguments go wrong, with Australian examples. Part of the [Critical Thinking](doc.html?d=critical-thinking) navigator."
+  },
+  {
+    "slug": "long-covid-mecfs",
+    "title": "Long COVID and ME/CFS in Australia: What We Know, What We Don't, and How to Navigate the System in 2026",
+    "lead": "For years, people who could not recover after a virus said something was seriously wrong, that rest did not fix it and pushing through made it worse, and they were told they were unfit, anxious, or imagining it."
+  },
+  {
+    "slug": "lymphatic-health",
+    "title": "The Lymphatic System and Lymphoedema in Australia",
+    "lead": "The lymphatic system is the quiet half of your circulation: no pump, no headlines, and almost no time in health class."
+  },
+  {
+    "slug": "mainstream-media-literacy",
+    "title": "Mainstream Media in Australia - Who Owns It, How to Read It, What to Watch For",
+    "lead": "The Australian media landscape - the major players, the ownership structure, the funding pressures, the editorial patterns, and the practical skills for reading commercial and public journalism critically without falling…"
+  },
+  {
+    "slug": "manipulation-and-gaslighting",
+    "title": "Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family",
+    "lead": "A practical guide to recognising psychological manipulation and gaslighting across the contexts where it actually happens. Companion to [information-hygiene](doc."
+  },
+  {
+    "slug": "manufactured-division",
+    "title": "Manufactured Division — How Civilian Conflict Can Serve Power",
+    "lead": "What the research literature actually documents about how political and economic actors use division — racial, gender, religious, generational, urban/rural, immigrant/local — to redirect attention, prevent coalition-buil…"
+  },
+  {
+    "slug": "marriage-celebrants",
+    "title": "Marriage and Celebrants - The Federal Process",
+    "lead": "A quick guide to getting married in Australia. The Notice of Intended Marriage, choosing a celebrant, the legal requirements, marriage certificates, and what changes after marriage."
+  },
+  {
+    "slug": "maternal-mortality-comparison",
+    "title": "Maternal Mortality - How Australia Compares, and What Norway and Denmark Do Differently",
+    "lead": "Maternal mortality rates in Australia compared to Norway, Denmark, Sweden, Finland, and the OECD average."
+  },
+  {
+    "slug": "media-communication-systems",
+    "title": "Media and Communication Systems in Australia — How Information Flows",
+    "lead": "The Australian media ecosystem: who owns what, who regulates what, where to complain, and how to verify what you read. Sibling to acma, abc-sbs-public-broadcasting, oaic, esafety, and propaganda documents."
+  },
+  {
+    "slug": "medical-education-critique",
+    "title": "How Doctors Are Trained in Australia - The Curriculum, Its Strengths, Its Blind Spots",
+    "lead": "The Australian medical training pipeline, what doctors actually learn (and do not learn), how pharmaceutical industry influence shows up, and where the \"treat symptoms, not causes\" critique lands honestly."
+  },
+  {
+    "slug": "medical-specialist-navigator",
+    "title": "Medical Specialists in Australia — How the Referral System Actually Works",
+    "lead": "When the GP says you need to see a specialist. Plain-language guide to referrals, gap fees, public vs private, waitlists, the AHPRA register, and how to find the right specialist for what's wrong."
+  },
+  {
+    "slug": "medicare",
+    "title": "Medicare and the Safety Nets - Bulk Billing, Gaps, and the Money You Are Leaving on the Table",
+    "lead": "A practical guide to what Medicare covers, how the Medicare Benefits Schedule works, bulk billing, the two Safety Nets, Mental Health Treatment Plans, Chronic Disease Management plans, the Medicare Levy and Surcharge, an…"
+  },
+  {
+    "slug": "medicines-from-plants",
+    "title": "Medicines Come From Plants: The Herbal Roots of Modern Medicine, and How to Use Plant Medicine Safely",
+    "lead": "Long before there were laboratories, every culture on earth kept a pharmacy in the hedgerow. People chewed **willow bark** for pain and fever."
+  },
+  {
+    "slug": "menopause",
+    "title": "Menopause in Australia: Practical Navigation, HRT, Workplace Rights, and Support in 2026",
+    "lead": "For decades, women said the years around menopause were doing something real to their bodies and minds, the flushes, the sleepless nights, the brain fog that made them fear dementia, the rage nobody warned them about, an…"
+  },
+  {
+    "slug": "mens-health-issues",
+    "title": "Men's Health in Australia: The Things Men Face That Are Under-Treated",
+    "lead": "Men in Australia die younger, take their own lives about three times as often as women, and reach the health system later, when problems are harder to fix, and for a long time the response was that this was just how men…"
+  },
+  {
+    "slug": "mental-health",
+    "title": "Mental Health in Australia - Pathways, Crisis Support, and Practical Help",
+    "lead": "A practical guide to accessing mental health support in Australia, with Medicare pathways, crisis lines, peer support, and the specific services for groups often missed by mainstream care."
+  },
+  {
+    "slug": "microplastics",
+    "title": "Microplastics — In the Placenta, Testes, Breast Milk, Blood, and Semen",
+    "lead": "A plain-language guide to microplastics: what they are (and where the nanoplastics distinction matters), the now-substantial peer-reviewed evidence of microplastics in human tissue (placenta, testes, breast milk, blood,…"
+  },
+  {
+    "slug": "migration-system",
+    "title": "The Australian Migration System in Full",
+    "lead": "A detailed guide to Australian migration. Visa categories, pathways to permanent residence, citizenship, the points test, sponsorship, humanitarian programmes, and what reform has happened post-Parkinson Review."
+  },
+  {
+    "slug": "mining",
+    "title": "Mining, Resources, and the Sovereign Wealth Question",
+    "lead": "A primary-source guide to Australia's resource wealth, who actually benefits from it, why Australia exports raw and imports refined, what the Norway comparison really says, and how the tax and royalty system works."
+  },
+  {
+    "slug": "mortgages-credit",
+    "title": "Mortgages and Credit Ratings - Borrowing, Refinancing, and the Score Banks Use",
+    "lead": "A practical guide to Australian mortgages and credit reporting. How mortgages actually work, types of loan, the application process, lenders mortgage insurance, refinancing, mortgage stress and hardship pathways, what's…"
+  },
+  {
+    "slug": "murray-darling-water",
+    "title": "Murray-Darling Basin and Water Policy in Full",
+    "lead": "A detailed guide to the Murray-Darling Basin Authority (MDBA), the Basin Plan, water trading, the Murray-Darling Basin Royal Commission, federal-state water management, and what 'sustainable diversion limits' actually me…"
+  },
+  {
+    "slug": "mutual-aid",
+    "title": "Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms",
+    "lead": "A practical guide to community swaps, trades, tool libraries, time banks, repair circles, and information swapping with neighbours - all of it outside the gig economy and the surveillance infrastructure that comes with i…"
+  },
+  {
+    "slug": "mygov",
+    "title": "myGov - The Gateway to Federal Services",
+    "lead": "A practical guide to creating a myGov account, linking services safely, two-factor authentication, recognising phishing, recovering a locked account, and the relationship between myGov, myID (the federal digital identity…"
+  },
+  {
+    "slug": "nacc",
+    "title": "NACC in Full - National Anti-Corruption Commission",
+    "lead": "A detailed guide to the National Anti-Corruption Commission - Australia's federal corruption body since July 2023."
+  },
+  {
+    "slug": "name-change",
+    "title": "Name Change - State BDM Process and What Comes Next",
+    "lead": "A quick guide to changing your name in Australia. State Births, Deaths and Marriages (BDM) registries, the formal process, what documents you need to update afterwards, marriage name changes, and gender identity name cha…"
+  },
+  {
+    "slug": "narcissistic-abuse-recovery",
+    "title": "Narcissism and Narcissistic Abuse: Naming It, Getting Free, and Healing",
+    "lead": "For a long time, people who were being ground down by someone close to them could not get anyone to believe it. There were no bruises to point to."
+  },
+  {
+    "slug": "national-archives",
+    "title": "National Archives of Australia (NAA) in Full",
+    "lead": "A detailed guide to the National Archives of Australia - Australia's federal records repository. The 20-year rule, Cabinet records, service records, family history research, RecordSearch, digitisation projects, the 'Pala…"
+  },
+  {
+    "slug": "native-title",
+    "title": "Native Title Basics",
+    "lead": "A quick guide to native title in Australia. The legal framework, how claims work, what native title gives and doesn't give, and where to read more."
+  },
+  {
+    "slug": "navigating-ai-practical",
+    "title": "Navigating AI as a Regular Australian - What It Is, What It Can Do, What to Watch For",
+    "lead": "A practical guide to using AI tools (chatbots, image generators, code assistants) as an ordinary person, not a tech worker."
+  },
+  {
+    "slug": "nbn-telco",
+    "title": "NBN, Telcos, and the Telecommunications Industry Ombudsman",
+    "lead": "A practical guide to the National Broadband Network, choosing a telco, understanding your contract, the Telecommunications Consumer Protections Code, when things go wrong, and the complaints pathway through the TIO."
+  },
+  {
+    "slug": "ndia",
+    "title": "NDIA - National Disability Insurance Agency in Full",
+    "lead": "A detailed guide to the National Disability Insurance Agency (NDIA) - the federal agency that administers the NDIS."
+  },
+  {
+    "slug": "ndis-commission",
+    "title": "NDIS Quality and Safeguards Commission in Full",
+    "lead": "A detailed guide to the NDIS Quality and Safeguards Commission - the federal regulator of NDIS providers and workers."
+  },
+  {
+    "slug": "ndis",
+    "title": "NDIS - National Disability Insurance Scheme",
+    "lead": "A practical guide to getting access to the NDIS, building a plan that actually funds what you need, plan reviews, and what to do when the NDIA gets it wrong."
+  },
+  {
+    "slug": "neighbourhood-groups",
+    "title": "Neighbourhood Groups — Street Committees, Block Parties, and Local Action",
+    "lead": "Most Australians don't know their neighbours past two doors. Most Australians say they wish they did. Neighbourhood groups bridge that gap — small informal structures (a WhatsApp group, a monthly drink, an annual street…"
+  },
+  {
+    "slug": "netzero-surveillance",
+    "title": "Net Zero and Surveillance in Australia",
+    "lead": "A source-mapped guide to where Australia's climate transition generates data about households, buildings, vehicles, land, and corporate operations."
+  },
+  {
+    "slug": "neurodivergence",
+    "title": "Neurodivergence: Autism, ADHD, and AuDHD, in Plain Language",
+    "lead": "For generations, neurodivergent people were called lazy, difficult, dreamy, too much, too sensitive, or just plain naughty. Children were punished for the way their brains work."
+  },
+  {
+    "slug": "niaa-first-nations",
+    "title": "NIAA and First Nations Services in Full",
+    "lead": "A detailed guide to the National Indigenous Australians Agency (NIAA) and the architecture of federal Aboriginal and Torres Strait Islander policy and service delivery."
+  },
+  {
+    "slug": "nuclear-power-australia",
+    "title": "Nuclear Power in Australia — The Ban, the Debate, the Evidence",
+    "lead": "Australia does not have civilian nuclear power. It has had a federal ban since 1998, periodic political debates about lifting it, and ongoing argument about whether nuclear is technically viable, economically competitive…"
+  },
+  {
+    "slug": "nugan-hand",
+    "title": "Nugan Hand Bank - The Australian Banking Scandal That Closed the Banking History Arc",
+    "lead": "A primary-source guide to the Nugan Hand Bank scandal: a Sydney-based merchant bank that collapsed in 1980 after the death of its co-founder, leading to one of the longest-running Australian financial scandals on record."
+  },
+  {
+    "slug": "oaic",
+    "title": "OAIC in Full - Office of the Australian Information Commissioner",
+    "lead": "A detailed guide to OAIC, the federal regulator for privacy, freedom of information (FOI), and government information policy."
+  },
+  {
+    "slug": "office-for-women",
+    "title": "Office for Women and Federal Gender Policy in Full",
+    "lead": "A detailed guide to the Office for Women (within PM&C), the Workplace Gender Equality Agency (WGEA), the National Plan to End Violence against Women and Children, the Women's Budget Statement, gender pay gap, and federal…"
+  },
+  {
+    "slug": "ombudsmen",
+    "title": "Ombudsmen Navigator - Which Free Referee for Which Problem",
+    "lead": "A decision-tree style guide to Australian Ombudsmen. Commonwealth, state, and industry-specific Ombudsmen all exist to provide free, independent dispute resolution when an organisation has failed you."
+  },
+  {
+    "slug": "oni-national-intelligence",
+    "title": "Office of National Intelligence (ONI) in Full",
+    "lead": "A detailed guide to the Office of National Intelligence (ONI) - the federal agency coordinating Australia's 10-agency intelligence community."
+  },
+  {
+    "slug": "open-data",
+    "title": "Open Data in Australia — Where the Free Numbers Live",
+    "lead": "Government open data portals at federal and state levels. What's there, who maintains it, and how to use it. Sibling to abs-statistics, public-records, csiro-research, and abs-census documents."
+  },
+  {
+    "slug": "pandemics",
+    "title": "Pandemics in Australia — Preparedness, Response, History",
+    "lead": "How Australia plans for and responds to pandemics, what the COVID-19 experience documented, what household preparation actually looks like, and what the active disagreements are."
+  },
+  {
+    "slug": "passport",
+    "title": "The Australian Passport - Application, Renewal, Lost or Stolen",
+    "lead": "A practical guide to Australian passports. Who can get one, how to apply, renewal, child passports, expedited processing, lost or stolen passports, restrictions, and travel with multiple citizenships."
+  },
+  {
+    "slug": "patents",
+    "title": "Patents - IP Australia",
+    "lead": "A quick guide to patents in Australia. What patents protect, the process, costs, and where to get help. Sibling to the trade-marks, abn-business, and accc-consumer documents."
+  },
+  {
+    "slug": "pbs",
+    "title": "PBS and the PBS Safety Net - Cheaper Medicine and the Money Most People Miss",
+    "lead": "A practical guide to the Pharmaceutical Benefits Scheme - how PBS subsidises medicines, the difference between general and concessional patients, the Safety Net, authority scripts, 60-day prescribing, the special access…"
+  },
+  {
+    "slug": "peer-review",
+    "title": "Peer Review — What It Actually Does (And What It Doesn't)",
+    "lead": "The quality mark every academic publisher invokes and many readers misunderstand. Peer review is a filter, not a guarantee."
+  },
+  {
+    "slug": "period-products-chemistry",
+    "title": "Period Products + Women's Hygiene Chemistry — Tampons, Pads, Cups, and Period Underwear",
+    "lead": "A plain-language guide to the chemistry in menstrual products: chlorine-bleached rayon and conventional cotton (dioxin concerns historically + glyphosate residues now), fragrance phthalates in fragranced pads + tampons +…"
+  },
+  {
+    "slug": "personal-security-lockdown",
+    "title": "Personal Security Lockdown — Stopping Your Info From Being Hacked and Leaked",
+    "lead": "A practical, weekend-doable guide to protecting your accounts, identity, and personal data from being stolen, leaked, or used against you."
+  },
+  {
+    "slug": "pesticides-umbrella",
+    "title": "Pesticides in Australia — Regulation, Exposure, What's Known",
+    "lead": "What APVMA regulates, what's in your food and home, what residues are permitted, and what the international scientific debate looks like."
+  },
+  {
+    "slug": "petitions-parliament",
+    "title": "Petitions, Submissions, and Engaging with Parliament",
+    "lead": "How to make your voice heard between elections — petitions, submissions to parliamentary inquiries, contacting your local MP, attending a parliamentary committee hearing."
+  },
+  {
+    "slug": "pfas-forever-chemicals",
+    "title": "PFAS — Forever Chemicals, Williamtown, Oakey, Katherine, and Why They're in 95%+ of Australians",
+    "lead": "A plain-language guide to PFAS (per- and polyfluoroalkyl substances): the family of around 15,000 \\\\\"forever chemicals\\\\\" used to make things resist water, grease, and stains."
+  },
+  {
+    "slug": "phone-privacy-controls",
+    "title": "Phone Privacy Controls — Apple and Android, Step by Step",
+    "lead": "Every setting on iPhone and Android that affects what your phone tracks, what it shares, what advertisers see, and what the operating-system maker stores about you."
+  },
+  {
+    "slug": "phthalates",
+    "title": "Phthalates — The Plasticiser and Fragrance Carrier Class",
+    "lead": "A plain-language guide to phthalates: what they are, where they appear in everyday Australian life (PVC plastic, fragrance, nail polish, food packaging, medical devices, vinyl), the peer-reviewed evidence on reproductive…"
+  },
+  {
+    "slug": "police-complaints",
+    "title": "Police Complaints - State and Federal Pathways",
+    "lead": "A quick guide to making complaints about police conduct in Australia. State police forces, the AFP, oversight bodies, and what to do when you have a complaint."
+  },
+  {
+    "slug": "police-powers-arrest",
+    "title": "Police Powers, Arrest, and Your Rights in Australia",
+    "lead": "What the police can and cannot do, what you have to answer, what to say if you are stopped, questioned, searched, or arrested. Australia-specific, written in plain language."
+  },
+  {
+    "slug": "policy-legislation",
+    "title": "Policy and Legislation in Australia — How a Bill Becomes a Law",
+    "lead": "The Australian legislative process, where Acts come from, where regulations come from, how policy gets made, and how to read and engage with it."
+  },
+  {
+    "slug": "political-mechanics",
+    "title": "How Australian Laws Are Made, Funded, and Overseen",
+    "lead": "A practical guide to the political and administrative machinery that produces surveillance laws, allocates the money that funds the systems, and reviews how those systems operate."
+  },
+  {
+    "slug": "productivity-commission",
+    "title": "Productivity Commission in Full",
+    "lead": "A detailed guide to the Productivity Commission - Australia's independent economic policy research and advisory body."
+  },
+  {
+    "slug": "propaganda",
+    "title": "Propaganda — What It Is, How to Spot It, How to Defend Yourself",
+    "lead": "The academic and practical understanding of propaganda — communication designed to influence belief or behaviour through means other than honest argument."
+  },
+  {
+    "slug": "public-housing-homelessness",
+    "title": "Homelessness and Public Housing - What to Do Right Now, and How the System Works",
+    "lead": "If you are homeless tonight or about to be, the top of this document is what to do RIGHT NOW. The system explanations are below that for when you have time to read them."
+  },
+  {
+    "slug": "public-records",
+    "title": "Public Records in Australia — What's Available, Who Holds It, How to Access",
+    "lead": "What the National Archives, state archives, BDM offices, land titles registries, and court registries actually let you see — and how to access them."
+  },
+  {
+    "slug": "public-trustees",
+    "title": "Public Trustees and State-Administered Estates",
+    "lead": "A detailed guide to State and Territory Public Trustees - the government-run service that administers wills, estates, and assets for people without family or capacity."
+  },
+  {
+    "slug": "rare-genetics",
+    "title": "Rare Genetic Conditions in Australia: Diagnosis, Support, NDIS Access, and Navigation in 2026",
+    "lead": "For years, parents said something was different about their child and that no one could tell them what, and they were told they were anxious, or overreacting, or that it was just developmental delay, while they moved fro…"
+  },
+  {
+    "slug": "rba-government-spending",
+    "title": "The RBA, Government Spending, and the 16 Rate Rises",
+    "lead": "A primary-source guide to the relationship between Australian government spending, the federal budget, and the Reserve Bank's cash rate decisions from 2022 onward."
+  },
+  {
+    "slug": "rba-monetary-policy",
+    "title": "RBA and Monetary Policy in Full",
+    "lead": "A detailed guide to the Reserve Bank of Australia (RBA) and how monetary policy actually works. The cash rate, inflation targeting, the dual mandate, Quantitative Easing, the 2023 Review, the new Monetary Policy Board, a…"
+  },
+  {
+    "slug": "refugee-visas",
+    "title": "Refugee and Protection Visas - Australia's Humanitarian Pathway",
+    "lead": "A quick guide to refugee and protection visas in Australia. Protection visa pathway, humanitarian visa categories, the application process, ART appeals, and where to get specialist free legal help."
+  },
+  {
+    "slug": "religion-secularism",
+    "title": "Religion, Secularism and Religious Freedom in Australia",
+    "lead": "What the Constitution says, what statutes protect, what religious institutions are required to do, and how the state and faith communities actually interact."
+  },
+  {
+    "slug": "renewable-energy-transition",
+    "title": "Australian Renewable Energy Transition in Full",
+    "lead": "A detailed guide to Australia's energy transition. The Australian Energy Market Operator (AEMO), the Capacity Investment Scheme, AEMO's Integrated System Plan, transmission projects, household solar, batteries, EVs, and…"
+  },
+  {
+    "slug": "reproductive-hormonal",
+    "title": "Reproductive and Hormonal Health in Australia - The Under-Served Layer",
+    "lead": "A practical guide to the reproductive and hormonal health conditions that are systematically under-diagnosed, under-treated, or simply not discussed in Australian primary care."
+  },
+  {
+    "slug": "risk-probability",
+    "title": "Risk and Probability — Why Small Numbers Feel Big",
+    "lead": "Human intuition about probability is famously bad. Rare events feel common; common events feel inevitable; risks we choose feel safer than risks imposed on us."
+  },
+  {
+    "slug": "royal-commissions-full",
+    "title": "Royal Commissions in Full - The Complete Framework",
+    "lead": "A detailed guide to Royal Commissions in Australia. Establishment, powers, procedure, federal and state Royal Commissions, significant historical inquiries (1970-2025), implementation tracking, the relationship to public…"
+  },
+  {
+    "slug": "royal-commissions",
+    "title": "Royal Commissions and Public Inquiries - How They Work, How to Engage",
+    "lead": "A quick guide to Royal Commissions and federal public inquiries in Australia. What they investigate, how to make a submission, what they can and cannot do, and the major recent ones."
+  },
+  {
+    "slug": "scams-deep-dive",
+    "title": "Scams in Australia - The Categories, the Mechanics, and How to Report",
+    "lead": "A comprehensive Australian scam guide. Every major scam category with its specific pattern, real Australian examples, and the specific reporting pathways. Sibling to the [accc-full](doc."
+  },
+  {
+    "slug": "school-curriculum",
+    "title": "School Curriculum in Australia — What Kids Are Actually Taught",
+    "lead": "The Australian Curriculum, state variations, NAPLAN, the senior certificates, and how families can access and influence what's taught. Sibling to education, homeschooling, tertiary-education, ndis documents."
+  },
+  {
+    "slug": "scientific-method",
+    "title": "Scientific Method — How Knowledge Is Actually Produced",
+    "lead": "The scientific method is not the perfect truth-machine some textbooks suggest, nor the corrupt elite consensus some critics suggest."
+  },
+  {
+    "slug": "seed-oils",
+    "title": "Seed Oils — Claims, Evidence, Uncertainty",
+    "lead": "Canola, soybean, sunflower, safflower, corn, cottonseed, rice bran, grapeseed. Heavily processed industrial oils that became dominant in Western diets over the 20th century, and have become one of the most-debated nutrit…"
+  },
+  {
+    "slug": "shares-investing",
+    "title": "Shares, ETFs, and Investing in Australia — The Honest Beginner Guide",
+    "lead": "What shares actually are, what ETFs are, how the ASX works, what brokers do, what dividends and franking credits actually mean, and where the scams hide. Plain language."
+  },
+  {
+    "slug": "sightseeing-australia",
+    "title": "Sightseeing in Australia - The Free and Low-Cost Things Worth Seeing",
+    "lead": "Australia's national parks, natural wonders, historic sites, and free cultural venues. What is genuinely worth the trip, what is overrated, and how to plan without spending a fortune."
+  },
+  {
+    "slug": "sleep-health",
+    "title": "Sleep — What Works, What Doesn't, What to Do When It's Broken",
+    "lead": "Why sleep matters, what the evidence actually shows about how to sleep better, when to see a doctor, what sleep disorders look like, and how the Australian sleep medicine system works."
+  },
+  {
+    "slug": "soci-critical-infrastructure",
+    "title": "SOCI Act and Critical Infrastructure in Full",
+    "lead": "A detailed guide to the Security of Critical Infrastructure (SOCI) Act 2018 - Australia's framework for protecting essential services from cyber, foreign interference, physical, and supply chain threats."
+  },
+  {
+    "slug": "sport-integrity",
+    "title": "Sport Integrity Australia in Full",
+    "lead": "A detailed guide to Sport Integrity Australia (SIA) - the federal sport integrity body since 2020. Anti-doping, match-fixing, child safeguarding in sport, member protection, the National Sport Tribunal, the 2018 Wood Rev…"
+  },
+  {
+    "slug": "stalkerware-detection",
+    "title": "Stalkerware Detection — Is Someone Tracking You Through Your Phone?",
+    "lead": "Signs that a partner, ex-partner, or family member may be monitoring your phone, computer, or accounts. What to check, how to check safely, and who to call."
+  },
+  {
+    "slug": "stat-decs-jps",
+    "title": "Statutory Declarations and Justices of the Peace",
+    "lead": "A quick guide to statutory declarations (stat decs) and Justices of the Peace (JPs) in Australia. When you need them, who can witness, and how to do them properly."
+  },
+  {
+    "slug": "state-epas",
+    "title": "State EPAs and Environmental Regulation in Full",
+    "lead": "A detailed guide to State Environment Protection Authorities (EPAs) and the federal-state framework for environmental regulation. Air, water, soil, waste, contaminated land, chemicals, planning."
+  },
+  {
+    "slug": "state-governments",
+    "title": "State and Territory Governments in Full",
+    "lead": "A detailed guide to Australia's six state governments and two territory governments. The federal-state framework, COAG/National Cabinet, state functions (hospitals, schools, police, courts), GST distribution, state Parli…"
+  },
+  {
+    "slug": "state-public-transport",
+    "title": "State Public Transport Authorities in Full",
+    "lead": "A detailed guide to Australia's state public transport authorities - Transport for NSW, Department of Transport Victoria, Translink Queensland, Public Transport Authority WA, Transport SA, Metro Tasmania, and Transport C…"
+  },
+  {
+    "slug": "statistics-literacy",
+    "title": "Statistics Literacy — Reading Numbers Without Being Fooled",
+    "lead": "Most Australians left school without being taught how to read a percentage, weigh an average, or notice when a number is being used to mislead. This is the catch-up. Part of the [Critical Thinking](doc."
+  },
+  {
+    "slug": "stolen-generations-deep-supports",
+    "title": "Stolen Generations Deep Supports — Link-Up, Healing, Reparations",
+    "lead": "Expanded support resources for Stolen Generations survivors and descendants. Companion to the [stolen-generations-services](doc."
+  },
+  {
+    "slug": "stolen-generations-services",
+    "title": "Stolen Generations Services and Support in Full",
+    "lead": "A detailed guide to Australia's Stolen Generations institutional infrastructure - the Healing Foundation, Link-Up services, redress schemes, records access, and the practical action layer for survivors, descendants, fami…"
+  },
+  {
+    "slug": "strata-body-corporate",
+    "title": "Strata and Body Corporate",
+    "lead": "A quick guide to strata title and body corporate (sometimes called owners corporation) in Australia. How strata works, your rights and obligations, fees, disputes, and where to get help."
+  },
+  {
+    "slug": "suicide-support",
+    "title": "Suicide — Crisis Support, Pathways, and Care",
+    "lead": "This document is written in the same voice as the rest of this site. Practical. Plain. Support-first. It treats every person reading it as someone who matters and who is doing the best they can with what's in front of th…"
+  },
+  {
+    "slug": "superannuation",
+    "title": "Superannuation in Australia \\u2014 The System, Your Choices, Your Rights",
+    "lead": "Plain-language guide to Australia's compulsory retirement savings system. How super works, who pays in, how to choose a fund, how to consolidate, when you can access it, and how to spot a dodgy fund or scam."
+  },
+  {
+    "slug": "supplements-vitamins",
+    "title": "Vitamins and Supplements — What Works and What Doesn't",
+    "lead": "A balanced look at what the evidence actually shows about commonly-taken supplements in Australia. What is well-supported, what is plausible but inconclusive, what is sold without evidence, and how to make decisions for…"
+  },
+  {
+    "slug": "surveillance-cameras",
+    "title": "Surveillance Cameras",
+    "lead": ""
+  },
+  {
+    "slug": "system-navigation",
+    "title": "System Navigation in Australia - The Things That Bank On You Not Knowing",
+    "lead": "A practical guide to using the Medicare, PBS, banking, insurance, telco, utility, and government services infrastructure you already pay for."
+  },
+  {
+    "slug": "tax-bas-guide",
+    "title": "Tax and BAS — Plain-English Guide for Australian Individuals and Small Business",
+    "lead": "Individual tax basics, who needs to lodge BAS, when, how, and where to get free help. Sibling to ato, tax-returns, abn-business, financial-counselling, corporate-tax-transparency documents."
+  },
+  {
+    "slug": "tax-returns",
+    "title": "Individual Tax Returns - Deductions, Offsets, and What You Can Actually Claim",
+    "lead": "A practical guide to lodging your individual tax return in Australia - when you need to lodge, deductions you can claim, offsets you might be missing, how to lodge, what happens if you are audited, tax debt and hardship…"
+  },
+  {
+    "slug": "tertiary-education",
+    "title": "Tertiary Education in Full - Universities, TAFE, and VET",
+    "lead": "A detailed guide to Australian tertiary education. Universities (the Australian Higher Education Provider framework), TAFE and the VET sector, ASQA (vocational regulator), TEQSA (higher education regulator), HECS-HELP, t…"
+  },
+  {
+    "slug": "tga-full",
+    "title": "TGA in Full - Therapeutic Goods Administration",
+    "lead": "A detailed guide to the TGA, Australia's medicines and medical device regulator. Approvals process, Australian Register of Therapeutic Goods (ARTG), pharmacovigilance, generic medicines, biosimilars, complementary medici…"
+  },
+  {
+    "slug": "tga-pharmacovigilance",
+    "title": "TGA Pharmacovigilance - Adverse Event Reporting and Drug Safety Monitoring in Australia",
+    "lead": "A primary-source guide to how Australia monitors the safety of medicines and vaccines after they are approved, what the Database of Adverse Event Notifications (DAEN) actually contains, the BlackTriangle scheme for new m…"
+  },
+  {
+    "slug": "time-banks",
+    "title": "Time Banks — Trading Hours Instead of Dollars",
+    "lead": "A time bank is a small community network where members trade hours of help. You do an hour of something for someone — drive them to a medical appointment, mend a shirt, mow their lawn, teach them to use a smartphone — an…"
+  },
+  {
+    "slug": "tio-telco-disputes",
+    "title": "Telecommunications Industry Ombudsman (TIO) — How to Lodge, What They Do",
+    "lead": "Free, independent dispute resolution for problems with phone, internet, and mobile services in Australia. How the process works, what TIO can and can't do, typical outcomes, and the deadlines."
+  },
+  {
+    "slug": "tool-libraries-au",
+    "title": "Tool Libraries — Borrow, Don't Buy",
+    "lead": "A tool library is exactly what it sounds like: a library that lends tools instead of books. Drill, mitre saw, ladder, pressure cleaner, ute, garden mulcher — whatever the cabinet holds, you borrow for free or for a small…"
+  },
+  {
+    "slug": "trade-marks",
+    "title": "Trade Marks - Protecting Your Brand in Australia",
+    "lead": "A quick guide to Australian trade marks. What they are, how to register, the difference between trade marks and business names, classes, cost, enforcement."
+  },
+  {
+    "slug": "transport-systems",
+    "title": "Transport Systems in Australia — Roads, Rail, Air, Sea, Public Transit",
+    "lead": "How Australia moves: who runs what, who regulates what, what subsidies exist, and the rights you have as a passenger or driver."
+  },
+  {
+    "slug": "trauma-and-recovery",
+    "title": "Trauma, the Nervous System, and Recovery",
+    "lead": "For most of history, people carrying the weight of terrible things were told to pull themselves together. Get over it. It is in the past. Stop dwelling. Trauma was read as weakness of character, a failure of willpower."
+  },
+  {
+    "slug": "travel-rights",
+    "title": "Travel Rights in Australia - Flights, Cruises, Accommodation, and Travel Insurance",
+    "lead": "A practical guide to your rights when travel goes wrong. Sibling to the consumer rights, system navigation, and citizens companion documents in this folder."
+  },
+  {
+    "slug": "treasury",
+    "title": "Treasury and Fiscal Policy in Full",
+    "lead": "A detailed guide to the Department of the Treasury, the federal Budget process, fiscal policy, the GST distribution system, the Foreign Investment Review Board, the Productivity Commission, and the architecture of Austra…"
+  },
+  {
+    "slug": "un",
+    "title": "The United Nations - What It Is, What It Isn't, and Australia's Relationship",
+    "lead": "A primary-source guide to the United Nations system, with a specific focus on what binds Australia and what does not."
+  },
+  {
+    "slug": "vaccine-injury-compensation",
+    "title": "Vaccine Injury Compensation in Australia — The Scheme, Eligibility, How to Claim",
+    "lead": "Australia's vaccine injury compensation scheme, what's covered, what's not, how to apply, and what the international comparison looks like. Sibling to medicare, tga, ahpra, afca documents."
+  },
+  {
+    "slug": "vad",
+    "title": "Voluntary Assisted Dying (VAD) in Australia — State-by-State",
+    "lead": "VAD is now lawful in every Australian state and territory. The process is tightly regulated, eligibility is strict, and the rules differ by jurisdiction."
+  },
+  {
+    "slug": "vehicle-rego",
+    "title": "Vehicle Registration - State-by-State Basics",
+    "lead": "A quick guide to vehicle registration in Australia. Each state runs its own scheme. Sibling to the driver licence, identity, and citizens companion documents."
+  },
+  {
+    "slug": "veterans-affairs",
+    "title": "Veterans' Affairs - DVA, Claims, and the System After the Royal Commission",
+    "lead": "A detailed guide to the Department of Veterans' Affairs (DVA), the three overlapping compensation Acts, the claims process, the gold and white cards, and the September 2024 Royal Commission into Defence and Veteran Suici…"
+  },
+  {
+    "slug": "visa-basics",
+    "title": "Visas and Immigration - What Order To Do Things In, and What Trips People Up",
+    "lead": "The practical order of operations for applying for an Australian visa. Which documents to get first because they have validity clocks, which have to be done AFTER lodgement, and the specific timing gotchas that force peo…"
+  },
+  {
+    "slug": "visas-for-australians-abroad",
+    "title": "Visas for Australians Going Overseas - What You Actually Have to Apply For",
+    "lead": "A plain-language guide for Australian passport holders travelling, working, studying, or living abroad. Sibling to the visa-basics, passport, and travel-rights documents."
+  },
+  {
+    "slug": "voice-referendum-2023",
+    "title": "The Voice Referendum 2023 — What Was Proposed, How Australia Voted",
+    "lead": "The 14 October 2023 referendum on the Aboriginal and Torres Strait Islander Voice to Parliament. What the proposal was, where it came from, the campaign, the result, and what it means."
+  },
+  {
+    "slug": "voluntary-assisted-dying",
+    "title": "Voluntary Assisted Dying - State-by-State Eligibility and Process",
+    "lead": "A quick guide to Voluntary Assisted Dying (VAD) in Australia. Each state has its own law, and the federal NT and ACT laws are now also active. Eligibility, the process, conscientious objection, and where to get help."
+  },
+  {
+    "slug": "walking-tracks",
+    "title": "Walking Tracks Australia — A Civilian's Map",
+    "lead": "Where to walk, who manages the land, what permits you need, and the etiquette that keeps trails open. Sibling to environment-umbrella, climate-policy, and community-action documents."
+  },
+  {
+    "slug": "water-quality",
+    "title": "Water Quality — What's in Your Tap, What's in Bottled, What Australia Regulates",
+    "lead": "What the Australian Drinking Water Guidelines actually require, what is and isn't in typical Australian tap water, how it compares to bottled and filtered water, and what to do if you're not sure your supply is safe."
+  },
+  {
+    "slug": "wealth-inequality-australia",
+    "title": "Wealth Inequality in Australia - Who Owns What, Who's Falling Behind, and How the Gap Widens",
+    "lead": "The concentration of wealth in Australia, how it has changed over the past 40 years, who is affected most, and the specific mechanisms (housing, tax settings, superannuation architecture, wage stagnation) that let the to…"
+  },
+  {
+    "slug": "wef",
+    "title": "The World Economic Forum - What It Is, What It Isn't, and Australia's Relationship",
+    "lead": "A primary-source guide to the World Economic Forum, with specific focus on the Australian Centre for the Fourth Industrial Revolution, the Great Reset publication, the Young Global Leaders programme, and where the WEF's…"
+  },
+  {
+    "slug": "where-does-your-rubbish-go",
+    "title": "Where Does Your Rubbish Actually Go?",
+    "lead": "Follow the bin from your kerb to its final destination — landfill, recycling sorter, composting plant, incinerator, export, or somewhere else."
+  },
+  {
+    "slug": "where-does-your-water-come-from",
+    "title": "Where Does Your Water Actually Come From?",
+    "lead": "The journey from rain to tap is longer than most people realise. This doc traces every step — catchment, dam, treatment plant, network, pumping, your meter, your tap — and explains why Australia (the driest inhabited con…"
+  },
+  {
+    "slug": "whistleblower",
+    "title": "Whistleblower Protections - The Federal and State Framework",
+    "lead": "A practical guide to whistleblower protections in Australia. The Public Interest Disclosure Act (federal public sector), Corporations Act protections (private sector), tax whistleblower regime, ASIC and other regulatory…"
+  },
+  {
+    "slug": "who",
+    "title": "The World Health Organization - What It Is, What It Isn't, and Australia's Relationship",
+    "lead": "A primary-source guide to the World Health Organization, with specific focus on the 2024 International Health Regulations amendments, the Pandemic Accord negotiations, and what does and does not bind Australia."
+  },
+  {
+    "slug": "wills-poa",
+    "title": "Wills, Power of Attorney, and Guardianship - Planning for When You Cannot Decide",
+    "lead": "A practical guide to the legal documents that protect you and the people you love. Wills, dying without one (intestacy), executor duties, family provision claims, enduring power of attorney (financial and medical), guard…"
+  },
+  {
+    "slug": "womens-gynae-health",
+    "title": "Women's Gynaecological Health in Australia: The Broader Under-Served Layer",
+    "lead": "Beyond the conditions that finally get talked about, women have long reported another layer of gynaecological problems, fibroids, prolapse, incontinence, vulval and bladder pain, recurrent infection, heavy bleeding, and…"
+  },
+  {
+    "slug": "womens-gyno-issues-deep",
+    "title": "Women's Gynaecological Issues — Endometriosis, PCOS, Adenomyosis, Fibroids, Pelvic Pain",
+    "lead": "The under-served layer of women's health: chronic conditions that affect millions of Australian women, often delayed in diagnosis, often dismissed. Companion to the [reproductive-hormonal](doc."
+  },
+  {
+    "slug": "workforce-australia",
+    "title": "Workforce Australia - Employment Services for Job Seekers",
+    "lead": "A quick guide to Workforce Australia, the federal employment services program for JobSeeker recipients and others. Sibling to the centrelink, fair-work, DSP, and citizens-companion documents."
+  },
+  {
+    "slug": "working-holiday",
+    "title": "Working Holiday Visa",
+    "lead": "A quick guide to the Working Holiday Maker (WHM) visa program. Who can apply, what you can do, conditions, and the path to extending. Sibling to the visa-basics, fair-work, and tax-returns documents."
+  },
+  {
+    "slug": "workplace-surveillance",
+    "title": "Workplace Surveillance in Australia",
+    "lead": "A source-mapped research document on the law, the technology, and the practice of watching workers in Australia."
+  },
+  {
+    "slug": "wwcc",
+    "title": "Working with Children Check - State-by-State",
+    "lead": "A quick guide to Working with Children Checks across Australia. Each state has its own scheme. This guide covers what they are, who needs one, and how to apply."
+  }
+]

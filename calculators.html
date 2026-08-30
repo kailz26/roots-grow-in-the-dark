@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculators - Roots Grow in the Dark</title>
+<meta name="description" content="Plain-English calculators — mortgage repayments, BAS, GST, hardship affordability, savings, take-home pay. Plus links to ASIC MoneySmart.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .cc-wrap { max-width: 920px; margin: 0 auto; padding: 28px 22px 80px; }
+  .cc-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .cc-back:hover { color: var(--ink); }
+  .cc-top { text-align: center; margin-bottom: 30px; }
+  .cc-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .cc-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .cc-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 640px; margin: 0 auto; font-style: italic; }
+
+  .cc-pick {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  @media (min-width: 600px) { .cc-pick { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .cc-pick { grid-template-columns: 1fr 1fr 1fr; } }
+  .cc-pick-btn {
+    padding: 18px 20px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .cc-pick-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .cc-pick-btn.active { border-color: var(--gold); background: rgba(201, 169, 97, 0.06); }
+  .cc-pick-btn h3 { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: var(--gold); margin: 0 0 6px; font-weight: 500; }
+  .cc-pick-btn p { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.45; margin: 0; }
+
+  .cc-panel { display: none; padding: 26px 28px; background: rgba(15,13,11,0.5); border: 1px solid var(--gold-soft); border-radius: 3px; margin-bottom: 28px; }
+  .cc-panel.active { display: block; }
+  .cc-panel h2 { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 2.5px; color: var(--gold); margin: 0 0 16px; font-weight: 500; }
+  .cc-field { margin-bottom: 14px; display: grid; grid-template-columns: 1fr 200px; gap: 14px; align-items: center; }
+  @media (max-width: 600px) { .cc-field { grid-template-columns: 1fr; } }
+  .cc-field label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; color: var(--ink-soft); }
+  .cc-field .hint { display: block; font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--ink-mute); margin-top: 4px; font-style: italic; }
+  .cc-field input, .cc-field select {
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  .cc-field input:focus, .cc-field select:focus { outline: none; border-color: var(--gold); }
+  .cc-result {
+    margin-top: 20px;
+    padding: 20px 22px;
+    background: #faf6ec;
+    color: #2a1f14;
+    border-radius: 2px;
+    border: 1px solid #c4a463;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .cc-result h4 { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: #5c1a1a; margin: 0 0 12px; font-weight: 600; }
+  .cc-result .big {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: #5c1a1a;
+    letter-spacing: 1.5px;
+    display: block;
+    margin: 8px 0;
+  }
+  .cc-result table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .cc-result td { padding: 6px 0; border-bottom: 1px dashed #c4a463; }
+  .cc-result td:last-child { text-align: right; font-weight: 600; }
+
+  .cc-disclaimer {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: rgba(0,0,0,0.25);
+    border-left: 3px solid var(--gold-soft);
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--ink-mute);
+    line-height: 1.55;
+  }
+
+  .cc-moneysmart {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: rgba(92, 26, 26, 0.10);
+    border-left: 3px solid var(--oxblood-bright);
+    border-radius: 2px;
+  }
+  .cc-moneysmart h2 { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 3px; color: var(--gold); margin: 0 0 12px; font-weight: 500; }
+  .cc-moneysmart ul { margin: 0; padding-left: 18px; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+  .cc-moneysmart a { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="cc-wrap">
+
+  <a href="index.html" class="cc-back">&larr; HOME</a>
+
+  <div class="cc-top">
+    <div class="cc-eyebrow">CALCULATORS</div>
+    <h1 class="cc-h1">The numbers, made easy</h1>
+    <p class="cc-intro">
+      Plain-English calculators for the most common Australian money questions. None of these are advice. All of them are guidance.
+    </p>
+  </div>
+
+  <div class="cc-pick">
+    <button class="cc-pick-btn active" data-panel="mortgage"><h3>MORTGAGE REPAYMENT</h3><p>How much will the monthly repayment be on a home loan?</p></button>
+    <button class="cc-pick-btn" data-panel="rate-change"><h3>RATE CHANGE IMPACT</h3><p>How much will my repayment change if rates go up or down?</p></button>
+    <button class="cc-pick-btn" data-panel="gst"><h3>GST QUICK CHECK</h3><p>Calculate GST on a sale, or strip GST out of a quoted price.</p></button>
+    <button class="cc-pick-btn" data-panel="bas"><h3>BAS NET POSITION</h3><p>Are you paying or refunding this quarter? Quick estimate.</p></button>
+    <button class="cc-pick-btn" data-panel="hardship"><h3>HARDSHIP CHECK</h3><p>What can I reasonably afford this fortnight?</p></button>
+    <button class="cc-pick-btn" data-panel="savings"><h3>SAVINGS GOAL</h3><p>How long until I save the target amount?</p></button>
+  </div>
+
+  <!-- MORTGAGE REPAYMENT -->
+  <div class="cc-panel active" id="panel-mortgage">
+    <h2>MORTGAGE REPAYMENT</h2>
+    <div class="cc-field">
+      <label>Loan amount ($)<span class="hint">The amount you'll borrow.</span></label>
+      <input type="number" id="mort-amount" value="500000" min="0" step="1000">
+    </div>
+    <div class="cc-field">
+      <label>Interest rate (% per year)<span class="hint">Your actual rate, not the headline.</span></label>
+      <input type="number" id="mort-rate" value="6.5" min="0" step="0.05">
+    </div>
+    <div class="cc-field">
+      <label>Loan term (years)<span class="hint">Usually 25 or 30 years.</span></label>
+      <input type="number" id="mort-years" value="30" min="1" max="40" step="1">
+    </div>
+    <div class="cc-field">
+      <label>Repayment frequency<span class="hint">Fortnightly saves substantial interest over time.</span></label>
+      <select id="mort-freq">
+        <option value="12">Monthly</option>
+        <option value="26">Fortnightly</option>
+        <option value="52">Weekly</option>
+      </select>
+    </div>
+    <div class="cc-result" id="mort-result"></div>
+  </div>
+
+  <!-- RATE CHANGE -->
+  <div class="cc-panel" id="panel-rate-change">
+    <h2>RATE CHANGE IMPACT</h2>
+    <div class="cc-field">
+      <label>Current loan balance ($)</label>
+      <input type="number" id="rc-amount" value="500000" min="0" step="1000">
+    </div>
+    <div class="cc-field">
+      <label>Current rate (% per year)</label>
+      <input type="number" id="rc-current" value="6.0" min="0" step="0.05">
+    </div>
+    <div class="cc-field">
+      <label>New rate (% per year)</label>
+      <input type="number" id="rc-new" value="6.5" min="0" step="0.05">
+    </div>
+    <div class="cc-field">
+      <label>Years remaining</label>
+      <input type="number" id="rc-years" value="25" min="1" max="40" step="1">
+    </div>
+    <div class="cc-result" id="rc-result"></div>
+  </div>
+
+  <!-- GST -->
+  <div class="cc-panel" id="panel-gst">
+    <h2>GST QUICK CHECK</h2>
+    <div class="cc-field">
+      <label>Amount ($)</label>
+      <input type="number" id="gst-amount" value="100" min="0" step="0.01">
+    </div>
+    <div class="cc-field">
+      <label>This amount is...</label>
+      <select id="gst-mode">
+        <option value="ex">GST-exclusive (add 10%)</option>
+        <option value="inc">GST-inclusive (strip 10%)</option>
+      </select>
+    </div>
+    <div class="cc-result" id="gst-result"></div>
+  </div>
+
+  <!-- BAS -->
+  <div class="cc-panel" id="panel-bas">
+    <h2>BAS NET POSITION — QUICK ESTIMATE</h2>
+    <div class="cc-field">
+      <label>Total sales for the period ($)<span class="hint">Includes GST. From your accounting records.</span></label>
+      <input type="number" id="bas-sales" value="33000" min="0" step="1">
+    </div>
+    <div class="cc-field">
+      <label>Total purchases for the period ($)<span class="hint">Includes GST. Excludes wages and super.</span></label>
+      <input type="number" id="bas-purchases" value="11000" min="0" step="1">
+    </div>
+    <div class="cc-field">
+      <label>PAYG withheld from employee wages ($)<span class="hint">If you don't have employees, leave at 0.</span></label>
+      <input type="number" id="bas-payg-w" value="0" min="0" step="1">
+    </div>
+    <div class="cc-field">
+      <label>PAYG instalment (your own tax) ($)<span class="hint">From the ATO's BAS instalment notice.</span></label>
+      <input type="number" id="bas-payg-i" value="0" min="0" step="1">
+    </div>
+    <div class="cc-result" id="bas-result"></div>
+  </div>
+
+  <!-- HARDSHIP -->
+  <div class="cc-panel" id="panel-hardship">
+    <h2>HARDSHIP — WHAT CAN I AFFORD?</h2>
+    <div class="cc-field">
+      <label>Fortnightly income ($)<span class="hint">All income — wages, Centrelink, partner contribution.</span></label>
+      <input type="number" id="hs-income" value="2000" min="0" step="10">
+    </div>
+    <div class="cc-field">
+      <label>Rent/mortgage fortnightly ($)</label>
+      <input type="number" id="hs-housing" value="800" min="0" step="10">
+    </div>
+    <div class="cc-field">
+      <label>Essential bills fortnightly ($)<span class="hint">Power, water, phone, internet, insurance.</span></label>
+      <input type="number" id="hs-bills" value="200" min="0" step="10">
+    </div>
+    <div class="cc-field">
+      <label>Food fortnightly ($)</label>
+      <input type="number" id="hs-food" value="300" min="0" step="10">
+    </div>
+    <div class="cc-field">
+      <label>Transport fortnightly ($)<span class="hint">Fuel, public transport, vehicle costs.</span></label>
+      <input type="number" id="hs-transport" value="150" min="0" step="10">
+    </div>
+    <div class="cc-field">
+      <label>Medicine/health fortnightly ($)</label>
+      <input type="number" id="hs-health" value="50" min="0" step="10">
+    </div>
+    <div class="cc-result" id="hs-result"></div>
+  </div>
+
+  <!-- SAVINGS -->
+  <div class="cc-panel" id="panel-savings">
+    <h2>SAVINGS GOAL</h2>
+    <div class="cc-field">
+      <label>Goal amount ($)</label>
+      <input type="number" id="sv-goal" value="10000" min="1" step="100">
+    </div>
+    <div class="cc-field">
+      <label>Currently saved ($)</label>
+      <input type="number" id="sv-current" value="500" min="0" step="100">
+    </div>
+    <div class="cc-field">
+      <label>How much can you save per fortnight ($)</label>
+      <input type="number" id="sv-save" value="200" min="1" step="10">
+    </div>
+    <div class="cc-field">
+      <label>Interest rate on savings (% per year)<span class="hint">Bonus saver account, term deposit.</span></label>
+      <input type="number" id="sv-rate" value="4.5" min="0" step="0.05">
+    </div>
+    <div class="cc-result" id="sv-result"></div>
+  </div>
+
+  <div class="cc-disclaimer">
+    These calculators give estimates only. They don't replace personal financial advice. For complex decisions, talk to a registered financial adviser, accountant, or free financial counsellor.
+    The <a href="tel:1800007007">National Debt Helpline (1800 007 007)</a> is free for anyone struggling financially.
+  </div>
+
+  <div class="cc-moneysmart">
+    <h2>ALSO USEFUL — ASIC MONEYSMART (INDEPENDENT, GOVERNMENT)</h2>
+    <ul>
+      <li><a href="https://moneysmart.gov.au/home-loans/mortgage-calculator" target="_blank" rel="noopener">Mortgage calculator</a> — repayments, total interest, extra repayments</li>
+      <li><a href="https://moneysmart.gov.au/budgeting/budget-planner" target="_blank" rel="noopener">Budget planner</a> — full household budget</li>
+      <li><a href="https://moneysmart.gov.au/retirement-income/retirement-planner" target="_blank" rel="noopener">Retirement planner</a></li>
+      <li><a href="https://moneysmart.gov.au/grow-your-super/superannuation-calculator" target="_blank" rel="noopener">Superannuation calculator</a></li>
+      <li><a href="https://moneysmart.gov.au/managing-debt/debt-consolidation-calculator" target="_blank" rel="noopener">Debt consolidation calculator</a></li>
+      <li><a href="https://moneysmart.gov.au/grow-your-savings/savings-goals-calculator" target="_blank" rel="noopener">Savings goals calculator</a></li>
+      <li><a href="https://moneysmart.gov.au/income-tax/income-tax-calculator" target="_blank" rel="noopener">Income tax calculator</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<script src="safety.js"></script>
+<script>
+// Tab switching
+document.querySelectorAll('.cc-pick-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cc-pick-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.cc-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+  });
+});
+
+const fmt = (n, dp) => {
+  if (!isFinite(n) || isNaN(n)) return '—';
+  return n.toLocaleString('en-AU', {minimumFractionDigits: dp ?? 2, maximumFractionDigits: dp ?? 2});
+};
+const fmt0 = n => fmt(n, 0);
+const $ = id => document.getElementById(id);
+const onInput = (ids, fn) => ids.forEach(id => { const el = $(id); if (el) el.addEventListener('input', fn); });
+
+// MORTGAGE
+function calcMortgage() {
+  const P = parseFloat($('mort-amount').value) || 0;
+  const annRate = (parseFloat($('mort-rate').value) || 0) / 100;
+  const years = parseFloat($('mort-years').value) || 0;
+  const freq = parseInt($('mort-freq').value) || 12;
+  if (P <= 0 || years <= 0) { $('mort-result').innerHTML = ''; return; }
+  const n = years * freq;
+  const r = annRate / freq;
+  const payment = r > 0 ? P * r / (1 - Math.pow(1 + r, -n)) : P / n;
+  const totalRepaid = payment * n;
+  const totalInterest = totalRepaid - P;
+  const freqLabel = freq === 12 ? 'month' : freq === 26 ? 'fortnight' : 'week';
+  $('mort-result').innerHTML = `
+    <h4>YOUR REPAYMENT</h4>
+    <span class="big">$${fmt(payment)} per ${freqLabel}</span>
+    <table>
+      <tr><td>Loan amount</td><td>$${fmt0(P)}</td></tr>
+      <tr><td>Total to repay over ${years} years</td><td>$${fmt0(totalRepaid)}</td></tr>
+      <tr><td>Total interest paid</td><td>$${fmt0(totalInterest)}</td></tr>
+    </table>
+  `;
+}
+onInput(['mort-amount', 'mort-rate', 'mort-years', 'mort-freq'], calcMortgage);
+
+// RATE CHANGE
+function calcRateChange() {
+  const P = parseFloat($('rc-amount').value) || 0;
+  const cur = (parseFloat($('rc-current').value) || 0) / 100;
+  const newR = (parseFloat($('rc-new').value) || 0) / 100;
+  const years = parseFloat($('rc-years').value) || 0;
+  if (P <= 0 || years <= 0) { $('rc-result').innerHTML = ''; return; }
+  const n = years * 12;
+  const curMo = cur > 0 ? P * (cur/12) / (1 - Math.pow(1 + cur/12, -n)) : P / n;
+  const newMo = newR > 0 ? P * (newR/12) / (1 - Math.pow(1 + newR/12, -n)) : P / n;
+  const diff = newMo - curMo;
+  const sign = diff > 0 ? '+' : '';
+  const verdict = diff > 0 ? 'Your repayment goes UP' : (diff < 0 ? 'Your repayment goes DOWN' : 'No change');
+  $('rc-result').innerHTML = `
+    <h4>${verdict}</h4>
+    <span class="big">${sign}$${fmt(diff)} per month</span>
+    <table>
+      <tr><td>Current monthly repayment</td><td>$${fmt(curMo)}</td></tr>
+      <tr><td>New monthly repayment</td><td>$${fmt(newMo)}</td></tr>
+      <tr><td>Difference per year</td><td>${sign}$${fmt(diff * 12)}</td></tr>
+    </table>
+  `;
+}
+onInput(['rc-amount', 'rc-current', 'rc-new', 'rc-years'], calcRateChange);
+
+// GST
+function calcGst() {
+  const a = parseFloat($('gst-amount').value) || 0;
+  const mode = $('gst-mode').value;
+  let gst, ex, inc;
+  if (mode === 'ex') { ex = a; gst = a * 0.1; inc = a + gst; }
+  else { inc = a; ex = a / 1.1; gst = a - ex; }
+  $('gst-result').innerHTML = `
+    <h4>GST BREAKDOWN</h4>
+    <table>
+      <tr><td>Amount excluding GST</td><td>$${fmt(ex)}</td></tr>
+      <tr><td>GST (10%)</td><td>$${fmt(gst)}</td></tr>
+      <tr><td>Amount including GST</td><td>$${fmt(inc)}</td></tr>
+    </table>
+  `;
+}
+onInput(['gst-amount', 'gst-mode'], calcGst);
+
+// BAS
+function calcBas() {
+  const sales = parseFloat($('bas-sales').value) || 0;
+  const purchases = parseFloat($('bas-purchases').value) || 0;
+  const paygW = parseFloat($('bas-payg-w').value) || 0;
+  const paygI = parseFloat($('bas-payg-i').value) || 0;
+  const gstOnSales = sales / 11;
+  const gstCredits = purchases / 11;
+  const netGst = gstOnSales - gstCredits;
+  const total = netGst + paygW + paygI;
+  const verdict = total > 0 ? 'You owe ATO' : (total < 0 ? 'ATO owes you (refund)' : 'Net zero');
+  $('bas-result').innerHTML = `
+    <h4>BAS NET POSITION</h4>
+    <span class="big">${total >= 0 ? '$' + fmt(Math.abs(total)) + ' payable' : '$' + fmt(Math.abs(total)) + ' refund'}</span>
+    <table>
+      <tr><td>GST on sales (1A)</td><td>$${fmt(gstOnSales)}</td></tr>
+      <tr><td>GST credits (1B)</td><td>$${fmt(gstCredits)}</td></tr>
+      <tr><td>Net GST</td><td>$${fmt(netGst)}</td></tr>
+      <tr><td>PAYG withheld (W2)</td><td>$${fmt(paygW)}</td></tr>
+      <tr><td>PAYG instalment (T7)</td><td>$${fmt(paygI)}</td></tr>
+      <tr><td><strong>${verdict}</strong></td><td><strong>$${fmt(Math.abs(total))}</strong></td></tr>
+    </table>
+  `;
+}
+onInput(['bas-sales', 'bas-purchases', 'bas-payg-w', 'bas-payg-i'], calcBas);
+
+// HARDSHIP
+function calcHardship() {
+  const income = parseFloat($('hs-income').value) || 0;
+  const housing = parseFloat($('hs-housing').value) || 0;
+  const bills = parseFloat($('hs-bills').value) || 0;
+  const food = parseFloat($('hs-food').value) || 0;
+  const transport = parseFloat($('hs-transport').value) || 0;
+  const health = parseFloat($('hs-health').value) || 0;
+  const essentials = housing + bills + food + transport + health;
+  const leftover = income - essentials;
+  const verdict = leftover >= 0 ? 'You have leftover after essentials' : 'You are SHORT of essentials';
+  const colour = leftover >= 0 ? '#5a7a3a' : '#5c1a1a';
+  $('hs-result').innerHTML = `
+    <h4 style="color:${colour}">${verdict}</h4>
+    <span class="big">$${fmt(Math.abs(leftover))} per fortnight</span>
+    <table>
+      <tr><td>Fortnightly income</td><td>$${fmt0(income)}</td></tr>
+      <tr><td>Total essentials</td><td>$${fmt0(essentials)}</td></tr>
+      <tr><td>Housing + bills + food + transport + health</td><td>${Math.round((essentials/income)*100) || 0}% of income</td></tr>
+    </table>
+    ${leftover < 0 ? '<p style="margin-top:14px;color:#5c1a1a;font-weight:600;">If you\'re short, call the <strong>National Debt Helpline 1800 007 007</strong>. It\'s free.</p>' : ''}
+  `;
+}
+onInput(['hs-income', 'hs-housing', 'hs-bills', 'hs-food', 'hs-transport', 'hs-health'], calcHardship);
+
+// SAVINGS
+function calcSavings() {
+  const goal = parseFloat($('sv-goal').value) || 0;
+  const current = parseFloat($('sv-current').value) || 0;
+  const perFortnight = parseFloat($('sv-save').value) || 0;
+  const annRate = (parseFloat($('sv-rate').value) || 0) / 100;
+  if (goal <= current) { $('sv-result').innerHTML = `<h4>YOU'VE ALREADY REACHED YOUR GOAL</h4>`; return; }
+  if (perFortnight <= 0) { $('sv-result').innerHTML = `<h4>SET A FORTNIGHTLY SAVINGS AMOUNT</h4>`; return; }
+  // Compound interest, fortnightly compounding
+  const r = annRate / 26;
+  let balance = current;
+  let fortnights = 0;
+  while (balance < goal && fortnights < 26 * 100) {
+    balance = balance * (1 + r) + perFortnight;
+    fortnights++;
+  }
+  const years = (fortnights / 26).toFixed(1);
+  const totalSaved = perFortnight * fortnights;
+  const interestEarned = balance - current - totalSaved;
+  $('sv-result').innerHTML = `
+    <h4>YOU'LL REACH YOUR GOAL IN</h4>
+    <span class="big">${years} years (~${fortnights} fortnights)</span>
+    <table>
+      <tr><td>Goal</td><td>$${fmt0(goal)}</td></tr>
+      <tr><td>You'll have saved</td><td>$${fmt0(totalSaved)}</td></tr>
+      <tr><td>Plus interest earned</td><td>$${fmt0(interestEarned)}</td></tr>
+      <tr><td>Final balance</td><td>$${fmt0(balance)}</td></tr>
+    </table>
+  `;
+}
+onInput(['sv-goal', 'sv-current', 'sv-save', 'sv-rate'], calcSavings);
+
+// Initial render
+calcMortgage();
+calcRateChange();
+calcGst();
+calcBas();
+calcHardship();
+calcSavings();
+</script>
+</body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host dashboard - Roots Grow in the Dark</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .hd-wrap { max-width: 1200px; margin: 30px auto; padding: 0 24px; }
+  .hd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .hd-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--oxblood-bright); margin-bottom: 4px; }
+  .hd-title { font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 3px; color: var(--ink); margin: 0; font-weight: 500; }
+  .hd-back { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .hd-back:hover { color: var(--gold); }
+  .hd-tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--gold-soft); margin-bottom: 24px; }
+  .hd-tab { padding: 11px 18px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--ink-mute); cursor: pointer; transition: all 0.15s; margin-bottom: -1px; }
+  .hd-tab:hover { color: var(--ink-soft); }
+  .hd-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .hd-tab .count { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--oxblood-bright); color: var(--ink); font-size: 9px; }
+  .hd-panel { display: none; }
+  .hd-panel.active { display: block; }
+  .hd-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .hd-stat { padding: 18px 20px; background: rgba(15, 13, 11, 0.5); border: 1px solid var(--gold-soft); border-radius: 3px; }
+  .hd-stat .stat-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: var(--ink-mute); margin-bottom: 6px; }
+  .hd-stat .stat-num { font-family: 'Cinzel', serif; font-size: 28px; color: var(--ink); font-weight: 500; }
+  .hd-list { background: rgba(15, 13, 11, 0.4); border: 1px solid var(--gold-soft); border-radius: 3px; }
+  .hd-row { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 16px 20px; border-bottom: 1px solid rgba(138, 122, 92, 0.18); align-items: start; }
+  .hd-row:last-child { border-bottom: none; }
+  .hd-row-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink); line-height: 1.4; }
+  .hd-row-meta { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: var(--ink-mute); margin-top: 4px; }
+  .hd-row-body { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-top: 6px; white-space: pre-wrap; }
+  .hd-row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .hd-btn { background: transparent; border: 1px solid var(--gold-soft); color: var(--ink-soft); padding: 5px 12px; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; cursor: pointer; border-radius: 2px; text-decoration: none; }
+  .hd-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .hd-btn.danger { border-color: rgba(122, 36, 36, 0.5); color: #c97a7a; }
+  .hd-btn.danger:hover { border-color: var(--oxblood-bright); }
+  .hd-empty { padding: 40px 20px; text-align: center; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .hd-loading { padding: 60px 0; text-align: center; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .hd-deny { padding: 60px 30px; text-align: center; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .hd-deny strong { color: var(--ink); }
+  .hd-flag-type { display: inline-block; padding: 1px 8px; border-radius: 999px; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; color: var(--gold-soft); border: 1px solid var(--rule); margin-right: 6px; }
+  .hd-export { float: right; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <div class="hd-wrap">
+    <div class="hd-head">
+      <div>
+        <div class="hd-eyebrow">HOST DASHBOARD</div>
+        <h1 class="hd-title">MODERATION</h1>
+      </div>
+      <a href="member-dashboard.html" class="hd-back">← MY DASHBOARD</a>
+    </div>
+
+    <div id="hd-loading" class="hd-loading">Checking access…</div>
+    <div id="hd-deny" class="hd-deny" style="display: none;">
+      <strong>Host access only.</strong><br>
+      This page is for the project host. If you reached it by mistake, head back to <a href="index.html" style="color: var(--gold);">the home page</a>.
+    </div>
+
+    <div id="hd-content" style="display: none;">
+      <div class="hd-stat-grid" id="hd-stats"></div>
+
+      <div class="hd-tabs">
+        <button class="hd-tab active" data-tab="listings">LISTINGS</button>
+        <button class="hd-tab" data-tab="flags">FLAGS<span class="count" id="flags-count" style="display:none;"></span></button>
+        <button class="hd-tab" data-tab="members">MEMBERS</button>
+        <button class="hd-tab" data-tab="grove">GROVE</button>
+        <button class="hd-tab" data-tab="reveals">CONTACT REVEALS</button>
+        <button class="hd-tab" data-tab="contributions">CONTRIBUTIONS</button>
+        <button class="hd-tab" data-tab="mailing">MAILING LIST</button>
+      </div>
+
+      <div class="hd-panel active" id="panel-listings"><div class="hd-loading">Loading listings…</div></div>
+      <div class="hd-panel" id="panel-flags"><div class="hd-loading">Loading flags…</div></div>
+      <div class="hd-panel" id="panel-members"><div class="hd-loading">Loading members…</div></div>
+      <div class="hd-panel" id="panel-grove"><div class="hd-loading">Loading the Grove…</div></div>
+      <div class="hd-panel" id="panel-reveals"><div class="hd-loading">Loading contact reveal log…</div></div>
+      <div class="hd-panel" id="panel-contributions"><div class="hd-loading">Loading contributions…</div></div>
+      <div class="hd-panel" id="panel-mailing"><div class="hd-loading">Loading mailing list…</div></div>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="member-layer.js"></script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+
+  const cfg = window.RGITD_CONFIG;
+  const sb = cfg.IS_LIVE ? createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } }) : null;
+
+  const user = await window.RGITD_AUTH.requireAuth('host-dashboard.html');
+  if (!user) throw new Error('auth required');
+  const profile = await window.RGITD_AUTH.getProfile();
+
+  const loading = document.getElementById('hd-loading');
+  if (!profile || profile.role !== 'host') {
+    loading.style.display = 'none';
+    document.getElementById('hd-deny').style.display = 'block';
+    throw new Error('not host');
+  }
+  loading.style.display = 'none';
+  document.getElementById('hd-content').style.display = 'block';
+
+  function escape(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function fmtDate(iso) { if (!iso) return ''; return new Date(iso).toLocaleString('en-AU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  // Flags store the FULL address of the page as it was when flagged. Flags
+  // made before the site moved to rootsgrowinthedark.org point at the old
+  // preview domain, so their links died. Keep only the page part and open
+  // it on whatever domain the dashboard is running on now.
+  function samePageLink(storedUrl) {
+    try {
+      const u = new URL(storedUrl, location.origin);
+      return u.pathname + u.search + u.hash;
+    } catch (_) {
+      return storedUrl || '#';
+    }
+  }
+
+  document.querySelectorAll('.hd-tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.hd-tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.hd-panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+  }));
+
+  // Surface query failures in the panel itself. Without this, a blocked
+  // or erroring query looks identical to "no rows", and the stat counts
+  // (separate queries) can disagree with an empty-looking list.
+  function panelError(panelId, label, err) {
+    if (!err) return false;
+    console.error(label + ' query failed:', err);
+    document.getElementById(panelId).innerHTML =
+      `<div class="hd-empty" style="color:#c97a7a; font-style:normal;">Could not load ${label}.<br><span style="font-family:monospace; font-size:12px;">${escape(err.message)}</span></div>`;
+    return true;
+  }
+
+  // Load everything and paint every panel. Called once on open and again
+  // after each moderation action instead of location.reload() - a full
+  // reload re-ran auth and could strand the host on a 404 after a button
+  // press (Kayla hit this pressing REOPEN). Re-rendering in place is also
+  // faster and keeps her on the tab she was already looking at.
+  //
+  // NOTE: no embedded joins ("profiles:user_id(...)") here. Embeds need a
+  // foreign-key relationship in PostgREST's schema cache and die with
+  // "Could not find a relationship..." when it goes missing after schema
+  // changes. Names are fetched as a plain second query instead.
+  async function loadAndRender() {
+    const [stats, listings, flags, members, reveals, payments, mailing] = await Promise.all([
+      loadStats(),
+      sb.from('trade_offers').select('*').order('created_at', { ascending: false }).limit(200),
+      sb.from('flags').select('*').order('created_at', { ascending: false }).limit(200),
+      sb.from('profiles').select('*').order('banned', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false }).limit(500),
+      sb.from('contact_reveals').select('*').order('created_at', { ascending: false }).limit(200),
+      sb.from('payments').select('*').order('created_at', { ascending: false }).limit(500),
+      sb.from('mailing_list').select('*').order('created_at', { ascending: false }).limit(1000),
+    ]);
+
+    // Attach display names to listings and payments from the already-loaded
+    // member list (no extra network call unless a name is missing).
+    const nameMap = {};
+    (members.data || []).forEach(p => { nameMap[p.id] = { display_name: p.display_name }; });
+    const missing = [...new Set(
+      [...(listings.data || []), ...(payments.data || [])]
+        .map(r => r.user_id).filter(id => id && !nameMap[id])
+    )];
+    if (missing.length) {
+      const { data: extra } = await sb.from('profiles').select('id, display_name').in('id', missing);
+      (extra || []).forEach(p => { nameMap[p.id] = { display_name: p.display_name }; });
+    }
+    (listings.data || []).forEach(r => { r.profiles = nameMap[r.user_id] || null; });
+    (payments.data || []).forEach(r => { r.profiles = nameMap[r.user_id] || null; });
+
+    renderStats(stats, payments.data || []);
+    if (!panelError('panel-listings', 'listings', listings.error)) renderListings(listings.data || []);
+    if (!panelError('panel-flags', 'flags', flags.error)) renderFlags(flags.data || []);
+    if (!panelError('panel-members', 'members', members.error)) { renderMembers(members.data || []); renderGrove(members.data || []); }
+    else panelError('panel-grove', 'members', members.error);
+    if (!panelError('panel-reveals', 'contact reveals', reveals.error)) renderReveals(reveals.data || []);
+    if (!panelError('panel-contributions', 'contributions', payments.error)) renderContributions(payments.data || []);
+    if (!panelError('panel-mailing', 'mailing list', mailing.error)) renderMailing(mailing.data || []);
+  }
+
+  await loadAndRender();
+
+  async function loadStats() {
+    const [members, paid, listings, openListings, flags, openFlags, reveals] = await Promise.all([
+      sb.from('profiles').select('*', { count: 'exact', head: true }),
+      sb.from('profiles').select('*', { count: 'exact', head: true }).eq('paid_member', true),
+      sb.from('trade_offers').select('*', { count: 'exact', head: true }),
+      sb.from('trade_offers').select('*', { count: 'exact', head: true }).eq('status', 'open'),
+      sb.from('flags').select('*', { count: 'exact', head: true }),
+      sb.from('flags').select('*', { count: 'exact', head: true }).eq('status', 'open'),
+      sb.from('contact_reveals').select('*', { count: 'exact', head: true }),
+    ]);
+    return {
+      members: members.count ?? 0,
+      paid: paid.count ?? 0,
+      listings: listings.count ?? 0,
+      openListings: openListings.count ?? 0,
+      flags: flags.count ?? 0,
+      openFlags: openFlags.count ?? 0,
+      reveals: reveals.count ?? 0,
+    };
+  }
+
+  function renderStats(s, payments) {
+    // Refunded contributions do not count toward money received.
+    const totalCents = (payments || []).filter(p => !p.refunded).reduce((sum, p) => sum + (p.amount_cents || 0), 0);
+    const totalDollars = (totalCents / 100).toFixed(2);
+    document.getElementById('hd-stats').innerHTML = `
+      <div class="hd-stat"><div class="stat-label">MEMBERS</div><div class="stat-num">${s.members}</div></div>
+      <div class="hd-stat"><div class="stat-label">ACTIVE ($2 PAID)</div><div class="stat-num">${s.paid}</div></div>
+      <div class="hd-stat"><div class="stat-label">TOTAL CONTRIBUTED</div><div class="stat-num">$${totalDollars}</div></div>
+      <div class="hd-stat"><div class="stat-label">LISTINGS (TOTAL)</div><div class="stat-num">${s.listings}</div></div>
+      <div class="hd-stat"><div class="stat-label">OPEN LISTINGS</div><div class="stat-num">${s.openListings}</div></div>
+      <div class="hd-stat"><div class="stat-label">FLAGS OPEN</div><div class="stat-num">${s.openFlags}</div></div>
+      <div class="hd-stat"><div class="stat-label">CONTACT REVEALS</div><div class="stat-num">${s.reveals}</div></div>
+    `;
+    if (s.openFlags > 0) {
+      const fc = document.getElementById('flags-count');
+      fc.style.display = 'inline-block';
+      fc.textContent = s.openFlags;
+    }
+    // Remembered so renderFlags can call out a count/list mismatch instead
+    // of showing a false "no flags" message.
+    _openFlagsStat = s.openFlags;
+  }
+
+  var _openFlagsStat = 0;
+  var _listingsCache = [];
+  var _listingsFilter = 'active';
+  function renderListings(rows) {
+    if (rows) _listingsCache = rows;
+    const panel = document.getElementById('panel-listings');
+    const all = _listingsCache;
+
+    const groups = {
+      active:   l => ['open','paused','in_progress','awaiting_confirmation'].includes(l.status),
+      complete: l => l.status === 'complete',
+      removed:  l => l.status === 'closed'
+    };
+    const counts = {
+      active: all.filter(groups.active).length,
+      complete: all.filter(groups.complete).length,
+      removed: all.filter(groups.removed).length,
+      all: all.length
+    };
+    const filtered = _listingsFilter === 'all' ? all : all.filter(groups[_listingsFilter] || (() => true));
+
+    const tabBtn = (key, label) => {
+      const active = _listingsFilter === key;
+      const style = active
+        ? 'background:rgba(201,169,97,0.12); border:1px solid var(--gold); color:var(--gold); padding:8px 16px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;'
+        : 'background:transparent; border:1px solid var(--rule-mid); color:var(--ink-mute); padding:8px 16px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;';
+      const badge = active
+        ? `<span style="margin-left:6px; background:var(--gold); color:#0a0908; padding:1px 6px; border-radius:999px; font-size:9px;">${counts[key]}</span>`
+        : `<span style="margin-left:6px; opacity:0.7;">(${counts[key]})</span>`;
+      return `<button data-listings-tab="${key}" style="${style}">${label}${badge}</button>`;
+    };
+
+    const header = `
+      <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:16px;">
+        ${tabBtn('active',   'ACTIVE')}
+        ${tabBtn('complete', 'COMPLETE')}
+        ${tabBtn('removed',  'REMOVED')}
+        ${tabBtn('all',      'ALL')}
+      </div>`;
+
+    if (!filtered.length) {
+      panel.innerHTML = header + `<div class="hd-empty">Nothing in this view.</div>`;
+    } else {
+      panel.innerHTML = header + `<div class="hd-list">${filtered.map(r => `
+        <div class="hd-row" style="${r.status === 'closed' || r.status === 'complete' ? 'opacity:0.75;' : ''}">
+          <div>
+            <div class="hd-row-title">${escape(r.title)}</div>
+            <div class="hd-row-meta">${escape(r.category || '')} · ${escape(r.profiles?.display_name || 'unknown')} · ${escape(r.state || '')} · ${escape(r.status)} · ${fmtDate(r.created_at)}</div>
+            <div class="hd-row-body">${escape(r.i_offer)} ⇄ ${escape(r.i_want)}</div>
+          </div>
+          <div class="hd-row-actions">
+            <a class="hd-btn" href="listing.html?id=${escape(r.id)}" target="_blank">VIEW</a>
+            ${r.is_featured ? '' : `<button class="hd-btn" data-act="feature" data-id="${r.id}">FEATURE</button>`}
+            ${r.status === 'open' ? `<button class="hd-btn" data-act="pause" data-id="${r.id}">PAUSE</button>` : ''}
+            ${r.status !== 'closed' && r.status !== 'complete' ? `<button class="hd-btn danger" data-act="close" data-id="${r.id}">REMOVE</button>` : ''}
+            <button class="hd-btn danger" data-act="delete-listing" data-id="${r.id}" data-title="${escape(r.title)}">DELETE</button>
+          </div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    panel.querySelectorAll('[data-listings-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        _listingsFilter = btn.getAttribute('data-listings-tab');
+        renderListings();
+      });
+    });
+  }
+
+  var _flagsCache = [];
+  var _flagsFilter = 'open';
+  function renderFlags(rows) {
+    if (rows) _flagsCache = rows;
+    const panel = document.getElementById('panel-flags');
+    const all = _flagsCache;
+    const openCount = all.filter(r => r.status === 'open').length;
+    const resolvedCount = all.filter(r => r.status !== 'open').length;
+    const filtered = _flagsFilter === 'all' ? all
+                   : _flagsFilter === 'open' ? all.filter(r => r.status === 'open')
+                   : all.filter(r => r.status !== 'open');
+
+    const tabBtn = (key, label, count) => {
+      const active = _flagsFilter === key;
+      const style = active
+        ? 'background:rgba(201,169,97,0.12); border:1px solid var(--gold); color:var(--gold); padding:8px 18px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2.5px; cursor:pointer; border-radius:3px;'
+        : 'background:transparent; border:1px solid var(--rule-mid); color:var(--ink-mute); padding:8px 18px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2.5px; cursor:pointer; border-radius:3px; transition:all 0.15s;';
+      const badge = active
+        ? `<span style="margin-left:6px; background:var(--gold); color:#0a0908; padding:1px 7px; border-radius:999px; font-size:9px;">${count}</span>`
+        : `<span style="margin-left:6px; opacity:0.7;">(${count})</span>`;
+      return `<button data-flag-filter="${key}" style="${style}">${label}${badge}</button>`;
+    };
+
+    const header = `
+      <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:16px;">
+        ${tabBtn('open', 'OPEN', openCount)}
+        ${tabBtn('resolved', 'ARCHIVE', resolvedCount)}
+        ${tabBtn('all', 'ALL', all.length)}
+      </div>`;
+
+    if (!filtered.length) {
+      // If the stat counter can see flags the list cannot, say so honestly
+      // rather than pretending the queue is clear. That mismatch means a
+      // read-permission or schema problem, not an empty table.
+      const mismatch = _openFlagsStat > 0 && !all.length;
+      panel.innerHTML = header + (mismatch
+        ? `<div class="hd-empty" style="color:#c97a7a; font-style:normal;">The counter sees ${_openFlagsStat} open flag${_openFlagsStat === 1 ? '' : 's'} that the list cannot load. That points to a read-permission or schema-cache problem, not an empty queue.<br>In the Supabase SQL Editor, run:<br><code style="font-size:12px;">select id, status, flag_type, page_url, created_at from public.flags order by created_at desc;</code></div>`
+        : `<div class="hd-empty">${_flagsFilter === 'open' ? 'No open flags. Nice.' : _flagsFilter === 'resolved' ? 'Nothing in the archive yet.' : 'No flags yet.'}</div>`);
+    } else {
+      panel.innerHTML = header + `<div class="hd-list">${filtered.map(r => `
+        <div class="hd-row" style="${r.status !== 'open' ? 'opacity:0.65;' : ''}">
+          <div>
+            <div class="hd-row-title"><span class="hd-flag-type">${escape(r.flag_type)}</span>${escape(r.page_title || r.page_url)}</div>
+            <div class="hd-row-meta">${escape(r.reporter_name || 'Anonymous')} · ${escape(r.reporter_email || 'no email')} · ${escape(r.status)} · FLAGGED ${fmtDate(r.created_at)}${r.resolved_at ? ' · RESOLVED ' + fmtDate(r.resolved_at) : ''}</div>
+            <div class="hd-row-body">${escape(r.description)}</div>
+          </div>
+          <div class="hd-row-actions">
+            <a class="hd-btn" href="${escape(samePageLink(r.page_url))}" target="_blank">VIEW PAGE</a>
+            ${r.status === 'open'
+              ? `<button class="hd-btn" data-act="flag-resolve" data-id="${r.id}">RESOLVE &rarr; ARCHIVE</button>`
+              : `<button class="hd-btn" data-act="flag-reopen" data-id="${r.id}">REOPEN</button>`}
+          </div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    panel.querySelectorAll('[data-flag-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        _flagsFilter = btn.getAttribute('data-flag-filter');
+        renderFlags();
+      });
+    });
+  }
+
+  function renderMembers(rows) {
+    const panel = document.getElementById('panel-members');
+    if (!rows.length) { panel.innerHTML = `<div class="hd-empty">No members yet.</div>`; return; }
+    panel.innerHTML = `<div class="hd-list">${rows.map(r => `
+      <div class="hd-row" style="${r.banned ? 'opacity:0.55; border-left:3px solid #c97a7a;' : ''}">
+        <div>
+          <div class="hd-row-title">${escape(r.display_name || 'No name set')}${r.banned ? ' <span style="color:#c97a7a; font-family:Cinzel,serif; font-size:9px; letter-spacing:2px;">· BANNED</span>' : ''}</div>
+          <div class="hd-row-meta">
+            ${r.paid_member ? 'ACTIVE' : 'NOT PAID'}
+            · ${escape(r.state || '')}
+            · ${r.helpful_count || 0} HELPFUL
+            · JOINED ${fmtDate(r.created_at)}
+            ${r.banned_reason ? `<br><em>Banned: ${escape(r.banned_reason)}</em>` : ''}
+          </div>
+        </div>
+        <div class="hd-row-actions">
+          ${!r.paid_member && !r.banned ? `<button class="hd-btn" data-act="grant-paid" data-id="${r.id}">GRANT $2</button>` : ''}
+          ${(r.contact_reveal_credits ?? 2) < 2 && !r.banned ? `<button class="hd-btn" data-act="release-credit" data-id="${r.id}">+1 REVEAL CREDIT</button>` : ''}
+          ${r.banned
+            ? `<button class="hd-btn" data-act="unban" data-id="${r.id}">UNBAN</button>`
+            : `<button class="hd-btn danger" data-act="ban" data-id="${r.id}" data-name="${escape(r.display_name || 'this member')}">BAN</button>`
+          }
+        </div>
+      </div>
+    `).join('')}</div>`;
+  }
+
+  // Grove tab: split members into current Grove and everyone else, with
+  // a filter on the "not yet" side so you can find a specific person to
+  // invite. Grant/revoke toggles the is_grove_member flag on their profile.
+  var _groveFilter = '';
+  function renderGrove(rows) {
+    const panel = document.getElementById('panel-grove');
+    if (!rows.length) { panel.innerHTML = `<div class="hd-empty">No members yet.</div>`; return; }
+
+    const members = rows.filter(r => r.is_grove_member);
+    const others = rows
+      .filter(r => !r.is_grove_member && !r.banned && r.paid_member)
+      .filter(r => !_groveFilter || (r.display_name || '').toLowerCase().includes(_groveFilter.toLowerCase()));
+
+    panel.innerHTML = `
+      <div style="padding: 14px 16px; border: 1px solid var(--gold-soft); background: rgba(201,169,97,0.04); border-radius: 3px; margin-bottom: 22px;">
+        <div style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-bottom:6px;">THE GROVE</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:14px; font-style:italic; color:var(--ink-mute);">
+          A private vetted circle. Only invite members you know and trust. You can read everything in the Grove and remove any post. Grant / revoke access here at any time.
+        </div>
+      </div>
+
+      <div style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-bottom:10px;">CURRENT MEMBERS (${members.length})</div>
+      ${members.length ? `<div class="hd-list" style="margin-bottom:26px;">${members.map(r => `
+        <div class="hd-row">
+          <div>
+            <div class="hd-row-title">${escape(r.display_name || 'No name')}</div>
+            <div class="hd-row-meta">${escape(r.state || '')} · Joined the Grove ${fmtDate(r.grove_joined_at || r.created_at)}</div>
+          </div>
+          <div class="hd-row-actions">
+            <button class="hd-btn danger" data-act="revoke-grove" data-id="${r.id}" data-name="${escape(r.display_name || 'this member')}">REVOKE</button>
+          </div>
+        </div>
+      `).join('')}</div>` : `<div class="hd-empty" style="margin-bottom:26px;">The Grove is empty. Invite your first member below.</div>`}
+
+      <div style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-bottom:10px;">INVITE FROM PAID MEMBERS</div>
+      <input id="hd-grove-search" type="text" value="${escape(_groveFilter)}" placeholder="Search paid members by name..." style="width:100%; padding:9px 12px; background:transparent; border:1px solid var(--rule-mid); border-radius:2px; color:var(--ink); font-family:'Cormorant Garamond',serif; font-size:14px; margin-bottom:14px; box-sizing:border-box;">
+      ${others.length ? `<div class="hd-list">${others.slice(0, 40).map(r => `
+        <div class="hd-row">
+          <div>
+            <div class="hd-row-title">${escape(r.display_name || 'No name')}</div>
+            <div class="hd-row-meta">${escape(r.state || '')} · ${r.helpful_count || 0} HELPFUL · Joined ${fmtDate(r.created_at)}</div>
+          </div>
+          <div class="hd-row-actions">
+            <button class="hd-btn" data-act="grant-grove" data-id="${r.id}" data-name="${escape(r.display_name || 'this member')}">INVITE TO GROVE</button>
+          </div>
+        </div>
+      `).join('')}${others.length > 40 ? `<div class="hd-empty" style="opacity:0.7;">Showing first 40 of ${others.length}. Search to narrow.</div>` : ''}</div>` : `<div class="hd-empty">${_groveFilter ? 'No paid members match that search.' : 'All paid members are already in the Grove.'}</div>`}
+    `;
+
+    const searchEl = document.getElementById('hd-grove-search');
+    if (searchEl) {
+      searchEl.addEventListener('input', (e) => {
+        _groveFilter = e.target.value;
+        renderGrove(rows);
+        // preserve focus after re-render
+        const s = document.getElementById('hd-grove-search');
+        if (s) { s.focus(); s.setSelectionRange(_groveFilter.length, _groveFilter.length); }
+      });
+    }
+  }
+
+  function renderReveals(rows) {
+    const panel = document.getElementById('panel-reveals');
+    if (!rows.length) { panel.innerHTML = `<div class="hd-empty">No contact reveals yet.</div>`; return; }
+    panel.innerHTML = `<div class="hd-list">${rows.map(r => `
+      <div class="hd-row">
+        <div>
+          <div class="hd-row-title">${escape(r.email_sent)}${r.phone_sent ? ' · ' + escape(r.phone_sent) : ''}</div>
+          <div class="hd-row-meta">FROM ${escape(r.from_user_id).slice(0,8)} → TO ${escape(r.to_user_id).slice(0,8)} · LISTING ${escape(r.listing_id).slice(0,8)} · ${escape(r.status)} · ${fmtDate(r.created_at)}</div>
+          ${r.message ? `<div class="hd-row-body">${escape(r.message)}</div>` : ''}
+        </div>
+        <div class="hd-row-actions">
+          <a class="hd-btn" href="listing.html?id=${escape(r.listing_id)}" target="_blank">VIEW LISTING</a>
+        </div>
+      </div>
+    `).join('')}</div>`;
+  }
+
+  var _paymentsCache = [];
+  var _paymentsFilter = 'all';
+  function renderContributions(rows) {
+    if (rows) _paymentsCache = rows;
+    const panel = document.getElementById('panel-contributions');
+    const all = _paymentsCache;
+    if (!all.length) {
+      panel.innerHTML = `<div class="hd-empty">No contributions yet. When members pay $2, they will appear here.</div>`;
+      return;
+    }
+
+    const received = all.filter(r => !r.refunded);
+    const refunded = all.filter(r => r.refunded);
+    const totalDollars = (received.reduce((sum, r) => sum + (r.amount_cents || 0), 0) / 100).toFixed(2);
+    const refundedDollars = (refunded.reduce((sum, r) => sum + (r.amount_cents || 0), 0) / 100).toFixed(2);
+
+    const filtered = _paymentsFilter === 'received' ? received
+                   : _paymentsFilter === 'refunded' ? refunded
+                   : all;
+
+    const tabBtn = (key, label, count) => {
+      const active = _paymentsFilter === key;
+      const style = active
+        ? 'background:rgba(201,169,97,0.12); border:1px solid var(--gold); color:var(--gold); padding:8px 16px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;'
+        : 'background:transparent; border:1px solid var(--rule-mid); color:var(--ink-mute); padding:8px 16px; font-family:Cinzel,serif; font-size:10px; letter-spacing:2px; cursor:pointer; border-radius:2px;';
+      return `<button data-payments-tab="${key}" style="${style}">${label} (${count})</button>`;
+    };
+
+    const csvRows = all.map(r => ({
+      created_at: r.created_at,
+      email: r.email || '',
+      display_name: r.profiles?.display_name || '',
+      amount_aud: (r.amount_cents / 100).toFixed(2),
+      currency: r.currency || 'aud',
+      refunded: r.refunded ? 'yes' : 'no',
+      refunded_at: r.refunded_at || '',
+      stripe_session_id: r.stripe_session_id || '',
+      stripe_payment_intent: r.stripe_payment_intent || '',
+    }));
+    const csvUrl = rowsToCsvUrl(csvRows, ['created_at','email','display_name','amount_aud','currency','refunded','refunded_at','stripe_session_id','stripe_payment_intent']);
+
+    panel.innerHTML = `
+      <div style="margin: 0 0 16px; padding: 12px 16px; background: rgba(201,169,97,0.08); border-left: 2px solid var(--gold); font-size: 14px;">
+        <strong style="color: var(--gold);">Total received:</strong> A$${totalDollars} from ${received.length} contribution${received.length === 1 ? '' : 's'}${refunded.length ? ` &middot; A$${refundedDollars} refunded (${refunded.length})` : ''}.
+        Use this list for your year-end tax records.
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+        ${tabBtn('all', 'ALL', all.length)}
+        ${tabBtn('received', 'RECEIVED', received.length)}
+        ${tabBtn('refunded', 'REFUNDED', refunded.length)}
+      </div>
+      <a class="hd-btn hd-export" href="${csvUrl}" download="contributions-${new Date().toISOString().slice(0,10)}.csv">EXPORT CSV</a>
+      <div style="clear:both;"></div>
+      ${filtered.length ? `<div class="hd-list">${filtered.map(r => `
+        <div class="hd-row" style="${r.refunded ? 'opacity:0.65;' : ''}">
+          <div>
+            <div class="hd-row-title">A$${((r.amount_cents || 0) / 100).toFixed(2)} ${escape((r.currency || 'aud').toUpperCase())} · ${escape(r.profiles?.display_name || r.email || 'unknown')}${r.refunded ? ' <span style="color:#c97a7a; font-family:Cinzel,serif; font-size:9px; letter-spacing:2px;">· REFUNDED</span>' : ''}</div>
+            <div class="hd-row-meta">${escape(r.email || 'no email on file')} · PAID ${fmtDate(r.created_at)}${r.refunded_at ? ' · REFUNDED ' + fmtDate(r.refunded_at) : ''}</div>
+            ${r.stripe_payment_intent ? `<div class="hd-row-meta" style="font-family: monospace; font-size: 11px; opacity: 0.7;">${escape(r.stripe_payment_intent)}</div>` : ''}
+          </div>
+          <div class="hd-row-actions">
+            ${r.refunded
+              ? `<button class="hd-btn" data-act="payment-unrefund" data-id="${r.id}">UNDO REFUND MARK</button>`
+              : `<button class="hd-btn danger" data-act="payment-refund" data-id="${r.id}">MARK REFUNDED</button>`}
+          </div>
+        </div>
+      `).join('')}</div>` : `<div class="hd-empty">Nothing in this view.</div>`}
+    `;
+
+    panel.querySelectorAll('[data-payments-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        _paymentsFilter = btn.getAttribute('data-payments-tab');
+        renderContributions();
+      });
+    });
+  }
+
+  function renderMailing(rows) {
+    const panel = document.getElementById('panel-mailing');
+    const csvUrl = rowsToCsvUrl(rows, ['created_at','email','name','state','reason','source']);
+    if (!rows.length) { panel.innerHTML = `<div class="hd-empty">No signups yet.</div>`; return; }
+    panel.innerHTML = `
+      <a class="hd-btn hd-export" href="${csvUrl}" download="mailing-list-${new Date().toISOString().slice(0,10)}.csv">EXPORT CSV</a>
+      <div style="clear:both;"></div>
+      <div class="hd-list">${rows.map(r => `
+        <div class="hd-row">
+          <div>
+            <div class="hd-row-title">${escape(r.email)}</div>
+            <div class="hd-row-meta">${escape(r.name || 'no name')} · ${escape(r.state || '')} · ${escape(r.source)} · ${fmtDate(r.created_at)}</div>
+            ${r.reason ? `<div class="hd-row-body">${escape(r.reason)}</div>` : ''}
+          </div>
+          <div></div>
+        </div>
+      `).join('')}</div>
+    `;
+  }
+
+  function rowsToCsvUrl(rows, cols) {
+    const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [cols.join(',')];
+    rows.forEach(r => lines.push(cols.map(c => esc(r[c])).join(',')));
+    return URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+  }
+
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    const id = b.dataset.id;
+    b.disabled = true;
+    let res;
+    switch (act) {
+      case 'feature': res = await sb.from('trade_offers').update({ is_featured: true }).eq('id', id); break;
+      case 'pause': res = await sb.from('trade_offers').update({ status: 'paused' }).eq('id', id); break;
+      case 'close': res = await sb.from('trade_offers').update({ status: 'closed' }).eq('id', id); break;
+      case 'delete-listing': {
+        const title = b.dataset.title || 'this listing';
+        if (!confirm(`Permanently delete "${title}"? This removes the listing and all its comments. Cannot be undone.`)) {
+          b.disabled = false; return;
+        }
+        res = await sb.from('trade_offers').delete().eq('id', id);
+        break;
+      }
+      case 'flag-resolve': res = await sb.from('flags').update({ status: 'resolved', resolved_at: new Date().toISOString() }).eq('id', id); break;
+      case 'flag-reopen': res = await sb.from('flags').update({ status: 'open', resolved_at: null }).eq('id', id); break;
+      case 'payment-refund': {
+        if (!confirm('Mark this contribution as refunded in the ledger?\n\nThis does NOT move any money. Do the actual refund in the Stripe dashboard; this only keeps your tax records honest. Membership is not affected.')) {
+          b.disabled = false; return;
+        }
+        res = await sb.from('payments').update({ refunded: true, refunded_at: new Date().toISOString(), refund_note: 'Marked by host' }).eq('id', id);
+        break;
+      }
+      case 'payment-unrefund': {
+        if (!confirm('Remove the refunded mark from this contribution? It will count toward the total again.')) {
+          b.disabled = false; return;
+        }
+        res = await sb.from('payments').update({ refunded: false, refunded_at: null, refund_note: null }).eq('id', id);
+        break;
+      }
+      case 'grant-paid': res = await sb.from('profiles').update({ paid_member: true }).eq('id', id); break;
+      case 'grant-grove': {
+        const name = b.dataset.name || 'this member';
+        if (!confirm(`Invite ${name} to the Grove? They will see the Grove link in their sidebar and can read/post immediately.`)) { b.disabled = false; return; }
+        res = await sb.from('profiles').update({ is_grove_member: true, grove_joined_at: new Date().toISOString() }).eq('id', id);
+        break;
+      }
+      case 'revoke-grove': {
+        const name = b.dataset.name || 'this member';
+        if (!confirm(`Revoke ${name}'s Grove access? Their existing posts stay but they can't read or write in the Grove anymore.`)) { b.disabled = false; return; }
+        res = await sb.from('profiles').update({ is_grove_member: false }).eq('id', id);
+        break;
+      }
+      case 'release-credit': {
+        const { data: p } = await sb.from('profiles').select('contact_reveal_credits').eq('id', id).single();
+        res = await sb.from('profiles').update({ contact_reveal_credits: (p?.contact_reveal_credits ?? 0) + 1 }).eq('id', id);
+        break;
+      }
+      case 'ban': {
+        const name = b.dataset.name || 'this member';
+        const reason = prompt(`Ban ${name}? Their posting and commenting will be blocked. Add a short reason for your records (optional):`);
+        if (reason === null) { b.disabled = false; return; }
+        res = await sb.from('profiles').update({
+          banned: true,
+          banned_at: new Date().toISOString(),
+          banned_reason: reason || null,
+          paid_member: false
+        }).eq('id', id);
+        break;
+      }
+      case 'unban': {
+        if (!confirm('Lift the ban on this member? They will be able to post and comment again (but will still need to re-pay if their $2 was revoked).')) {
+          b.disabled = false; return;
+        }
+        res = await sb.from('profiles').update({
+          banned: false,
+          banned_at: null,
+          banned_reason: null
+        }).eq('id', id);
+        break;
+      }
+    }
+    if (res?.error) { alert('Action failed: ' + res.error.message); b.disabled = false; return; }
+    // Re-render in place instead of location.reload() (which could strand
+    // the host on a 404 after an action). Falls back to a reload only if
+    // the in-place refresh itself throws.
+    try { await loadAndRender(); }
+    catch (err) { console.error('Refresh after action failed:', err); location.reload(); }
+  });
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

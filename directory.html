@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Australian Business Directory - Roots Grow in the Dark</title>
+<meta name="description" content="Independently owned Australian businesses that passed our vetting framework. No paid placement.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .dir-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 22px 80px; }
+  .dir-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .dir-back:hover { color: var(--ink); }
+
+  .dir-top { text-align: center; margin-bottom: 30px; }
+  .dir-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .dir-h1 { font-family: 'Cinzel', serif; font-size: 34px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .dir-intro { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink-mute); line-height: 1.55; max-width: 660px; margin: 0 auto; font-style: italic; }
+
+  .dir-promise {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 26px 0;
+  }
+  @media (min-width: 700px) { .dir-promise { grid-template-columns: 1fr 1fr 1fr; } }
+  .dir-promise-card {
+    padding: 16px 18px;
+    background: rgba(15,13,11,0.4);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .dir-promise-card h3 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--gold); margin: 0 0 8px; font-weight: 500; }
+  .dir-promise-card p { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0; }
+
+  .dir-controls {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 28px 0 22px;
+    padding: 16px 18px;
+    background: rgba(15,13,11,0.5);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .dir-controls input, .dir-controls select {
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    padding: 9px 12px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    flex: 1 1 200px;
+    box-sizing: border-box;
+  }
+  .dir-controls input:focus, .dir-controls select:focus { outline: none; border-color: var(--gold); }
+
+  .dir-category { margin-top: 32px; }
+  .dir-category h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin: 0 0 8px;
+    font-weight: 500;
+  }
+  .dir-category-desc { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-style: italic; color: var(--ink-mute); margin: 0 0 14px; }
+
+  .dir-listings { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 700px) { .dir-listings { grid-template-columns: 1fr 1fr; } }
+
+  .dir-listing {
+    padding: 18px 20px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    transition: border-color 0.15s;
+  }
+  .dir-listing:hover { border-color: var(--gold); }
+  .dir-listing h3 { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 2px; color: var(--ink); margin: 0 0 6px; font-weight: 500; }
+  .dir-listing-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 8px; }
+  .dir-listing-head-text { flex: 1; min-width: 0; }
+  .dir-logo { width: 64px; height: 64px; object-fit: contain; border-radius: 4px; background: rgba(15,13,11,0.6); padding: 4px; border: 1px solid var(--gold-soft); flex-shrink: 0; }
+  .dir-listing .where { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--gold); margin: 0 0 8px; letter-spacing: 1px; }
+  .dir-listing .what { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 10px; }
+  .dir-listing .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .dir-listing .tag { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1px; color: var(--ink-mute); padding: 3px 8px; background: rgba(0,0,0,0.2); border: 1px solid var(--rule); border-radius: 2px; }
+  .dir-listing .tag.verified { color: var(--gold); border-color: var(--gold-soft); }
+  .dir-listing .contact { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(138, 122, 92, 0.25); }
+  .dir-listing .contact a { color: var(--gold); }
+
+  .dir-empty {
+    padding: 22px 24px;
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    grid-column: 1 / -1;
+  }
+  .dir-empty a { color: var(--gold); }
+
+  .dir-apply {
+    margin-top: 50px;
+    padding: 28px 30px;
+    background: rgba(92, 26, 26, 0.10);
+    border-left: 3px solid var(--oxblood-bright);
+    border-radius: 2px;
+    text-align: center;
+  }
+  .dir-apply h2 { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 3px; color: var(--gold); margin: 0 0 14px; font-weight: 500; }
+  .dir-apply p { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 14px; }
+  .dir-apply a.btn {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    margin: 6px;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .dir-apply a.btn:hover { background: rgba(201, 169, 97, 0.08); }
+</style>
+</head>
+<body class="page-bg">
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<!-- Fixed full-viewport hero background. CSS in styles.css. -->
+<div class="page-bg-layer" aria-hidden="true">
+  <img src="images/community/australian-business-directory.webp" alt="">
+</div>
+<div class="page-bg-overlay" aria-hidden="true"></div>
+<div class="dir-wrap">
+
+  <a href="community.html" style="display:inline-block; margin-bottom:20px; font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; color:var(--ink-mute); text-decoration:none;">&larr; BACK TO COMMUNITY</a>
+
+  <div class="dir-top">
+    <div class="dir-eyebrow">VETTED · LOCAL · INDEPENDENT</div>
+    <h1 class="dir-h1">Where we point people to</h1>
+    <p class="dir-intro">
+      Independently owned Australian businesses that have passed our vetting framework.
+      No paid placement. No sponsor tiers. The list is small and growing.
+    </p>
+  </div>
+
+    <nav style="display:flex; flex-wrap:wrap; gap:10px; margin: 8px 0 26px; padding:14px 16px; background:rgba(15,13,11,0.5); border:1px solid var(--gold-soft); border-radius:3px; align-items:center;">
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-right:6px;">ALSO IN COMMUNITY:</span>
+    <a href="trade.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY TRADE</a>
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--gold); border:1px solid var(--gold); padding:6px 12px; border-radius:2px; background:rgba(201,169,97,0.10); cursor:default;">BUSINESS DIRECTORY</span>
+    <a href="producers.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">LOCAL PRODUCERS & FARMERS</a>
+    <a href="events.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY EVENTS</a>
+    <a href="vetting-framework.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">VETTING</a>
+    </nav>
+
+
+  <div class="dir-promise">
+    <div class="dir-promise-card">
+      <h3>100% AUSTRALIAN-OWNED</h3>
+      <p>Directors and beneficial owners are Australian citizens or PRs. ABN active. ASIC clean.</p>
+    </div>
+    <div class="dir-promise-card">
+      <h3>NO PAID PLACEMENT</h3>
+      <p>We don't sell ranking. We don't accept sponsor tiers. Position is alphabetical within category.</p>
+    </div>
+    <div class="dir-promise-card">
+      <h3>CHECKED, NOT GUESSED</h3>
+      <p>Every listing passed seven checks. <a href="vetting-framework.html">See the vetting framework &rarr;</a></p>
+    </div>
+  </div>
+
+  <div style="margin: 18px 0 22px; padding: 16px 20px; background: rgba(92, 26, 26, 0.10); border-left: 3px solid var(--oxblood-bright); border-radius: 2px;">
+    <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2.5px; color: var(--gold); margin-bottom: 4px;">LOOKING FOR FOOD?</div>
+    <p style="font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); margin: 0; line-height: 1.55;">
+      Eggs, meat, veg, fruit, honey, dairy, fish, grains, preserves — all from Australian-owned local producers. <a href="producers.html" style="color: var(--gold); border-bottom: 1px dotted var(--gold-soft);">Browse the Producers Directory &rarr;</a>
+    </p>
+  </div>
+
+  <div class="dir-controls">
+    <input type="search" id="dir-q" placeholder="Search by name, service, or town">
+    <select id="dir-state">
+      <option value="">All states</option>
+      <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option>
+      <option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
+    </select>
+    <select id="dir-cat">
+      <option value="">All categories</option>
+    </select>
+  </div>
+
+  <div id="dir-content"></div>
+
+  <div class="dir-apply">
+    <h2>RUN AN AUSTRALIAN BUSINESS THAT BELONGS HERE?</h2>
+    <p>The directory is small because vetting takes time. If you're independently owned, Australian-operated, and your business doesn't appear on our <a href="exclusion-list.html">Exclusion List</a>, apply to be listed.</p>
+    <p style="font-size: 14px; color: var(--ink-mute);">Listing is free. Vetting takes around two weeks.</p>
+    <a href="mailto:hello@rootsgrowinthedark.org?subject=Business%20Directory%20Application" class="btn">APPLY TO BE LISTED</a>
+    <a href="vetting-framework.html" class="btn">SEE THE FRAMEWORK</a>
+  </div>
+
+  <div class="dir-apply" style="margin-top: 26px; border-color: var(--gold-soft); background: rgba(15,13,11,0.45);">
+    <h2>KNOW AN AUSTRALIAN BUSINESS WE SHOULD ADD?</h2>
+    <p>Suggest an independently owned, Australian-operated business you trust. We'll run it through the same seven checks as every other listing before it goes live.</p>
+    <p style="font-size: 14px; color: var(--ink-mute);">You don't need to own the business. A name, a state, and a website or ABN is enough to get started.</p>
+    <a href="mailto:hello@rootsgrowinthedark.org?subject=Business%20Directory%20Suggestion&body=Business%20name%3A%20%0AState%3A%20%0AWebsite%20or%20ABN%3A%20%0AWhat%20they%20do%3A%20%0AWhy%20they%20belong%20here%3A%20" class="btn">SUGGEST A BUSINESS</a>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="safety.js"></script>
+<script>
+(async function(){
+  // Load category metadata from the JSON (titles, descriptions, slugs).
+  // Listings themselves come from Supabase so the host can add them live
+  // via admin.html with no redeploy.
+  let data;
+  try {
+    data = await (await fetch('content/directory.json')).json();
+  } catch (err) {
+    document.getElementById('dir-content').innerHTML = '<p style="text-align:center;color:var(--ink-mute);font-family:Cormorant Garamond,serif;padding:40px 0;">Could not load directory. Try refreshing.</p>';
+    return;
+  }
+
+  // Fetch live listings from Supabase (only published ones, RLS enforces this).
+  // Falls back to whatever is in directory.json.listings if Supabase fails.
+  const cfg = window.RGITD_CONFIG || {};
+  if (cfg.IS_LIVE) {
+    try {
+      const mod = await import('https://esm.sh/@supabase/supabase-js@2.45.0');
+      const sb = mod.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+      const { data: rows, error } = await sb.from('directory_listings')
+        .select('*')
+        .eq('published', true)
+        .order('name');
+      if (!error && rows) {
+        data.listings = rows.map(r => ({
+          name: r.name,
+          category: r.category,
+          state: r.state,
+          suburb: r.suburb || '',
+          what: r.what,
+          website: r.website,
+          phone: r.phone,
+          tags: r.tags || [],
+          verified: r.verified
+        }));
+      }
+    } catch (err) {
+      console.warn('Live directory fetch failed, using fallback:', err);
+    }
+  }
+
+  const catSelect = document.getElementById('dir-cat');
+  data.categories.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.slug; opt.textContent = c.label;
+    catSelect.appendChild(opt);
+  });
+
+  function render() {
+    const q = document.getElementById('dir-q').value.toLowerCase().trim();
+    const stateF = document.getElementById('dir-state').value;
+    const catF = catSelect.value;
+    const root = document.getElementById('dir-content');
+    root.innerHTML = '';
+
+    const cats = catF ? data.categories.filter(c => c.slug === catF) : data.categories;
+
+    cats.forEach(cat => {
+      const listings = data.listings
+        .filter(l => l.category === cat.slug)
+        .filter(l => !stateF || l.state === stateF)
+        .filter(l => !q || (l.name + ' ' + (l.tags||[]).join(' ') + ' ' + l.suburb + ' ' + l.what).toLowerCase().includes(q))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      const section = document.createElement('section');
+      section.className = 'dir-category';
+      section.innerHTML = `
+        <h2>${cat.label}</h2>
+        <p class="dir-category-desc">${cat.description}</p>
+        <div class="dir-listings" id="cat-${cat.slug}"></div>
+      `;
+      const grid = section.querySelector('#cat-' + cat.slug);
+
+      if (!listings.length) {
+        grid.innerHTML = `<div class="dir-empty">No listings here yet. <a href="mailto:hello@rootsgrowinthedark.org?subject=Business%20Directory%20Application%20-%20${encodeURIComponent(cat.label)}">Be the first in ${cat.label} &rarr;</a></div>`;
+      } else {
+        listings.forEach(l => {
+          const tags = (l.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+          const verified = l.verified ? '<span class="tag verified">✓ VETTED</span>' : '';
+          const contact = [
+            l.website ? `<a href="${l.website}" target="_blank" rel="noopener">Website</a>` : '',
+            l.phone ? `<a href="tel:${l.phone.replace(/\s+/g, '')}">${l.phone}</a>` : '',
+            l.email ? `<a href="mailto:${l.email}">${l.email}</a>` : ''
+          ].filter(Boolean).join(' &middot; ');
+          const card = document.createElement('article');
+          card.className = 'dir-listing';
+          const logoHtml = l.logo
+            ? `<img src="${l.logo}" alt="" class="dir-logo" onerror="this.style.display='none'">`
+            : '';
+          card.innerHTML = `
+            <div class="dir-listing-head">
+              ${logoHtml}
+              <div class="dir-listing-head-text">
+                <h3>${l.name}</h3>
+                <div class="where">${l.suburb}${l.suburb ? ', ' : ''}${l.state}</div>
+              </div>
+            </div>
+            <p class="what">${l.what}</p>
+            <div class="tags">${verified}${tags}</div>
+            ${contact ? `<div class="contact">${contact}</div>` : ''}
+          `;
+          grid.appendChild(card);
+        });
+      }
+      root.appendChild(section);
+    });
+  }
+
+  document.getElementById('dir-q').addEventListener('input', render);
+  document.getElementById('dir-state').addEventListener('change', render);
+  catSelect.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

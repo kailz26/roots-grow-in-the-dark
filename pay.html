@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become an active member - Roots Grow in the Dark</title>
+<meta name="description" content="One-time $2 contribution. Keeps bots out. The project does not earn from member exchanges.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .pay-wrap { max-width: 540px; margin: 60px auto; padding: 36px 32px; background: rgba(15, 13, 11, 0.5); border: 1px solid var(--gold-soft); border-radius: 3px; text-align: center; }
+  .pay-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .pay-amount { font-family: 'Cinzel', serif; font-size: 64px; letter-spacing: 6px; color: var(--ink); margin: 0 0 6px; font-weight: 500; }
+  .pay-amount small { display: inline-block; font-size: 14px; letter-spacing: 4px; color: var(--gold-soft); margin-left: 4px; vertical-align: top; margin-top: 16px; }
+  .pay-sub { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-soft); line-height: 1.7; margin: 8px auto 22px; font-style: italic; }
+  .pay-body { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-mute); line-height: 1.7; text-align: left; padding: 18px 20px; background: rgba(0,0,0,0.18); border-left: 2px solid var(--gold-soft); margin-bottom: 22px; }
+  .pay-body strong { color: var(--ink); font-weight: 500; }
+  .pay-btn { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 14px 32px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px; text-decoration: none; border-radius: 2px; cursor: pointer; }
+  .pay-btn:hover { background: rgba(201, 169, 97, 0.08); }
+  .pay-btn:disabled { opacity: 0.5; cursor: default; }
+  .pay-cancel { display: block; margin-top: 18px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .pay-cancel:hover { color: var(--ink-soft); }
+  .pay-status { margin-top: 16px; min-height: 22px; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-mute); }
+  .pay-loading { padding: 60px 0; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <div class="pay-wrap" id="pay-wrap">
+    <div id="pay-loading" class="pay-loading">Loading…</div>
+
+    <div id="pay-ready" style="display: none;">
+      <div class="pay-eyebrow">ACTIVATE YOUR MEMBERSHIP</div>
+      <div class="pay-amount">$2<small>AUD</small></div>
+      <p class="pay-sub">A one-time contribution. It unlocks posting and commenting in the community trade.</p>
+
+      <div class="pay-body">
+        <strong>Why we ask for this:</strong> a $2 payment is enough friction to keep bots out and signal you are real. It is a one-time charge — not a subscription.
+        <br><br>
+        <strong>Where the money goes:</strong> not to me. The project does not earn from your trades the way Airtasker and similar platforms do. Your $2 covers the small Stripe processing fee and the running costs of keeping the community side online — email, hosting, the tools that send your messages.
+        <br><br>
+        <strong>If $2 is a stretch right now:</strong> email <a href="mailto:hello@rootsgrowinthedark.org" style="color: var(--gold);">hello@rootsgrowinthedark.org</a> and we can activate you without payment. No questions.
+      </div>
+
+      <button id="pay-btn" class="pay-btn">PAY $2 ON STRIPE</button>
+      <a href="member-dashboard.html" class="pay-cancel">NOT NOW</a>
+      <div class="pay-status" id="pay-status"></div>
+    </div>
+
+    <div id="pay-already" style="display: none;">
+      <div class="pay-eyebrow">ALREADY ACTIVE</div>
+      <h1 style="font-family: 'Cinzel', serif; font-size: 22px; color: var(--ink); letter-spacing: 3px; margin: 0 0 16px;">YOU'RE GOOD</h1>
+      <p class="pay-sub">You are already an active member. Nothing more to pay.</p>
+      <a href="member-dashboard.html" class="pay-btn">BACK TO DASHBOARD</a>
+    </div>
+
+    <div id="pay-success" style="display: none;">
+      <div class="pay-eyebrow">PAYMENT RECEIVED</div>
+      <h1 style="font-family: 'Cinzel', serif; font-size: 22px; color: var(--gold); letter-spacing: 3px; margin: 0 0 16px;">WELCOME IN</h1>
+      <p class="pay-sub">Your membership is active. You can now post listings and comment.</p>
+      <a href="member-dashboard.html" class="pay-btn">OPEN YOUR DASHBOARD</a>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="member-layer.js"></script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+
+  const user = await window.RGITD_AUTH.requireAuth('pay.html' + location.search);
+  if (!user) throw new Error('auth required');
+
+  const params = new URLSearchParams(location.search);
+  const cameFromCheckout = params.get('paid') === '1';
+  const cfg = window.RGITD_CONFIG;
+
+  // If we just returned from Stripe success, give the webhook a beat then refresh profile
+  if (cameFromCheckout) {
+    document.getElementById('pay-loading').textContent = 'Confirming payment…';
+    let profile = null;
+    for (let i = 0; i < 8; i++) {
+      profile = await window.RGITD_AUTH.getProfile(true);
+      if (profile?.paid_member) break;
+      await new Promise(r => setTimeout(r, 800));
+    }
+    document.getElementById('pay-loading').style.display = 'none';
+    if (profile?.paid_member) {
+      document.getElementById('pay-success').style.display = 'block';
+    } else {
+      // Webhook hasn't landed yet — show normal state with a hint
+      document.getElementById('pay-status').textContent = 'Payment may take up to a minute to confirm. Refresh in a moment if the page still asks for payment.';
+      document.getElementById('pay-ready').style.display = 'block';
+    }
+  } else {
+    const profile = await window.RGITD_AUTH.getProfile();
+    document.getElementById('pay-loading').style.display = 'none';
+    if (profile?.paid_member) {
+      document.getElementById('pay-already').style.display = 'block';
+    } else {
+      document.getElementById('pay-ready').style.display = 'block';
+    }
+  }
+
+  const payBtn = document.getElementById('pay-btn');
+  if (payBtn) payBtn.addEventListener('click', startCheckout);
+
+  async function startCheckout() {
+    const status = document.getElementById('pay-status');
+    payBtn.disabled = true;
+    status.textContent = 'Opening Stripe…';
+    try {
+      const sb = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+      const { data: { session } } = await sb.auth.getSession();
+      const next = params.get('next') || '/member-dashboard.html';
+      let r;
+      try {
+        r = await fetch(cfg.SUPABASE_URL + '/functions/v1/create-checkout-session', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + session.access_token,
+            'apikey': cfg.SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({ next })
+        });
+      } catch (netErr) {
+        // Network/CORS failure usually means the Edge Function isn't deployed yet
+        showNotReady();
+        return;
+      }
+      if (r.status === 404) { showNotReady(); return; }
+      let data;
+      try { data = await r.json(); } catch (_) { showNotReady(); return; }
+      if (!r.ok) {
+        if (/no body|stripe|not configured/i.test(data.error || '')) { showNotReady(); return; }
+        throw new Error(data.error || 'Checkout failed');
+      }
+      if (data.already_paid) { location.href = data.redirect; return; }
+      location.href = data.url;
+    } catch (err) {
+      console.error(err);
+      payBtn.disabled = false;
+      status.textContent = err.message || 'Could not start checkout. Please try again.';
+    }
+  }
+
+  function showNotReady() {
+    payBtn.disabled = true;
+    payBtn.textContent = 'PAYMENT UNAVAILABLE RIGHT NOW';
+    const status = document.getElementById('pay-status');
+    status.innerHTML = 'Something went wrong on our end and we couldn\'t open the payment page. <br>Email <a href="mailto:hello@rootsgrowinthedark.org" style="color: var(--gold);">hello@rootsgrowinthedark.org</a> and we will activate your membership manually. No payment needed.';
+    status.style.color = 'var(--ink-soft)';
+    status.style.fontStyle = 'normal';
+    status.style.lineHeight = '1.7';
+  }
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listing - Roots Grow in the Dark</title>
+<meta name="description" content="A trade listing in the Roots Grow in the Dark community.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .ls-wrap { max-width: 880px; margin: 36px auto; padding: 0 24px; }
+  .ls-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .ls-back:hover { color: var(--gold); }
+  .ls-loading { text-align: center; padding: 80px 0; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+  .ls-head { background: rgba(15, 13, 11, 0.5); border: 1px solid var(--gold-soft); border-radius: 3px; padding: 28px 30px; margin-bottom: 22px; }
+  .ls-head.sensitive { border-left: 3px solid var(--oxblood-bright); }
+  .ls-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ls-meta-left { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .ls-cat { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--gold); }
+  .ls-loc { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); }
+  .ls-status { padding: 4px 12px; border-radius: 999px; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; }
+  .ls-status-open { color: var(--gold); border: 1px solid var(--gold); }
+  .ls-status-in_progress { color: var(--ink-soft); border: 1px solid var(--ink-mute); }
+  .ls-status-awaiting_confirmation { color: #c9a961; border: 1px solid #c9a961; background: rgba(201, 169, 97, 0.06); }
+  .ls-status-complete { color: var(--ink-mute); border: 1px solid var(--rule); }
+  .ls-title { font-family: 'Cinzel', serif; font-size: 26px; letter-spacing: 2px; color: var(--ink); margin: 0 0 8px; font-weight: 500; line-height: 1.3; }
+  .ls-by { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-mute); font-style: italic; margin-bottom: 18px; }
+  .ls-by .helpful-count { font-style: normal; color: var(--gold-soft); font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 1px; margin-left: 8px; }
+  .ls-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 18px; }
+  .ls-pair > div { padding: 16px 18px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--rule); border-radius: 2px; }
+  .ls-pair strong { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold-soft); margin-bottom: 6px; }
+  .ls-pair p { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); line-height: 1.55; margin: 0; }
+  .ls-desc { padding: 16px 18px; background: rgba(0, 0, 0, 0.18); border-left: 2px solid var(--gold-soft); font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); line-height: 1.65; }
+
+  .ls-actions { background: rgba(15, 13, 11, 0.4); border: 1px solid var(--rule); border-radius: 3px; padding: 18px 22px; margin-bottom: 22px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .ls-act-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); margin-right: 6px; }
+  .ls-btn { background: transparent; border: 1px solid var(--gold-soft); color: var(--ink-soft); padding: 8px 16px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; cursor: pointer; border-radius: 2px; transition: all 0.15s; }
+  .ls-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .ls-btn-primary { border-color: var(--gold); color: var(--gold); }
+  .ls-btn-primary:hover { background: rgba(201, 169, 97, 0.08); }
+  .ls-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .ls-thread { background: rgba(15, 13, 11, 0.5); border: 1px solid var(--gold-soft); border-radius: 3px; padding: 28px 30px; }
+  .ls-thread-label { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 18px; }
+  .ls-thread-label svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .ls-comment { padding: 14px 16px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--rule); border-radius: 2px; margin-bottom: 12px; }
+  .ls-comment.is-owner { border-left: 3px solid var(--gold); background: rgba(201, 169, 97, 0.04); }
+  .ls-comment-meta { display: flex; justify-content: space-between; align-items: center; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); margin-bottom: 6px; }
+  .ls-comment-meta strong { color: var(--ink); font-weight: 500; }
+  .ls-comment-body { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); line-height: 1.55; white-space: pre-wrap; }
+  .ls-no-comments { padding: 22px 16px; text-align: center; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+  .ls-comment-form { margin-top: 16px; }
+  .ls-comment-form textarea { width: 100%; padding: 11px 14px; background: transparent; border: 1px solid var(--gold-soft); border-radius: 2px; color: var(--ink); font-family: 'Cormorant Garamond', serif; font-size: 16px; box-sizing: border-box; resize: vertical; min-height: 80px; }
+  .ls-comment-form-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 12px; flex-wrap: wrap; }
+  .ls-comment-hint { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); font-style: italic; }
+  .ls-comment-gate { padding: 16px 18px; margin-top: 16px; background: rgba(92, 26, 26, 0.10); border-left: 3px solid var(--oxblood-bright); font-family: 'Cormorant Garamond', serif; color: var(--ink-soft); }
+  .ls-comment-gate a { color: var(--gold); }
+
+  .ls-modal-overlay { position: fixed; inset: 0; background: rgba(10, 9, 8, 0.85); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .ls-modal { max-width: 520px; width: 100%; background: var(--bg); border: 1px solid var(--gold); border-radius: 3px; padding: 28px 30px; max-height: 90vh; overflow-y: auto; }
+  .ls-modal h2 { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 3px; color: var(--gold); margin: 0 0 14px; font-weight: 500; }
+  .ls-modal p { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
+  .ls-modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .ls-modal label { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--ink-mute); margin: 14px 0 6px; }
+  .ls-modal input, .ls-modal textarea { width: 100%; padding: 10px 12px; background: transparent; border: 1px solid var(--gold-soft); border-radius: 2px; color: var(--ink); font-family: 'Cormorant Garamond', serif; font-size: 16px; box-sizing: border-box; }
+  .ls-modal textarea { resize: vertical; min-height: 70px; }
+  .ls-modal .warn-box { padding: 12px 14px; background: rgba(92, 26, 26, 0.12); border-left: 3px solid var(--oxblood-bright); font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); margin: 16px 0; line-height: 1.6; }
+  .ls-modal .slot-tag { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold-soft); }
+  .ls-reveal-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid var(--gold-soft); color: var(--ink-soft); padding: 5px 12px; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; cursor: pointer; border-radius: 999px; margin-left: 10px; transition: all 0.15s; }
+  .ls-reveal-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .ls-reveal-btn svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+  .ls-reveal-btn:disabled { opacity: 0.35; cursor: default; }
+  .ls-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 20px; background: var(--bg); border: 1px solid var(--gold); color: var(--gold); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; border-radius: 3px; z-index: 1001; }
+
+  @media (max-width: 600px) {
+    .ls-pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <div class="ls-wrap">
+    <a href="trade.html" class="ls-back" id="ls-back-link">← BACK TO LISTINGS</a>
+    <div id="ls-loading" class="ls-loading">Loading listing…</div>
+    <div id="ls-content" style="display: none;"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="member-layer.js"></script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+
+  const cfg = window.RGITD_CONFIG;
+  const sb = cfg.IS_LIVE ? createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } }) : null;
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  if (!id) {
+    document.getElementById('ls-loading').textContent = 'No listing specified.';
+    throw new Error('No id');
+  }
+
+  let listing = null, comments = [], categories = [], me = null, myProfile = null, revealUsage = {}, helpfulGiven = new Set();
+
+  function escape(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  // Strip phone numbers and emails from listing text for non-paying viewers.
+  // Paid members see everything (and can use the contact reveal). Anyone else
+  // sees redacted markers. Members are guided to NOT put contacts in listing
+  // bodies but this is a safety net for when they do anyway.
+  function scrubContact(s, viewerIsPaidMember) {
+    if (viewerIsPaidMember) return s;
+    let out = String(s || '');
+    // emails: anything@anything.tld
+    out = out.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email hidden — sign in + $2 to reveal]');
+    // AU phone numbers — mobile + landline + international
+    out = out.replace(/(?:\+?61\s?|0)[2-9]\s?[\d\s().-]{7,12}\d/g, '[phone hidden — sign in + $2 to reveal]');
+    return out;
+  }
+  function timeAgo(iso) {
+    if (!iso) return '';
+    const sec = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+    if (sec < 60) return 'just now';
+    if (sec < 3600) return Math.floor(sec / 60) + ' min ago';
+    if (sec < 86400) return Math.floor(sec / 3600) + ' h ago';
+    if (sec < 604800) return Math.floor(sec / 86400) + ' d ago';
+    return new Date(iso).toLocaleDateString('en-AU', { month: 'short', day: 'numeric' });
+  }
+
+  // Back link remembers where you came from. Arriving from a dashboard
+  // returns you to that dashboard, not to the public listings feed
+  // (Kayla kept getting stranded after clicking VIEW from moderation).
+  (function () {
+    const back = document.getElementById('ls-back-link');
+    if (!back || !document.referrer) return;
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.origin !== location.origin) return;
+      const page = ref.pathname.split('/').pop();
+      const map = {
+        'host-dashboard.html': '← BACK TO HOST DASHBOARD',
+        'member-dashboard.html': '← BACK TO MY DASHBOARD'
+      };
+      if (map[page]) {
+        back.textContent = map[page];
+        back.href = page;
+      }
+    } catch (_) { /* keep default */ }
+  })();
+
+  async function load() {
+    if (!sb) {
+      document.getElementById('ls-loading').textContent = 'Backend not configured. Once Supabase is wired up, this listing will load here.';
+      return;
+    }
+    let [{ data: listingData, error: listingErr }, { data: catData }] = await Promise.all([
+      sb.from('listings_public').select('*').eq('id', id).maybeSingle(),
+      sb.from('listing_categories').select('*')
+    ]);
+    me = await window.RGITD_AUTH.getUser();
+    if (me) myProfile = await window.RGITD_AUTH.getProfile();
+
+    // The public view deliberately hides closed/archived listings, but the
+    // owner and the host must still be able to open their OWN archive
+    // entries ("everything that's done needs an archive I can view").
+    // Fall back to the table, where the owner/host read policies decide.
+    if (!listingData && me) {
+      const { data: mineData } = await sb.from('trade_offers').select('*').eq('id', id).maybeSingle();
+      if (mineData) {
+        listingData = mineData;
+        listingErr = null;
+        // The view-only fields are absent on the raw table row; fill the
+        // owner name so the page doesn't say "by a member" to its owner.
+        if (me.id === mineData.user_id && myProfile) {
+          listingData.owner_name = myProfile.display_name;
+          listingData.owner_helpful_count = myProfile.helpful_count || 0;
+        } else {
+          const { data: name } = await sb.rpc('listing_owner_name', { uid: mineData.user_id });
+          if (name) listingData.owner_name = name;
+        }
+      }
+    }
+
+    if (listingErr || !listingData) {
+      document.getElementById('ls-loading').textContent = 'Listing not found or no longer available.';
+      return;
+    }
+    listing = listingData;
+    categories = catData || [];
+    // Two-step fetch: get comments first, then profiles separately.
+    // The one-shot PostgREST join can silently drop rows if the joined
+    // profiles row is blocked by RLS, which was causing comments to
+    // appear invisible even when they existed in the database.
+    const { data: commentsData, error: commentsErr } = await sb.from('listing_comments')
+      .select('id, user_id, body, is_owner, created_at')
+      .eq('listing_id', id)
+      .order('created_at');
+    if (commentsErr) console.warn('comments fetch failed:', commentsErr);
+    comments = commentsData || [];
+
+    if (comments.length) {
+      const uniqUsers = [...new Set(comments.map(c => c.user_id))];
+      const { data: profs } = await sb.from('profiles')
+        .select('id, display_name, helpful_count')
+        .in('id', uniqUsers);
+      const profMap = {};
+      (profs || []).forEach(p => { profMap[p.id] = p; });
+      comments = comments.map(c => ({ ...c, profiles: profMap[c.user_id] || null }));
+    }
+    if (me) {
+      const { data: myReveals } = await sb.from('contact_reveals').select('to_user_id').eq('listing_id', id).eq('from_user_id', me.id);
+      revealUsage = {};
+      (myReveals || []).forEach(r => { revealUsage[r.to_user_id] = (revealUsage[r.to_user_id] || 0) + 1; });
+      const { data: myHelpful } = await sb.from('helpful_marks').select('to_user_id').eq('listing_id', id).eq('from_user_id', me.id);
+      helpfulGiven = new Set((myHelpful || []).map(h => h.to_user_id));
+    }
+    render();
+  }
+
+  function render() {
+    const cat = categories.find(c => c.slug === listing.category);
+    const isMine = me && me.id === listing.user_id;
+    const isInProgressWith = me && listing.in_progress_with === me.id;
+    const isParticipant = isMine || isInProgressWith;
+    const canComment = me && myProfile && myProfile.paid_member && listing.status !== 'complete' && listing.status !== 'closed';
+    const isPaid = !!(myProfile && myProfile.paid_member);  // controls contact scrub
+    const sensClass = (listing.sensitive || (cat && cat.is_sensitive)) ? ' sensitive' : '';
+    const statusKey = listing.status || 'open';
+    const statusLabel = statusKey.replace(/_/g, ' ');
+
+    const content = document.getElementById('ls-content');
+    content.innerHTML = `
+      ${statusKey === 'closed' ? `
+      <div style="margin-bottom: 18px; padding: 12px 18px; border: 1px solid rgba(122,36,36,0.55); border-radius: 3px; background: rgba(92,26,26,0.12); font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft);">
+        <strong style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2.5px; color: #c97a7a;">ARCHIVED</strong> &middot;
+        This listing was removed from public view. Only you and the host can open it. It stays in your archive as a record.
+      </div>` : ''}
+      <div class="ls-head${sensClass}">
+        <div class="ls-meta-row">
+          <div class="ls-meta-left">
+            <span class="ls-cat">${escape(cat ? cat.label : listing.category || '')}</span>
+            <span class="ls-loc">${escape([listing.suburb, listing.state].filter(Boolean).join(' · '))}</span>
+          </div>
+          <span class="ls-status ls-status-${statusKey}">${escape(statusLabel)}</span>
+        </div>
+        <h1 class="ls-title">${escape(scrubContact(listing.title, isPaid))}</h1>
+        <div class="ls-by">by ${escape(listing.owner_name || 'a member')}${listing.owner_helpful_count ? `<span class="helpful-count">${listing.owner_helpful_count} helpful</span>` : ''}</div>
+        <div class="ls-pair">
+          <div><strong>Offering</strong><p>${escape(scrubContact(listing.i_offer, isPaid))}</p></div>
+          <div><strong>Looking for</strong><p>${escape(scrubContact(listing.i_want, isPaid))}</p></div>
+        </div>
+        ${listing.description ? `<div class="ls-desc">${escape(scrubContact(listing.description, isPaid))}</div>` : ''}
+      </div>
+
+      ${isParticipant ? renderParticipantActions() : ''}
+
+      <div class="ls-thread">
+        <div class="ls-thread-label">
+          <svg viewBox="0 0 24 24"><path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/></svg>
+          CONVERSATION (${comments.length})
+        </div>
+        ${comments.length === 0
+          ? `<div class="ls-no-comments">No comments yet. ${canComment ? 'Be the first to respond.' : ''}</div>`
+          : comments.map(c => {
+              const isOther = me && c.user_id !== me.id;
+              const canReveal = isOther && myProfile && myProfile.paid_member;
+              const used = revealUsage[c.user_id] || 0;
+              const slotsLeft = 2 - used;
+              const revealBtn = canReveal && slotsLeft > 0
+                ? `<button class="ls-reveal-btn" data-reveal-to="${c.user_id}" data-reveal-name="${escape(c.profiles?.display_name || 'A member')}"><svg viewBox="0 0 24 24"><path d="M3 6 H21 V18 H3 Z M3 6 L12 13 L21 6"/></svg>SHARE MY CONTACT</button>`
+                : (canReveal && slotsLeft === 0 ? `<span class="slot-tag" style="margin-left:10px;">2/2 SHARED — ASK HOST FOR MORE</span>` : '');
+              const canMarkHelpful = isOther && myProfile && myProfile.paid_member;
+              const alreadyHelpful = helpfulGiven.has(c.user_id);
+              const helpfulBtn = canMarkHelpful
+                ? (alreadyHelpful
+                    ? `<span class="ls-reveal-btn" style="opacity:0.6; cursor:default;"><svg viewBox="0 0 24 24"><path d="M7 20 H4 V10 H7 M7 20 L10 11 L11 4 Q12 4 13 6 L12 10 H18 Q20 10 20 12 L18 20 Z"/></svg>MARKED HELPFUL</span>`
+                    : `<button class="ls-reveal-btn ls-helpful-btn" data-helpful-to="${c.user_id}"><svg viewBox="0 0 24 24"><path d="M7 20 H4 V10 H7 M7 20 L10 11 L11 4 Q12 4 13 6 L12 10 H18 Q20 10 20 12 L18 20 Z"/></svg>MARK HELPFUL</button>`)
+                : '';
+              const isMyComment = me && me.id === c.user_id;
+              const isHost = window.RGITD_AUTH && window.RGITD_AUTH.isHost && window.RGITD_AUTH.isHost(myProfile);
+              const canEdit = isMyComment || isHost;
+              const canDelete = isMyComment || isHost;
+              const editBtn = canEdit
+                ? `<button class="ls-comment-edit" data-edit-comment="${c.id}" title="${isMyComment ? 'Edit your comment' : 'Host: edit this comment'}" style="background:transparent; border:none; color:var(--ink-mute); font-family:'Cinzel',serif; font-size:9px; letter-spacing:1.5px; cursor:pointer; padding:2px 6px; margin-left:8px; opacity:0.65;">EDIT</button>`
+                : '';
+              const deleteBtn = canDelete
+                ? `<button class="ls-comment-delete" data-delete-comment="${c.id}" title="${isMyComment ? 'Delete your comment' : 'Host: remove this comment'}" style="background:transparent; border:none; color:var(--ink-mute); font-family:'Cinzel',serif; font-size:9px; letter-spacing:1.5px; cursor:pointer; padding:2px 6px; margin-left:4px; opacity:0.65;">DELETE</button>`
+                : '';
+              return `
+            <div class="ls-comment${c.is_owner ? ' is-owner' : ''}" data-comment-id="${c.id}">
+              <div class="ls-comment-meta">
+                <strong>${escape(c.profiles?.display_name || 'A member')}${c.is_owner ? ' · poster' : ''}${revealBtn}${helpfulBtn}</strong>
+                <span>${timeAgo(c.created_at)}${editBtn}${deleteBtn}</span>
+              </div>
+              <div class="ls-comment-body" data-comment-body="${c.id}" data-original="${escape(c.body || '')}">${escape(scrubContact(c.body, isPaid))}</div>
+            </div>
+          `;
+            }).join('')}
+        ${renderCommentForm(canComment)}
+      </div>
+    `;
+    document.getElementById('ls-loading').style.display = 'none';
+    content.style.display = 'block';
+
+    wireUp();
+  }
+
+  function renderParticipantActions() {
+    const isMine = me.id === listing.user_id;
+    const isInProgressWith = listing.in_progress_with === me.id;
+    if (listing.status === 'complete' || listing.status === 'closed') return '';
+    let buttons = '';
+    if (isMine && listing.status === 'open' && !listing.in_progress_with) {
+      buttons += `<span class="ls-act-label">ONLY YOU SEE THESE</span>`
+             + `<button class="ls-btn" id="ls-pause-btn" title="Hide from the browse feed. Un-pause to relist.">PAUSE</button>`
+             + `<button class="ls-btn ls-btn-primary" id="ls-owner-complete-btn" title="Someone got what they needed. Archive as complete.">MARK COMPLETE</button>`
+             + `<button class="ls-btn" id="ls-close-btn" title="Remove this listing. Goes to your archive but no longer active.">REMOVE</button>`;
+    } else if (isMine) {
+      buttons += `<span class="ls-act-label">ONLY YOU SEE THIS · in progress</span>`;
+    }
+    if (isInProgressWith) {
+      buttons += `<span class="ls-act-label">YOU'RE EXCHANGING</span>`;
+    }
+    if (listing.in_progress_with) {
+      buttons += `<button class="ls-btn ls-btn-primary" id="ls-complete-btn">MARK COMPLETE</button>`;
+    }
+    if (!buttons) return '';
+    return `<div class="ls-actions">${buttons}</div>`;
+  }
+
+  function renderCommentForm(canComment) {
+    if (canComment) {
+      return `
+        <form class="ls-comment-form" id="ls-comment-form">
+          <textarea name="body" required maxlength="1500" placeholder="Reply to ${escape(listing.owner_name || 'this listing')}…"></textarea>
+          <div class="ls-comment-form-row">
+            <span class="ls-comment-hint">Keep it kind. Don't share phone or email here — use the contact share button instead.</span>
+            <button type="submit" class="ls-btn ls-btn-primary">POST COMMENT</button>
+          </div>
+        </form>
+      `;
+    }
+    if (!me) {
+      return `<div class="ls-comment-gate">Sign in to comment. <a href="login.html?next=${encodeURIComponent('listing.html?id=' + id)}">Sign in →</a></div>`;
+    }
+    if (!myProfile?.paid_member) {
+      return `<div class="ls-comment-gate">Commenting is for active members. One-time $2 contribution unlocks posting and replying. <a href="pay.html?next=${encodeURIComponent('listing.html?id=' + id)}">Activate →</a></div>`;
+    }
+    if (listing.status === 'complete' || listing.status === 'closed') {
+      return `<div class="ls-no-comments">This listing is closed to new comments.</div>`;
+    }
+    return '';
+  }
+
+  function wireUp() {
+    const form = document.getElementById('ls-comment-form');
+    if (form) form.addEventListener('submit', onComment);
+    const completeBtn = document.getElementById('ls-complete-btn');
+    if (completeBtn) completeBtn.addEventListener('click', onComplete);
+    const pauseBtn = document.getElementById('ls-pause-btn');
+    if (pauseBtn) pauseBtn.addEventListener('click', () => updateStatus('paused'));
+    const closeBtn = document.getElementById('ls-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', () => {
+      if (confirm('Remove this listing? It moves to your archive but no longer shows in the browse feed. If you just want to pause it, use PAUSE instead.')) {
+        updateStatus('closed');
+      }
+    });
+    const ownerCompleteBtn = document.getElementById('ls-owner-complete-btn');
+    if (ownerCompleteBtn) ownerCompleteBtn.addEventListener('click', () => {
+      if (confirm('Mark this listing as complete? It moves to your archive as a completed exchange. Use this when someone got what they needed.')) {
+        updateStatus('complete');
+      }
+    });
+    document.querySelectorAll('.ls-reveal-btn[data-reveal-to]').forEach(b => {
+      b.addEventListener('click', () => openRevealModal(b.dataset.revealTo, b.dataset.revealName));
+    });
+    document.querySelectorAll('.ls-helpful-btn').forEach(b => {
+      b.addEventListener('click', () => onHelpful(b.dataset.helpfulTo, b));
+    });
+    document.querySelectorAll('[data-delete-comment]').forEach(b => {
+      b.addEventListener('click', async () => {
+        const commentId = b.getAttribute('data-delete-comment');
+        if (!confirm('Delete this comment? This cannot be undone.')) return;
+        b.disabled = true;
+        const { error } = await sb.from('listing_comments').delete().eq('id', commentId);
+        if (error) { alert('Could not delete: ' + error.message); b.disabled = false; return; }
+        await load();
+      });
+    });
+    document.querySelectorAll('[data-edit-comment]').forEach(b => {
+      b.addEventListener('click', () => {
+        const commentId = b.getAttribute('data-edit-comment');
+        const bodyEl = document.querySelector('[data-comment-body="' + commentId + '"]');
+        if (!bodyEl || bodyEl.dataset.editing === '1') return;
+        bodyEl.dataset.editing = '1';
+        const original = bodyEl.getAttribute('data-original') || '';
+        bodyEl.innerHTML =
+          '<textarea class="ls-comment-edit-ta" maxlength="1500" style="width:100%; min-height:80px; padding:10px 12px; background:transparent; border:1px solid var(--gold-soft); border-radius:2px; color:var(--ink); font-family:\'Cormorant Garamond\',serif; font-size:15px; line-height:1.6; resize:vertical;"></textarea>' +
+          '<div style="display:flex; gap:8px; margin-top:8px; justify-content:flex-end;">' +
+            '<button data-edit-cancel="' + commentId + '" class="ls-btn" type="button">CANCEL</button>' +
+            '<button data-edit-save="' + commentId + '" class="ls-btn ls-btn-primary" type="button">SAVE</button>' +
+          '</div>';
+        const ta = bodyEl.querySelector('textarea');
+        ta.value = original;
+        ta.focus();
+        bodyEl.querySelector('[data-edit-cancel]').addEventListener('click', () => {
+          bodyEl.dataset.editing = '';
+          bodyEl.innerHTML = escape(scrubContact(original, isPaid));
+        });
+        bodyEl.querySelector('[data-edit-save]').addEventListener('click', async () => {
+          const newBody = ta.value.trim();
+          if (!newBody) { alert('Comment cannot be empty. Use DELETE if you want to remove it.'); return; }
+          if (newBody === original) { bodyEl.dataset.editing = ''; bodyEl.innerHTML = escape(scrubContact(original, isPaid)); return; }
+          const { error } = await sb.from('listing_comments').update({ body: newBody }).eq('id', commentId);
+          if (error) { alert('Could not save: ' + error.message); return; }
+          await load();
+        });
+      });
+    });
+  }
+
+  async function onHelpful(toUserId, btn) {
+    btn.disabled = true;
+    const { error } = await sb.from('helpful_marks').insert({
+      listing_id: id,
+      from_user_id: me.id,
+      to_user_id: toUserId
+    });
+    if (error) {
+      btn.disabled = false;
+      alert('Could not mark helpful: ' + error.message);
+      return;
+    }
+    helpfulGiven.add(toUserId);
+    await load();
+  }
+
+  function openRevealModal(toUserId, toName) {
+    const used = revealUsage[toUserId] || 0;
+    const slotsLeft = 2 - used;
+    const myEmail = me.email || '';
+    const myPhone = myProfile.phone || '';
+    const overlay = document.createElement('div');
+    overlay.className = 'ls-modal-overlay';
+    overlay.innerHTML = `
+      <div class="ls-modal">
+        <h2>SHARE YOUR CONTACT WITH ${escape(toName).toUpperCase()}</h2>
+        <p>This sends your details by email to ${escape(toName)}. They will see your name, email, and (optionally) phone. They will NOT be shown in this thread.</p>
+        <p class="slot-tag">SLOT ${used + 1} OF 2 · ${slotsLeft} REMAINING WITH THIS PERSON</p>
+        <form id="reveal-form">
+          <label>Your email (will be sent)</label>
+          <input type="email" name="email" required value="${escape(myEmail)}">
+          <label>Your phone (optional)</label>
+          <input type="tel" name="phone" value="${escape(myPhone)}" placeholder="e.g. 04xx xxx xxx">
+          <label>A short message (optional)</label>
+          <textarea name="message" maxlength="500" placeholder="Anything you want them to know — when you're available, etc."></textarea>
+          <div class="warn-box"><strong>Check before sending.</strong> Once you send, this counts as a slot. If you used the wrong email or change of mind, the host can release a new slot but only on request — there is no &quot;undo&quot;.</div>
+          <div class="ls-modal-actions">
+            <button type="submit" class="ls-btn ls-btn-primary">SEND CONTACT</button>
+            <button type="button" class="ls-btn" id="reveal-cancel">CANCEL</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    document.getElementById('reveal-cancel').addEventListener('click', () => overlay.remove());
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+    document.getElementById('reveal-form').addEventListener('submit', (e) => onReveal(e, toUserId, toName, overlay));
+  }
+
+  async function onReveal(e, toUserId, toName, overlay) {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim() || null;
+    const message = form.message.value.trim() || null;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'SENDING…';
+    try {
+      const fnUrl = cfg.SUPABASE_URL + '/functions/v1/share-contact';
+      const { data: { session } } = await sb.auth.getSession();
+      const r = await fetch(fnUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + session.access_token,
+          'apikey': cfg.SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ listing_id: id, to_user_id: toUserId, email, phone, message })
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({ error: 'Send failed' }));
+        throw new Error(err.error || 'Send failed');
+      }
+      overlay.remove();
+      showToast('SENT — ' + toName.toUpperCase() + ' WILL HEAR FROM YOU');
+      await load();
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'SEND CONTACT';
+      alert(err.message || 'Could not send. Please try again.');
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'ls-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+
+  async function onComment(e) {
+    e.preventDefault();
+    const form = e.target;
+    const body = form.body.value.trim();
+    if (!body) return;
+    const payload = {
+      listing_id: id,
+      user_id: me.id,
+      body: body,
+      is_owner: me.id === listing.user_id
+    };
+    const { error } = await sb.from('listing_comments').insert(payload);
+    if (error) { alert('Could not post comment: ' + error.message); return; }
+    form.body.value = '';
+    await load();
+  }
+
+  async function onComplete() {
+    if (!confirm('Mark this exchange complete? Both sides need to confirm before it archives.')) return;
+    const { error } = await sb.from('listing_completions').insert({ listing_id: id, user_id: me.id });
+    if (error) { alert('Could not mark complete: ' + error.message); return; }
+    await load();
+  }
+
+  async function updateStatus(newStatus) {
+    if (newStatus === 'closed' && !confirm('Close this listing? It will no longer be visible to others.')) return;
+    const { error } = await sb.from('trade_offers').update({ status: newStatus, last_activity_at: new Date().toISOString() }).eq('id', id);
+    if (error) { alert('Could not update: ' + error.message); return; }
+    await load();
+  }
+
+  load();
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

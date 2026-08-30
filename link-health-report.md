@@ -1,0 +1,2399 @@
+# Link health report
+
+Generated: ran link-check against 1767 external URLs.
+
+Result counts: OK=1187, redirects-to-other-host=97, HTTP errors (4xx/5xx)=0, dead/timeout=483, **hijack-suspected=0**
+
+---
+
+## HIJACK SUSPECTED - must fix (0)
+
+
+## HTTP errors (4xx/5xx) - must fix (0)
+
+
+## Dead / timeout / DNS - must fix (483)
+
+- **https://www.cope.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Mental Health in Australia - Pathways, Crisis Support, and Practical Help.html, ./MIND MAPS/Reproductive and Hormonal Health in Australia - The Under-Served Layer.html, ./content/mental-health-au.md, ./content/mental-health.js, ./content/reproductive-hormonal-au.md
+- **https://wesnet.org.au/our-work/safetynet/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family.html, ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js, ./content/manipulation-and-gaslighting-au.md
+- **https://www.righttoknow.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./action.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js, ./content/community-action-au.md, ./content/community-action.js
+- **https://www.afca.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Consumer Rights in Australia - Australian Consumer Law and Right to Repair.html, ./MIND MAPS/System Navigation in Australia - The Things That Bank On You Not Knowing.html, ./MIND MAPS/Travel Rights in Australia - Flights, Cruises, Accommodation, and Travel Insurance.html, ./content/consumer-rights-au.md, ./content/consumer-rights.js
+- **https://www.afca.org.au/make-a-complaint**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./action.html, ./content/dispute-processes-au.md, ./content/dispute-processes.js, ./content/first-guardian-shield-au.md, ./content/first-guardian-shield.js
+- **https://www.sacouncilforcivilliberties.org.au/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/community-action-au.md, ./content/community-action.js, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://apal.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://rspcaapproved.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://wesnet.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms.html, ./content/mutual-aid-au.md, ./content/mutual-aid.js
+- **https://wesnet.org.au/help/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./action.html, ./content/manipulation-and-gaslighting-au.md, ./content/manipulation-and-gaslighting.js
+- **https://www.afca.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/afca.js, ./content/insurance.js
+- **https://theyvoteforyou.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://inaturalist.ala.org.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms.html, ./content/mutual-aid-au.md, ./content/mutual-aid.js
+- **https://www.raffwu.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.afca.org.au/what-to-expect/search-published-decisions**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./action.html
+- **https://www.nteu.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://digitalrightswatch.org.au/tag/facial-recognition/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://nhaa.org.au/find-a-herbalist/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://www.climateactive.org.au/buy-climate-active/certified-brands**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.shfpaustralia.org.au/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./free-pathways.html
+- **https://service02.afca.org.au/CaseStudies/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/afca.js
+- **https://www.advancecareplanning.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wills-poa.js
+- **https://www.fcrc.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/afca.js
+- **https://www.cope.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/fertility-postnatal.js
+- **https://www.familyplanning.org.au/**
+    - error: `UnicodeEncodeError: 'idna' codec can't encode character '\x2e' in position 0: label empty`
+    - referenced in: ./free-pathways.html
+- **https://theyvoteforyou.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/hansard.js
+- **https://www.gamblinghelponline.org.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/gambling-regulation.js
+- **https://www.pregnancybirthbaby.org.au/child-and-family-health-nurse**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./action.html
+- **https://www.aima.net.au/**
+    - error: `URLError: [Errno 11002] getaddrinfo failed`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://www.lifeline.org.au/get-help/online-services/crisis-text/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/suicide-support.js
+- **https://www.datacenterdynamics.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://aemo.com.au/en/energy-systems/electricity/der-register**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.aemo.com.au/energy-systems/electricity/der-register**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.naccho.org.au/find-an-acchs/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./free-pathways.html
+- **https://www.starentertainment.com.au/privacy**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.cbre.com.au/about/privacy-statement**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.aima.net.au/find-a-practitioner/**
+    - error: `URLError: [Errno 11002] getaddrinfo failed`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://www.charterhall.com.au/privacy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://southeastwater.com.au/about-us/our-projects/digital-water-meters/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://outbackpride.com.au/**
+    - error: `URLError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)`
+    - referenced in: ./MIND MAPS/Growing Food in Australia - The Low-Data Alternative.html, ./content/food-growing-au.md, ./content/food-growing.js
+- **https://www.aemo.com.au/energy-systems/electricity/cdr-at-aemo/about-cdr**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.sydneywater.com.au/water-the-environment/what-we-re-doing/water-network-program/digital-meters.html**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.microba.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://www.gpt.com.au/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://tech-specs.docs.public.aemo.com.au/Content/TSP_IDX_BPQD_June2026/IDX___BPQD_-_June_2026.pdf**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.crownresorts.com.au/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.tesla.com/en_au/legal/privacy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.energex.com.au/privacy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Energy Grid Telemetry and Household Data Flows in Australia.html, ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.theseedcollection.com.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Growing Food in Australia - The Low-Data Alternative.html, ./content/food-growing-au.md, ./content/food-growing.js
+- **https://www.ergon.com.au/network/privacy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Energy Grid Telemetry and Household Data Flows in Australia.html, ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.unitedenergy.com.au/legal/privacy/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Energy Grid Telemetry and Household Data Flows in Australia.html, ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.jemena.com.au/electricity/electricity-residential**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Energy Grid Telemetry and Household Data Flows in Australia.html, ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.bcorporation.net/en-us/find-a-b-corp/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://www.powercor.com.au/legal/privacy/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Energy Grid Telemetry and Household Data Flows in Australia.html, ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.melbournefoodcoop.com/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./MIND MAPS/Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms.html, ./content/mutual-aid-au.md, ./content/mutual-aid.js
+- **https://www.timebanking.com.au/**
+    - error: `URLError: [Errno 11002] getaddrinfo failed`
+    - referenced in: ./MIND MAPS/Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms.html, ./content/mutual-aid-au.md, ./content/mutual-aid.js
+- **https://syc.net.au/rentright-sa/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Housing, Rental, and Neighbour Disputes in Australia.html, ./content/housing-and-rental-au.md, ./content/housing-and-rental.js
+- **https://ko-fi.com/rootsgrowinthedark**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./config.js, ./support.html
+- **https://www2.asx.com.au/markets/company**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://aemo.com.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/aemo.js, ./content/renewable-energy-transition.js
+- **https://www.aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/nem-forecasting-and-planning/forecasting-and-planning-data/generation-information**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.waternsw.com.au/customer-service/water-licensing/registers**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.powerwater.com.au/about/what-we-do/power-networks-and-supply**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.illion.com.au/credit-ban/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/cyber-security-au.md, ./content/cyber-security.js
+- **https://www.essentialenergy.com.au/about-us/our-network-area**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.essentialenergy.com.au/our-network/overhead-network-maps**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.energex.com.au/about-us/about-our-network/our-service-map**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.ergon.com.au/network/about-us/about-our-network/our-service-map**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.energex.com.au/about-us/company-reports,-plans-and-charters/network-load-capacity-map**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.vicgrid.com.au/transmission-planning/renewable-energy-zones**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/data-dashboard-nem**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.experian.com.au/consumer/credit-ban**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/cyber-security-au.md, ./content/cyber-security.js
+- **https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-data-nemweb**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/metering-data/nem-der-and-interval-metering-dashboard**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.aemo.com.au/energy-systems/electricity/wholesale-electricity-market-wem/data-wem/data-dashboard**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.aemo.com.au/energy-systems/data-dashboards**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.aemo.com.au/consultations/current-and-closed-consultations/iec-basic-power-quality-data-consultation**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.essentialenergy.com.au/at-home/your-meter/Smart-meter-rollout**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.energex.com.au/our-services/metering/power-of-choice-for-customers**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.energex.com.au/our-services/metering/smart-meters-are-a-smart-move**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.powerlink.com.au/rez**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.ergon.com.au/network/manage-your-energy/meters-and-reading-your-meter**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/participate-in-the-market/registration/registration-categories-and-application-forms-and-fees**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.ausgrid.com.au/About-Us/Who-we-are/Network-area-map**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.powerwater.com.au/about/projects/current-projects/smart-meter-upgrade**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.ergon.com.au/retail**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.essentialenergy.com.au/our-policies**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.sapowernetworks.com.au/privacy-policy/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.ausgrid.com.au/Your-Energy-Use/Meters/National-Smart-Meter-Rollout**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.powerwater.com.au/about/policies-and-disclosures**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.westernpower.com.au/about/policies/privacy/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/participate-in-the-market/wholesale-demand-response-mechanism**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://jemena.com.au/about/about/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.eviecharging.com.au/legal**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://aemo.com.au/en/initiatives/major-programs/nem-distributed-energy-resources-der-program**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.mynrma.com.au/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.salesforce.com/products/net-zero-cloud/overview/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.illion.com.au/individuals/credit-reports/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/mortgages-credit.js
+- **https://www.salesforce.com/company/privacy/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.sydneywater.com.au/water-the-environment/what-we-re-doing/water-efficiency/waterfix-residential/waterfix-assessment.html**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://en-au.ring.com/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.sweep.net/privacy-policy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.westfield.com.au/privacy-policy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.vicinity.com.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.experian.com.au/consumer-products/free-credit-report**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/mortgages-credit.js
+- **https://www.chargefox.com/privacy/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.alga.com.au/about-alga/find-a-council/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/local-council.js
+- **https://www.avigilon.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://persefoni.com/legal/privacy-policy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.menulog.com.au/privacy-policy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.qbe.com/au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.airtasker.com/privacy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://manybooks.net/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://www.bushfoodforestgardens.com.au/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./free-pathways.html
+- **https://www.ssrn.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://www.futurelearn.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://chat.openai.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://pixabay.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://www.pexels.com/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://www.researchgate.net/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://aemo.com.au/isp**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/aemo.js
+- **https://abc.net.au/contact/complaints**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/acma.js
+- **https://unsplash.com/**
+    - status: `401`
+    - error: `HTTP 401`
+    - referenced in: ./free-pathways.html
+- **https://www.charteredaccountantsanz.com**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/family-trusts.js
+- **https://lawlists.com.au/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/legal-aid.js
+- **https://auspost.com.au/identity-services**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/australia-post.js
+- **https://www.sbs.com.au/aboutus/feedback-and-complaints**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/acma.js
+- **https://aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/renewable-energy-transition.js
+- **https://www.tio.com.au/make-a-complaint**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/nbn-telco.js
+- **https://www.adp.com.au**
+    - error: `URLError: [WinError 10061] No connection could be made because the target machine actively refused it`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.commsalliance.com.au/Documents/Industry-Codes/c628**
+    - status: `504`
+    - error: `HTTP 504`
+    - referenced in: ./content/nbn-telco.js
+- **https://www.csiro.au/en/research/agriculture-food**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/body-literacy-au.md, ./content/body-literacy.js, ./content/food-system-au.md
+- **https://www.weforum.org/about/leadership-and-governance/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **https://www.weforum.org/great-reset/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **https://www.weforum.org/communities/forum-of-young-global-leaders/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **https://www.mga.asn.au/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://www.csiro.au/en/work-with-us/funding-programs/csiro-and-the-world-economic-forums-centre-for-the-fourth-industrial-revolution**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **http://www.w3.org/2000/svg**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./community.html, ./companion.html
+- **https://alfalfahouse.org/**
+    - status: `525`
+    - error: `HTTP 525`
+    - referenced in: ./MIND MAPS/Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms.html, ./content/mutual-aid-au.md, ./content/mutual-aid.js
+- **https://www.weforum.org/publications**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **https://www.weforum.org/about/world-economic-forum/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **https://www.weforum.org/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **https://www.weforum.org/events/world-economic-forum-annual-meeting**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/wef-au.md, ./content/wef.js
+- **https://www.un.org/en/our-work/budget**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/un-au.md, ./content/un.js
+- **https://plana.earth/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://**
+    - error: `URLError: no host given`
+    - referenced in: ./doc.html
+- **https://kfekuqycpfttfocjfsnj.supabase.co**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./config.js
+- **https://jolt.co/privacy-policy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.fsb.org/work-of-the-fsb/financial-innovation-and-structural-change/climate-related-financial-disclosures/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://doaj.org/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://www.who.int/news/item/01-06-2024-world-health-assembly-agreement-reached-on-wide-ranging-decisive-package-of-amendments-to-improve-the-international-health-regulations--and-onmaking-concrete-progress-on-a-proposed-pandemic-agreement**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/who-au.md, ./content/who.js
+- **https://claude.ai/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://www.perplexity.ai/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://refugetears.org**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/grief.js
+- **https://www.austlii.edu.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How to Use AustLII - Free Australian Law for Citizens.html, ./content/austlii-guide-au.md, ./content/austlii-guide.js, ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.griffith.edu.au/australian-rivers-institute**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://www.austlii.edu.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/courts-and-tribunals.js, ./content/family-trusts.js
+- **https://www.austlii.edu.au/austlii/contributors/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/austlii-guide-au.md, ./content/austlii-guide.js
+- **https://secure.austlii.edu.au/cgi-egate/contribute.cgi**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/austlii-guide-au.md, ./content/austlii-guide.js
+- **https://www.austlii.edu.au/au/legis/cth/consol_act/coaca430/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/constitution.js
+- **https://classic.austlii.edu.au/au/legis/cth/consol_act/ta1997214/sch3a.html**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.austlii.edu.au/cgi-bin/viewdb/au/legis/cth/consol_act/pa1988108/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2001/63.html**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2020/14.html**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.austlii.edu.au/cgi-bin/viewdb/au/cases/cth/FWC/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCFB/2019/2946.html**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://inkscape.org/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://austlii.edu.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/federal-courts.js
+- **https://www.open.edu/openlearn/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./free-pathways.html
+- **https://www.ndis.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Mental Health in Australia - Pathways, Crisis Support, and Practical Help.html, ./content/mental-health-au.md, ./content/mental-health.js, ./content/ndis.js, ./content/system-navigation-au.md
+- **https://police.act.gov.au/about-us/annual-reports**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://freemusicarchive.org/**
+    - status: `500`
+    - error: `HTTP 500`
+    - referenced in: ./free-pathways.html
+- **https://legislation.nsw.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How to Use AustLII - Free Australian Law for Citizens.html, ./MIND MAPS/Legal Framework Australian Surveillance and Infrastructure.html, ./content/austlii-guide-au.md, ./content/austlii-guide.js, ./content/legal-framework-au.md
+- **https://www.legislation.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How to Use AustLII - Free Australian Law for Citizens.html, ./MIND MAPS/Legal Framework Australian Surveillance and Infrastructure.html, ./content/austlii-guide-au.md, ./content/austlii-guide.js, ./content/legal-framework-au.md
+- **https://www.hcscc.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://www.oic.qld.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/legal-framework-au.md, ./content/legal-framework.js, ./content/surveillance-cameras-au.md
+- **https://archives.sa.gov.au/freedom-of-information**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/legal-framework-au.md, ./content/legal-framework.js, ./content/surveillance-cameras-au.md
+- **https://www.ombudsman.tas.gov.au/right-to-information**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/legal-framework-au.md, ./content/legal-framework.js, ./content/surveillance-cameras-au.md
+- **https://transport.vic.gov.au/road-and-active-transport/business/road-and-traffic-management/traffic-cameras-and-cctv**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.tmr.qld.gov.au/cameras**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://dit.sa.gov.au/__data/assets/pdf_file/0005/112838/Safety_Camera_Locations.pdf**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.dit.sa.gov.au/towardszerotogether/safer_speeds/average_speed_safety_camera**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.nabers.gov.au/ratings/find-a-rating**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.transport.tas.gov.au/managing_the_roads/traffic-cameras**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://treasury.gov.au/policy-topics/climate-change/sustainable-finance**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.cbd.gov.au/program-publications/buildings-rated-and-disclosed**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://disabilityadvocacyfinder.dss.gov.au/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/ndis.js, ./content/system-navigation-au.md, ./content/system-navigation.js
+- **https://clcs.org.au/find-a-clc/**
+    - error: `timeout`
+    - referenced in: ./content/courts-and-tribunals.js, ./content/discrimination-law.js, ./content/legal-aid.js, ./content/local-council.js, ./content/wills-poa.js
+- **https://clcs.org.au/**
+    - error: `timeout`
+    - referenced in: ./MIND MAPS/Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family.html, ./MIND MAPS/Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms.html, ./MIND MAPS/System Navigation in Australia - The Things That Bank On You Not Knowing.html, ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md
+- **https://www.ranzcog.edu.au/women**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Reproductive and Hormonal Health in Australia - The Under-Served Layer.html, ./content/reproductive-hormonal-au.md, ./content/reproductive-hormonal.js
+- **https://humanrights.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family.html, ./content/manipulation-and-gaslighting-au.md, ./content/manipulation-and-gaslighting.js
+- **https://www.environment.vic.gov.au/native-vegetation**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.water.vic.gov.au/our-programs/water-information**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.tmr.qld.gov.au/Safety/Driver-guide/Speeding-and-speed-cameras/Mobile-phone-detection-cameras**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.cameradetection.vic.gov.au/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://dit.sa.gov.au/thinkroadsafety/mobile-phone-detection-cameras/introduction**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.transport.nsw.gov.au/roadsafety/mobile-phone-detection-cameras**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.industry.gov.au/regulations-and-standards/country-origin-labelling-australia**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://www.ombudsman.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js, ./content/medicare.js, ./forms.html
+- **https://www.industry.gov.au/regulations-and-standards/national-measurement-institute**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://cleanenergyregulator.gov.au/OSR/ANREU/ACCU-register**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.fedcourt.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How to Use AustLII - Free Australian Law for Citizens.html, ./content/austlii-guide-au.md, ./content/austlii-guide.js
+- **https://publictrustee.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html, ./content/before-you-die-au.md, ./content/before-you-die.js
+- **https://www.healthcomplaints.tas.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://www.wa.gov.au/organisation/department-of-water-and-environmental-regulation/water-licensing-information**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://nt.gov.au/law/wills-and-estate-planning**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html, ./content/before-you-die-au.md, ./content/before-you-die.js
+- **https://www.legalaid.qld.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js
+- **https://www.cbs.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Consumer Rights in Australia - Australian Consumer Law and Right to Repair.html, ./content/consumer-rights-au.md, ./content/consumer-rights.js
+- **https://education.nsw.gov.au/about-us/rights-and-accountability/privacy-policy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js
+- **https://www.cbos.tas.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Consumer Rights in Australia - Australian Consumer Law and Right to Repair.html, ./content/consumer-rights-au.md, ./content/consumer-rights.js
+- **https://www.accc.gov.au/business/industry-codes/motor-vehicle-service-and-repair-information-sharing-scheme**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/consumer-rights-au.md, ./content/consumer-rights.js, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.acma.gov.au/register-submarine-cable-protection-permits**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.relationshipsaustralia.org.au**
+    - error: `URLError: timed out`
+    - referenced in: ./content/family-law.js
+- **https://www.education.vic.gov.au/about/department/Pages/privacypolicy.aspx**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js
+- **https://connectonline.asic.gov.au/**
+    - status: `302`
+    - error: `HTTP 302`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/data-centres-au.md, ./content/data-centres.js, ./content/food-system-au.md, ./content/food-system.js
+- **https://www.bdm.dotag.wa.gov.au/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Identity Layer in Australia - Source Map.html, ./content/identity-au.md, ./content/identity.js
+- **https://www.qed.qld.gov.au/contact-us/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js
+- **https://www.justice.tas.gov.au/bdm**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Identity Layer in Australia - Source Map.html, ./content/identity-au.md, ./content/identity.js
+- **https://www.sa.gov.au/bdm**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/The Identity Layer in Australia - Source Map.html, ./content/identity-au.md, ./content/identity.js
+- **https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2007-064**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.ombudsman.gov.au/publications-and-reports/reports**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2005-047**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.aemc.gov.au/regulation/energy-efficiency/smart-meter-data-access-framework**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://nt.gov.au/bdm**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Identity Layer in Australia - Source Map.html, ./content/identity-au.md, ./content/identity.js
+- **https://www.accesscanberra.act.gov.au/bdm**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Identity Layer in Australia - Source Map.html, ./content/identity-au.md, ./content/identity.js
+- **https://www.oaic.gov.au/privacy/privacy-decisions/commissioner-initiated-investigation-reports**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.dss.gov.au/family-domestic-and-sexual-violence-commission**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family.html, ./content/manipulation-and-gaslighting-au.md, ./content/manipulation-and-gaslighting.js
+- **https://www.business.qld.gov.au/industries/mining-energy-water/water/access-entitlements**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.tenders.vic.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://www.tenders.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://www.statebudget.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://www.tenders.act.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://sharewaste.com/**
+    - error: `timeout`
+    - referenced in: ./MIND MAPS/Growing Food in Australia - The Low-Data Alternative.html, ./content/food-growing-au.md, ./content/food-growing.js
+- **https://www.police.sa.gov.au/__data/assets/pdf_file/0003/1316127/Doc-1-GO-Body-Worn-Video-and-Videomanager-25-0054.pdf**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.worksafe.qld.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Workplace Surveillance in Australia.html, ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.safework.sa.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Workplace Surveillance in Australia.html, ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.dfat.gov.au/international-relations/international-organisations/un**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/un-au.md, ./content/un.js
+- **https://worksafe.tas.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Workplace Surveillance in Australia.html, ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.health.gov.au/about-us/the-department/international**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/who-au.md, ./content/who.js
+- **https://www.dfat.gov.au/aid/topics/health**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/who-au.md, ./content/who.js
+- **https://www.abs.gov.au/data/tablebuilder**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/abs-census.js, ./content/abs-statistics.js
+- **https://www.finance.gov.au/government/managing-commonwealth-resources/portfolio-budget-statements**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://www.act.gov.au/freedom-information**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html
+- **https://www.land.vic.gov.au/valuations**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.valuergeneral.nsw.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.sa.gov.au/topics/planning-and-property/land-and-property-ownership/property-valuation**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.servicesaustralia.gov.au/child-support-estimator**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/child-support.js
+- **https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/hazardous-chemicals**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://worksafe.tas.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.safework.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.servicesaustralia.gov.au/pbs-safety-net**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/pbs.js
+- **https://www.servicesaustralia.gov.au/who-can-get-disability-support-pension-because-impairment-rating**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/dsp.js
+- **https://nre.tas.gov.au/land-tasmania/property-valuations**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.ombudsman.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/afp-federal-policing.js, ./content/ombudsmen.js
+- **https://www.qld.gov.au/births-deaths-marriages**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/The Identity Layer in Australia - Source Map.html, ./content/identity-au.md, ./content/identity.js
+- **https://humanrights.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ahpra.js, ./content/ahrc.js
+- **https://nt.gov.au/property/property-valuations**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.fedcourt.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/courts-and-tribunals.js, ./content/federal-courts.js
+- **https://www.homeaffairs.gov.au/cyber-health-check**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/cyber-security-au.md, ./content/cyber-security.js
+- **https://asic.gov.au/report**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/asic.js
+- **https://www0.landgate.wa.gov.au/business-and-government/valuations**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.accc.gov.au/contact-us/contact-the-accc/report-an-issue**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/accc-consumer.js
+- **https://www.planning.vic.gov.au/environmental-assessments/browse-projects**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.planning.vic.gov.au/environmental-assessments**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.safework.nsw.gov.au/your-industry/dangerous-goods**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.coordinatorgeneral.qld.gov.au/work-with-us/state-development-areas**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://plan.sa.gov.au/development_application_register**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://plan.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.planbuild.tas.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.stateplanning.tas.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.apra.gov.au/super-heatmap**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/apra.js
+- **https://www.edq.qld.gov.au/priority-development-areas-pda/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://planning.dsdmip.qld.gov.au/**
+    - error: `URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1081)`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://perth.wa.gov.au/building-and-planning/planning-and-building-applications/development-applications**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.coordinatorgeneral.qld.gov.au/work-with-us/state-development-areas/current-state-development-areas**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://permissionregister.epa.vic.gov.au/**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.qld.gov.au/environment/cultural-heritage/database-register**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.vba.vic.gov.au/check/individual-licence-registration**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.firstpeoplesrelations.vic.gov.au/aboriginal-heritage-register**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://nt.gov.au/community/heritage-arts-and-museums/heritage/heritage-register**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.cbs.sa.gov.au/check-licence-register**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.cbos.tas.gov.au/topics/licensing/practitioner-search**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://epa.tas.gov.au/register-of-licences**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.qbcc.qld.gov.au/licence-search**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.qld.gov.au/environment/pollution/management/environmental-authorities**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.environment.act.gov.au/environment/environment-protection-authority**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.environment.act.gov.au/heritage/act-heritage-register**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.environment.sa.gov.au/topics/aboriginal-affairs/native-title**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://ntepa.nt.gov.au/public-registers**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.accesscanberra.act.gov.au/s/licence-and-register-search**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.service.nsw.gov.au/transaction/check-building-licence**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://nt.gov.au/property/own-home/building-and-pool-safety/building-practitioners-board/registered-building-practitioners**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://ministers.dss.gov.au/media-releases/15621**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.epa.nsw.gov.au/your-environment/public-register**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://cer.gov.au/markets/reports-and-data/postcode-data-small-scale-installations**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://screening.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.rfs.nsw.gov.au/plan-and-prepare/bushfire-survival-plan**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/emergency-preparedness-au.md, ./content/emergency-preparedness.js
+- **https://www.epa.sa.gov.au/data_and_publications/registers_and_licences**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.justice.tas.gov.au/working_with_children**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.vicroads.vic.gov.au/licences/digital-driver-licence/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.sa.gov.au/mysagov/my-sagov-mobile-app**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.tmr.qld.gov.au/about-us/news-and-media/digital-licence-app-media-assets**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.service.tas.gov.au/myservicetas**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.austrac.gov.au/business/core-guidance/customer-identification-and-verification**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-1998-133**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2002-071**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.accesscanberra.act.gov.au/business-and-work/working-with-vulnerable-people-wwvp-registration**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.dpc.sa.gov.au/responsibilities/privacy-freedom-of-information-and-records-management/privacy**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.legislation.sa.gov.au/lz?path=%2FC%2FA%2FSURVEILLANCE%20DEVICES%20ACT%202016**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1991-040**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.lasagnelove.org/**
+    - error: `URLError: timed out`
+    - referenced in: ./MIND MAPS/Mutual Aid in Australia - Swapping, Sharing, and Knowing Each Other Without Platforms.html, ./content/mutual-aid-au.md, ./content/mutual-aid.js
+- **https://www.ag.gov.au/national-security/data-retention-obligations**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.icac.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.esafety.gov.au/industry/age-assurance**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.inslm.gov.au/reviews/trust-but-verify-review-encryption-laws**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/Historical-Releases/UKUSA/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://planning.statedevelopment.qld.gov.au**
+    - error: `URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1081)`
+    - referenced in: ./content/local-council.js
+- **https://www.planning.vic.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/local-council.js
+- **https://www.wa.gov.au/government/document-collections/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.ndis.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ndia.js, ./content/ndis-commission.js
+- **https://www.respectatwork.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/manipulation-and-gaslighting-au.md, ./content/manipulation-and-gaslighting.js
+- **https://www.ndis.gov.au/applying-access-ndis/am-i-eligible**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ndis.js
+- **https://www.ndis.gov.au/applying-access-ndis/how-apply/access-request-form**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ndis.js
+- **https://www.servicesaustralia.gov.au/medicare-safety-net**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/medicare.js
+- **https://cleanenergyregulator.gov.au/OSR/ANREU**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Intelligence_and_Security/Dataretentionregime**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.energy.vic.gov.au/victorian-energy-upgrades**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.victorianenergysaver.vic.gov.au/scorecard**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.oaic.gov.au/privacy/privacy-decisions/commissioner-initiated-investigation-reports/commissioner-initiated-investigation-into-7-eleven-stores-pty-ltd**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.oaic.gov.au/privacy/privacy-decisions/commissioner-initiated-investigation-reports/commissioner-initiated-investigation-into-clearview-ai,-inc-(privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://aasb.gov.au/standards-list/?tax-aasb-standard-type=sustainability-reporting-standards**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.escosa.sa.gov.au/industry/reps/overview**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.energy.nsw.gov.au/business-and-industry/programs-grants-and-schemes/energy-savings-scheme**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.energy.vic.gov.au/renewable-energy/zero-emission-vehicles**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.cdr.gov.au/consumers/energy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.esc.vic.gov.au/victorian-energy-upgrades-program/accredited-persons-veu-program**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.apra.gov.au/list-of-current-prudential-standards-and-practice-guides**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.apra.gov.au/climate-change-financial-risks**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.apra.gov.au/operational-risk-management-3**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.infrastructure.gov.au/have-your-say/combatting-misinformation-and-disinformation-bill**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://openlibrary.org/**
+    - error: `URLError: timed out`
+    - referenced in: ./free-pathways.html
+- **https://www.icrc.act.gov.au/energy/energy-efficiency-improvement-scheme**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://cleanenergyregulator.gov.au/ERF/project-and-contracts-registers**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://cleanenergyregulator.gov.au/ACCU-Scheme/About-the-ACCU-Scheme/Independent-Accreditation**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.qld.gov.au/transport/projects/electricvehicles/super-highway**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.pbs.gov.au/60-day-dispensing**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/pbs.js
+- **https://www.homeaffairs.gov.au/about-us/our-portfolios/criminal-justice/identity-security/face-matching-services**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.passports.gov.au/contact-us/report-lost-stolen**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/passport.js
+- **https://police.act.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.climatechoices.act.gov.au/policy-programs/minimum-energy-efficiency-standards-for-rental-homes**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **http://www.bom.gov.au/water/nwa/**
+    - status: `301`
+    - error: `HTTP 301`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.servicesaustralia.gov.au/closing-gap-pbs-co-payment-programme**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/pbs.js
+- **https://www.police.nsw.gov.au/about_us/policies__procedures_and_legislation/disclosure_log**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.police.nsw.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.police.sa.gov.au/about-us/annual-reporting**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://transport.vic.gov.au/road-and-active-transport/business/road-and-traffic-management/smart-technology-on-freeways**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.tmr.qld.gov.au/business-industry/transport-sectors/toll-roads**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.gutenberg.org/ebooks/49513**
+    - error: `URLError: _ssl.c:1063: The handshake operation timed out`
+    - referenced in: ./free-pathways.html
+- **https://www.gutenberg.org/**
+    - error: `URLError: _ssl.c:1063: The handshake operation timed out`
+    - referenced in: ./free-pathways.html
+- **https://www.transport.tas.gov.au/road_safety_and_rules/automated_traffic_enforcement_program**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://cleanenergyregulator.gov.au/ERF/Want-to-participate-in-the-Emissions-Reduction-Fund/Step-1-Check-the-methods**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://perth.wa.gov.au/community/community-services-and-facilities/security-and-surveillance**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://business.gov.au/grants-and-programs/safer-communities-fund-round-6-infrastructure-grants**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.climatechoices.act.gov.au/policy-programs/energy-efficiency-rating-disclosure**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.afp.gov.au/about-us/governance-and-accountability/policies**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.legislation.sa.gov.au/__legislation/lz/c/a/surveillance%20devices%20act%202016/current/2016.40.auth.pdf**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.mdba.gov.au/water-management/water-markets-and-trade**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.infrastructure.gov.au/infrastructure-transport-vehicles/vehicles/vehicle-design-regulation-australian-design-rules**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.legislation.qld.gov.au/view/html/inforce/current/act-1971-022**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://moneysmart.gov.au/find-unclaimed-money**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/system-navigation-au.md, ./content/system-navigation.js
+- **https://www.legislation.tas.gov.au/view/html/inforce/current/act-1991-098**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.ombudsman.gov.au/about/public-interest-disclosure**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/whistleblower.js
+- **https://legislation.nsw.gov.au/view/html/inforce/current/act-2005-047**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://legislation.nsw.gov.au/view/html/inforce/current/sl-2017-0563**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.health.gov.au/topics/medicare/about/benefits**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/system-navigation-au.md, ./content/system-navigation.js
+- **https://www.oic.qld.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.legislation.sa.gov.au/lz?path=%2FC%2FA%2FSURVEILLANCE+DEVICES+ACT+2016**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.legislation.qld.gov.au/view/html/inforce/current/act-1971-059**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.dfat.gov.au/about-us/our-locations/missions/australia-united-nations-new-york**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/un-au.md, ./content/un.js
+- **https://www.police.nsw.gov.au/online_services/security_industry**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://asic.gov.au/about-asic/asic-investigations-and-enforcement/whistleblowers/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/whistleblower.js
+- **https://www.ato.gov.au/individuals-and-families/your-tax-return/lodge-your-tax-return/help-and-support-to-lodge/tax-help-program**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/tax-returns.js
+- **https://www.legislation.tas.gov.au/view/html/inforce/current/act-1991-019**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-5-app-5-notification**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.nsw.gov.au/working-and-business/industrial-relations**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.rba.gov.au/banknotes/legal-tender.html**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Cash and Payment Privacy in Australia.html
+- **https://wollongong.nsw.gov.au/__data/assets/pdf_file/0025/8836/CCTV-Code-of-Practice-2025.pdf**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://archives.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./action.html
+- **https://www.ombudsman.gov.au/complaints/private-health-insurance-complaints**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./action.html
+- **https://www.servicesaustralia.gov.au/notify-centrelink-of-death**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html
+- **https://moneysmart.gov.au/grief-and-bereavement**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html
+- **https://moneysmart.gov.au/buying-a-home**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Housing, Rental, and Neighbour Disputes in Australia.html
+- **https://www.ag.gov.au/integrity/publications/public-interest-disclosure-act-2013**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Manipulation and Gaslighting - Recognising the Tactics in Work, News, Relationships, and Family.html
+- **https://www.tga.gov.au/products/australian-register-therapeutic-goods-artg**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html
+- **https://www.dlgsc.wa.gov.au/gaming-and-wagering**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.sa.gov.au/topics/family-and-community/births-deaths-and-marriages**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./forms.html
+- **https://humanrights.gov.au/complaints/lodging-complaint**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./forms.html
+- **https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/finding-and-managing-your-super**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./action.html
+- **https://www.sacat.sa.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./forms.html
+- **https://www.servicesaustralia.gov.au/contact-us-about-medicare**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./action.html
+- **https://www.tascat.tas.gov.au/**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./forms.html
+- **https://www.tga.gov.au/reporting-suspected-non-compliance-tga**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html
+- **https://www.justice.gov/criminal/criminal-oia/cloud-act-resources**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/legal-framework-au.md, ./content/legal-framework.js
+- **https://www.ato.gov.au/about-ato/contact-us/people-with-debt**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./forms.html
+- **https://www.fairwork.gov.au/about-us/our-role/lodging-a-claim**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./forms.html
+- **https://www.ato.gov.au/about-ato/contact-us/dispute-or-object-to-an-ato-decision**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./forms.html
+- **https://www.health.gov.au/health-topics/immunisation/getting-vaccinated/where-to-get-vaccinated**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./free-pathways.html
+- **https://www.education.vic.gov.au/parents/additional-needs/Pages/default.aspx**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./free-pathways.html
+- **https://www.acma.gov.au/contacts**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/acma.js
+- **https://www.wa.gov.au/service/community-services/births-deaths-and-marriages/register-death**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./forms.html
+- **https://www.ato.gov.au/about-ato/contact-us/help-and-support/whistleblowers**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./forms.html
+- **https://www.abs.gov.au/about/privacy**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/abs-census.js
+- **https://humanrights.gov.au/complaints**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ahrc.js
+- **https://www.accc.gov.au/about-us/publications/legal-resources**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/accc-consumer.js
+- **https://www.apra.gov.au/whistleblower-protections**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./forms.html
+- **https://www.aihw.gov.au/reports/homelessness**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/aihw.js
+- **https://www.fcs.gov.au**
+    - status: `401`
+    - error: `HTTP 401`
+    - referenced in: ./content/apra.js
+- **https://download.asic.gov.au/media/dyzhgbhz/professional-registers.html**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/asic.js
+- **https://oar.casa.gov.au**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/casa-aviation-safety.js
+- **https://www.dss.gov.au/our-responsibilities/communities-and-vulnerable-people/programs-services/support-for-trafficked-people-program**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/anti-slavery.js
+- **https://www.ato.gov.au/general/online-services/identity-security/verify-or-report-a-scam**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/ato.js
+- **https://aemc.gov.au/consultations**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/aemc.js
+- **https://www.apra.gov.au/list-of-authorised-deposit-taking-institutions**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/apra.js
+- **https://nga.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/cultural-institutions.js
+- **https://www.nma.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/cultural-institutions.js
+- **https://honours.pmc.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/australian-honours.js
+- **https://www.humanrights.gov.au/complaints**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/discrimination-law.js
+- **https://www.humanrights.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/discrimination-law.js
+- **https://www.gg.gov.au/australian-honours**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/australian-honours.js
+- **https://www.servicesaustralia.gov.au/cost-of-children-table**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/child-support.js
+- **https://www.nfsa.gov.au**
+    - status: `429`
+    - error: `HTTP 429`
+    - referenced in: ./content/cultural-institutions.js
+- **https://www.bom.gov.au/warnings**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/bureau-of-meteorology.js
+- **https://www.servicesaustralia.gov.au/objecting-to-child-support-decision**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/child-support.js
+- **https://www.fwc.gov.au/decisions-and-orders**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.pmc.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/federal-cabinet.js
+- **https://www.legalaid.nsw.gov.au/get-legal-help/family-law**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/family-law.js
+- **https://www.landuse.vic.gov.au**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/land-titles.js
+- **https://www.studyassist.gov.au/loans-and-payments**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/hecs-help.js
+- **https://www.celebrants.ag.gov.au**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/marriage-celebrants.js
+- **https://immi.homeaffairs.gov.au/visas/finder**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/migration-system.js
+- **https://www.servicesaustralia.gov.au/parents**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/fertility-postnatal.js
+- **https://www.servicesaustralia.gov.au/claiming-medicare-benefits**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/medicare.js
+- **https://www.ndis.gov.au/about-us/reviews-and-research**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ndia.js
+- **https://recordsearch.naa.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/national-archives.js
+- **https://www.ndis.gov.au/applying-access-ndis/how-apply**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ndis.js
+- **https://www.ndis.gov.au/providers/pricing-arrangements**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/ndis.js
+- **https://www.ato.gov.au/foreign-investment**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/firb.js
+- **https://www.ato.gov.au/individuals-and-families/investments-and-assets/trusts**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/family-trusts.js
+- **https://www.acma.gov.au/complaints-about-telco-products-and-services**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/nbn-telco.js
+- **https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/study-and-training-support-loans-repayment-thresholds-and-rates**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/hecs-help.js
+- **https://www.pmc.gov.au/office-women**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/office-for-women.js
+- **https://www.nacc.gov.au/refer-corruption**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/nacc.js
+- **https://jobaccess.gov.au/find-services**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/des.js
+- **https://www.aph.gov.au/About_Parliament/Senate/Powers_practice_n_procedures/Constitution**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/constitution.js
+- **https://www.aph.gov.au/parlview**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/hansard.js
+- **https://www.ato.gov.au/forms-and-instructions/trust-tax-return**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/family-trusts.js
+- **https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/help-debt-balance**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/hecs-help.js
+- **https://www.naa.gov.au/family-history**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/national-archives.js
+- **https://www.servicesaustralia.gov.au/mygov-code-generator-app**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/mygov.js
+- **https://www.aph.gov.au/Help/About_the_Constitution**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/constitution.js
+- **https://www.homeaffairs.gov.au/about-us/our-portfolios/national-security/security-coordination/security-of-critical-infrastructure-act-2018**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/soci-critical-infrastructure.js
+- **https://www.accc.gov.au/system/files/Communications%20Sector%20Market%20Study**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/nbn-telco.js
+- **https://www.fwc.gov.au/lodge-application**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./forms.html
+- **https://www.ptv.vic.gov.au**
+    - status: `403`
+    - error: `HTTP 403`
+    - referenced in: ./content/state-public-transport.js
+- **https://www.business.qld.gov.au/industries/hospitality-tourism/liquor-gaming/regulation/olgr**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.justice.vic.gov.au/jp-information**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/stat-decs-jps.js
+- **https://www.tga.gov.au/special-access-scheme**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/pbs.js
+- **https://defenceveteranssuicide.royalcommission.gov.au**
+    - error: `URLError: [Errno 11001] getaddrinfo failed`
+    - referenced in: ./content/veterans-affairs.js
+- **https://www.publications.qld.gov.au/dataset/justice-of-the-peace-public-register**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/stat-decs-jps.js
+- **https://www.ato.gov.au/individuals-and-families/your-tax-file-number/apply-for-a-tax-file-number**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/tax-returns.js
+- **https://www.ato.gov.au/calculators-and-tools/work-related-expenses-calculator**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/tax-returns.js
+- **https://www.ipaustralia.gov.au/search-trade-marks**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/trade-marks.js
+- **https://www.tga.gov.au/artg**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/tga-full.js
+- **https://www.ato.gov.au/about-ato/commitments-and-reporting/in-detail/report-illegal-or-unethical-activity/whistleblowing/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/whistleblower.js
+- **https://www.dva.gov.au/health-and-treatment/medicines-and-prescriptions/repatriation-pharmaceutical-benefits-scheme-rpbs**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/pbs.js
+- **https://www.ato.gov.au/About-ATO/Commitments-and-reporting/In-detail/Report-illegal-or-unethical-activity/Whistleblowing/**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/whistleblower.js
+- **https://connectonline.asic.gov.au**
+    - status: `302`
+    - error: `HTTP 302`
+    - referenced in: ./content/asic.js
+- **https://www.fwc.gov.au/issues-we-help/unfair-dismissal**
+    - status: `404`
+    - error: `HTTP 404`
+    - referenced in: ./content/fair-work.js
+- **https://www.ue.com.au/**
+    - error: `URLError: timed out`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://onlineservices.stirling.wa.gov.au/eProperty/P1/eTrack/eTrackApplicationSearchResults.aspx**
+    - error: `URLError: timed out`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.heritage.nsw.gov.au/topics/aboriginal-cultural-heritage/aboriginal-heritage-information-management-system/**
+    - error: `URLError: timed out`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+
+## Redirected to a different host - review (97)
+
+- **https://www.welfarerights.org.au/**
+    - status: `200`
+    - redirects to: `https://welfarerightscentre.org.au/`
+    - page title: `home - welfare rights centre`
+    - referenced in: ./MIND MAPS/Centrelink and Services Australia - Navigation Guide.html, ./content/centrelink-au.md, ./content/centrelink.js
+- **https://dietitiansaustralia.org.au/find-an-apd**
+    - status: `200`
+    - redirects to: `https://member.dietitiansaustralia.org.au/faapd`
+    - page title: `find a dietitian  | dietitians australia`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://walking.heartfoundation.org.au/**
+    - status: `200`
+    - redirects to: `https://www.heartfoundationwalking.org.au/`
+    - page title: `walking program | heart foundation walking`
+    - referenced in: ./MIND MAPS/Foundations - Sleep, Movement, Sun, Breath, and Connection in Australia.html, ./content/foundations-au.md, ./content/foundations.js
+- **https://www.edonsw.org.au**
+    - status: `200`
+    - redirects to: `https://www.edo.org.au/`
+    - page title: `home - environmental defenders office`
+    - referenced in: ./content/climate-policy.js
+- **https://sands.org.au**
+    - status: `200`
+    - redirects to: `https://rednose.org.au/`
+    - page title: `red nose australia`
+    - referenced in: ./content/grief.js
+- **https://endozone.com.au/**
+    - status: `200`
+    - redirects to: `https://www.endozone.com.au:443/`
+    - page title: `welcome to endozone: helping you live well with endo`
+    - referenced in: ./MIND MAPS/Reproductive and Hormonal Health in Australia - The Under-Served Layer.html, ./content/reproductive-hormonal-au.md, ./content/reproductive-hormonal.js
+- **https://www.jll.com.au/en/privacy-policy**
+    - status: `200`
+    - redirects to: `https://www.jll.com/en-au/`
+    - page title: `jll australia | commercial real estate and property investment`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.pcaspasturefed.com.au/**
+    - status: `200`
+    - redirects to: `https://ausmeat.com.au/Services/GetPage/4rvkgz78267676rr23dea9m45d?categoryId=4k5g3chh0jaxn5ha0n6ygy0p4s&categoryName=Livestock`
+    - page title: `pcas - aus-meat`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://myaccount.google.com/inactive**
+    - status: `200`
+    - redirects to: `https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fmyaccount.google.com%2Finactive&dsh=S-1290457146%3A1782271825688826&followup=https%3A%2F%2Fmyaccount.google.com%2Finactive&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&ifkv=AcDsRvzJKef6ngW5bkADRmGV8hSi-gDAoxarIKAxwrmKHUYwHAWrCtqjK0hCysGJqC4W5eNVo7Vv`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html, ./content/before-you-die-au.md, ./content/before-you-die.js
+- **https://www.sda.com.au**
+    - status: `200`
+    - redirects to: `https://www.sda.au/sa-nt/`
+    - page title: `sda sa, nt &#038; broken hill`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.salingerprivacy.com.au/**
+    - status: `200`
+    - redirects to: `https://www.heliossalinger.com.au/`
+    - page title: `helios salinger – consulting, training &amp; resources`
+    - referenced in: ./content/community-action-au.md, ./content/community-action.js
+- **https://www.nasaa.com.au/**
+    - status: `200`
+    - redirects to: `https://nasaaorganic.org.au/`
+    - page title: `the national association for sustainable agriculture australia`
+    - referenced in: ./MIND MAPS/The Australian Food System - Reading Labels, Knowing the Supply Chain, and Choosing What's in Your Trolley.html, ./content/food-system-au.md, ./content/food-system.js
+- **https://simplyenergy.com.au/**
+    - status: `200`
+    - redirects to: `https://engie.com.au/`
+    - page title: `engie | find an affordable energy plan today.`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://chargefox.com/terms-and-conditions**
+    - status: `200`
+    - redirects to: `https://cdn.prod.website-files.com/651f461dff79ef9092702935/69928e42e14e79860cda9fae_faf0d112267dcabe66849ffd391123f8_Chargefox%20-%20End%20User%20Terms%20and%20Conditions.pdf`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.capacitymedia.com/**
+    - status: `200`
+    - redirects to: `https://capacityglobal.com/`
+    - page title: `homepage - capacity`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.salingerprivacy.com.au/blog/**
+    - status: `200`
+    - redirects to: `https://www.heliossalinger.com.au/blog/`
+    - page title: `privacy blog`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.bppulse.com.au/**
+    - status: `200`
+    - redirects to: `https://www.bp.com/en_au/australia/home/products-services/bppulse.html`
+    - page title: `bp pulse | products and services | home`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.bppulse.com.au/privacy**
+    - status: `200`
+    - redirects to: `https://www.bp.com/`
+    - page title: `bp.com homepage`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://microkeeper.com.au**
+    - status: `200`
+    - redirects to: `https://info.microkeeper.com.au/`
+    - page title: `unified workforce management software | microkeeper`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.illion.com.au/**
+    - status: `200`
+    - redirects to: `https://www.experian.com.au/`
+    - page title: `home | experian australia`
+    - referenced in: ./action.html
+- **https://support.google.com/a/topic/9202**
+    - status: `200`
+    - redirects to: `https://knowledge.workspace.google.com/admin/gmail/activate-gmail-with-google-workspace-your-company?visit_id=639178686297939840-3098293070&rd=1`
+    - page title: `activate gmail with google workspace (@your-company) &nbsp;|&nbsp; google workspace help`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.hoopladigital.com/**
+    - status: `200`
+    - redirects to: `https://www.hoopladigital.com.au/`
+    - referenced in: ./free-pathways.html
+- **https://www.verizonconnect.com/au/**
+    - status: `200`
+    - redirects to: `https://www.geotab.com/au/`
+    - page title: `fleet management software | geotab`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://about.abc.net.au/complaints/**
+    - status: `200`
+    - redirects to: `https://www.abc.net.au/about/ombudsman/recent-complaints-and-reports`
+    - page title: `recent complaints and reports - abc ombudsman&#x27;s office - about the abc`
+    - referenced in: ./content/abc-sbs-public-broadcasting.js
+- **https://www.illion.com.au**
+    - status: `200`
+    - redirects to: `https://www.experian.com.au/`
+    - page title: `pardon our interruption`
+    - referenced in: ./content/mortgages-credit.js
+- **https://www.briefcam.com/**
+    - status: `200`
+    - redirects to: `https://www.milestonesys.com/products/software/briefcam/`
+    - page title: `briefcam video analytics software | milestone systems`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.nationallegalaid.org/**
+    - status: `200`
+    - redirects to: `https://nationallegalaid.org.au/`
+    - page title: `national legal aid | access to justice for all australians`
+    - referenced in: ./MIND MAPS/The Citizen's Companion - Acting on Your Rights in Australia.html, ./content/citizens-companion-au.md, ./content/citizens-companion.js
+- **https://nationallegalaid.org/**
+    - status: `200`
+    - redirects to: `https://nationallegalaid.org.au/`
+    - page title: `national legal aid | access to justice for all australians`
+    - referenced in: ./content/legal-aid.js
+- **https://inb.who.int/**
+    - status: `200`
+    - redirects to: `https://www.who.int/about/governance/world-health-assembly/intergovernmental-negotiating-body`
+    - page title: `intergovernmental negotiating body (inb)`
+    - referenced in: ./content/who-au.md, ./content/who.js
+- **https://www.tanda.co**
+    - status: `200`
+    - redirects to: `https://www.tanda.com.au/`
+    - page title: `employ with confidence | tanda`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.asu.asn.au**
+    - status: `200`
+    - redirects to: `https://www.asu.com.au/`
+    - page title: `asu`
+    - referenced in: ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.cheba.unsw.edu.au/**
+    - status: `200`
+    - redirects to: `https://www.unsw.edu.au/cheba`
+    - page title: `centre for healthy brain ageing (cheba) | unsw sydney`
+    - referenced in: ./MIND MAPS/Body Literacy in Australia - Knowing Your Body, Your Food, and Your Minerals Without the Gatekeepers or the Grifters.html, ./content/body-literacy-au.md, ./content/body-literacy.js
+- **https://www.mozilla.org/firefox/**
+    - status: `200`
+    - redirects to: `https://www.firefox.com/en-US/`
+    - page title: `firefox: the fast, private browser that keeps you safe — firefox.com`
+    - referenced in: ./free-pathways.html
+- **https://crca.asn.au**
+    - status: `200`
+    - redirects to: `https://www.cooperativeresearch.org.au/`
+    - page title: `home`
+    - referenced in: ./content/csiro-research.js
+- **https://parlinfo.aph.gov.au/**
+    - status: `200`
+    - redirects to: `https://parlinfo.aph.gov.au:443/parlInfo/search/search.w3p`
+    - page title: `parlinfo -
+        basic search`
+    - referenced in: ./MIND MAPS/How to Use AustLII - Free Australian Law for Citizens.html, ./content/austlii-guide-au.md, ./content/austlii-guide.js, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://www.foi.wa.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/office-of-the-information-commissioner`
+    - page title: `office of the information commissioner`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/legal-framework-au.md, ./content/legal-framework.js, ./content/surveillance-cameras-au.md
+- **https://www.dwer.wa.gov.au/clearing-permits**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-water-and-environmental-regulation`
+    - page title: `department of water and environmental regulation`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.bct.nsw.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.nsw.gov.au/departments-and-agencies/dcceew/nsw-biodiversity-conservation-trust`
+    - page title: `nsw biodiversity conservation trust | nsw government`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.rsc.wa.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/road-safety-commission`
+    - page title: `road safety commission`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.police.wa.gov.au/About-Us/News**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/western-australia-police-force`
+    - page title: `western australia police force`
+    - referenced in: ./MIND MAPS/Surveillance Cameras in Australia - Source Map.html, ./MIND MAPS/Surveillance Cameras in Australia.html, ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.lmbc.nsw.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity`
+    - page title: `biodiversity conservation framework | animals and plants | environment and heritage`
+    - referenced in: ./MIND MAPS/Net Zero and Surveillance in Australi.html, ./MIND MAPS/Net Zero and Surveillance in Australia.html, ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.publictrustee.wa.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-justice/public-trustee`
+    - page title: `public trustee`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html, ./content/before-you-die-au.md, ./content/before-you-die.js
+- **https://www.commerce.wa.gov.au/consumer-protection**
+    - status: `200`
+    - redirects to: `https://www.consumerprotection.wa.gov.au/`
+    - page title: `home - consumer protection - lgirs`
+    - referenced in: ./MIND MAPS/Consumer Rights in Australia - Australian Consumer Law and Right to Repair.html, ./content/consumer-rights-au.md, ./content/consumer-rights.js
+- **https://www.publictrustee.act.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.ptg.act.gov.au/`
+    - page title: `home - public trustee and guardian`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html, ./content/before-you-die-au.md, ./content/before-you-die.js
+- **https://www.budget.nsw.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.nsw.gov.au/business-and-economy/nsw-budget`
+    - page title: `nsw budget | nsw government`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://qtenders.epw.qld.gov.au/**
+    - status: `200`
+    - redirects to: `https://qtenders.hpw.qld.gov.au/`
+    - page title: `qtenders`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://www.tenders.nsw.gov.au/**
+    - status: `200`
+    - redirects to: `https://buy.nsw.gov.au/`
+    - page title: `buy.nsw`
+    - referenced in: ./MIND MAPS/How Australian Laws Are Made, Funded, and Overseen.html, ./content/political-mechanics-au.md, ./content/political-mechanics.js
+- **https://www.australia.gov.au/information-and-services/family-and-community/death**
+    - status: `200`
+    - redirects to: `https://my.gov.au/en/services?redirectFrom=australia.gov.au`
+    - page title: `find government payments and services | mygov`
+    - referenced in: ./action.html, ./content/before-you-die-au.md, ./content/before-you-die.js
+- **https://explore.data.abs.gov.au**
+    - status: `200`
+    - redirects to: `https://dataexplorer.abs.gov.au:443/`
+    - referenced in: ./content/abs-census.js, ./content/abs-statistics.js
+- **https://www.tag.nsw.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.nsw.gov.au/departments-and-agencies/trustee-guardian`
+    - page title: `nsw trustee and guardian | nsw government`
+    - referenced in: ./MIND MAPS/Before You Die - Digital Legacy, Estate Planning, and Surveillance Data Access in Australia.html, ./content/before-you-die-au.md, ./content/before-you-die.js
+- **https://www.fairtrading.nsw.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.nsw.gov.au/departments-and-agencies/fair-trading`
+    - page title: `nsw fair trading | nsw government`
+    - referenced in: ./MIND MAPS/Consumer Rights in Australia - Australian Consumer Law and Right to Repair.html, ./content/consumer-rights-au.md, ./content/consumer-rights.js
+- **https://www.dmirs.wa.gov.au/worksafe**
+    - status: `200`
+    - redirects to: `https://www.worksafe.wa.gov.au/`
+    - page title: `home - worksafe – lgirs`
+    - referenced in: ./MIND MAPS/Workplace Surveillance in Australia.html, ./content/workplace-surveillance-au.md, ./content/workplace-surveillance.js
+- **https://www.myskills.gov.au**
+    - status: `200`
+    - redirects to: `https://www.yourcareer.gov.au/learn-and-train/myskills`
+    - referenced in: ./content/apprenticeships.js, ./content/education.js, ./content/tertiary-education.js
+- **https://www.oic.wa.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/office-of-the-information-commissioner`
+    - page title: `office of the information commissioner`
+    - referenced in: ./action.html, ./forms.html
+- **https://www.dmirs.wa.gov.au/safety-and-business/dangerous-goods**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-local-government-industry-regulation-and-safety`
+    - page title: `department of local government, industry regulation and safety`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://firb.gov.au/**
+    - status: `200`
+    - redirects to: `https://foreigninvestment.gov.au/`
+    - page title: `foreign investment in australia | foreign investment in australia`
+    - referenced in: ./MIND MAPS/Australian Data Centre Infrastructure.html, ./content/data-centres-au.md, ./content/data-centres.js
+- **https://firb.gov.au**
+    - status: `200`
+    - redirects to: `https://foreigninvestment.gov.au/`
+    - page title: `foreign investment in australia | foreign investment in australia`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js, ./content/firb.js
+- **http://epbcnotices.environment.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.dcceew.gov.au/environment/wildlife-trade`
+    - page title: `international wildlife trade - dcceew`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.energyandclimate.qld.gov.au/energy/renewable-energy-zones**
+    - status: `200`
+    - redirects to: `https://www.treasury.qld.gov.au/`
+    - page title: `queensland treasury`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.dwer.wa.gov.au/water-and-environmental-regulation/environmental-licensing**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-water-and-environmental-regulation`
+    - page title: `department of water and environmental regulation`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.dwer.wa.gov.au/find-licence**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-water-and-environmental-regulation`
+    - page title: `department of water and environmental regulation`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.ntlis.nt.gov.au/**
+    - status: `200`
+    - redirects to: `https://environment.nt.gov.au/lands-planning/building/northern-territory-land-information-systems-ntlis`
+    - page title: `spatial data and information management | department of lands, planning and environment`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.rgdc.nsw.gov.au/precincts**
+    - status: `200`
+    - redirects to: `https://www.nsw.gov.au/regional-and-primary-industries/regional-business-and-economy-nsw/special-activation-precincts`
+    - page title: `special activation precincts | nsw government`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.commerce.wa.gov.au/electricians/search-electrician**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-local-government-industry-regulation-and-safety`
+    - page title: `department of local government, industry regulation and safety`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.aboriginalheritage.tas.gov.au/**
+    - status: `200`
+    - redirects to: `https://nre.tas.gov.au/aboriginal-heritage-tasmania/`
+    - page title: `aboriginal heritage tasmania | department of natural resources and environment tasmania`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.dplh.wa.gov.au/ahis**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-planning-lands-and-heritage`
+    - page title: `department of planning, lands and heritage`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.commerce.wa.gov.au/building-and-energy**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/building-and-energy/building-and-energy`
+    - page title: `building and energy`
+    - referenced in: ./content/data-centres-au.md, ./content/data-centres.js
+- **https://www.aemc.gov.au/regulation/energy-rules/national-energy-retail-rules/current**
+    - status: `200`
+    - redirects to: `https://energy-rules.aemc.gov.au/nerr`
+    - page title: `aemc`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://www.aemc.gov.au/regulation/energy-rules/national-electricity-rules/current**
+    - status: `200`
+    - redirects to: `https://energy-rules.aemc.gov.au/ner`
+    - page title: `aemc`
+    - referenced in: ./content/energy-grid-telemetry-au.md, ./content/energy-grid-telemetry.js
+- **https://workingwithchildren.wa.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/department-of-communities/working-children-check`
+    - page title: `working with children check`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://www.abf.gov.au/smartgates**
+    - status: `200`
+    - redirects to: `https://www.abf.gov.au:443/entering-and-leaving-australia/smartgate`
+    - page title: `smartgates`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://digitalterritory.nt.gov.au/showcase/digital-portals/nt-reg-app-and-mvr**
+    - status: `200`
+    - redirects to: `https://nt.gov.au/driving/rego/existing-nt-registration/nt-rego-app`
+    - page title: `nt rego app | nt.gov.au`
+    - referenced in: ./content/identity-au.md, ./content/identity.js
+- **https://cleanenergyregulator.gov.au/**
+    - status: `200`
+    - redirects to: `https://cer.gov.au/`
+    - page title: `promoting biodiversity, emissions reduction and renewable energy uptake | clean energy regulator`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://cleanenergyregulator.gov.au/NGER/The-safeguard-mechanism**
+    - status: `200`
+    - redirects to: `https://cer.gov.au/schemes/safeguard-mechanism`
+    - page title: `safeguard mechanism | clean energy regulator`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://cleanenergyregulator.gov.au/NGER/National%20greenhouse%20and%20energy%20reporting%20data**
+    - status: `200`
+    - redirects to: `https://cer.gov.au/schemes/national-greenhouse-and-energy-reporting-scheme/about-emissions-and-energy-data`
+    - page title: `about emissions and energy data | clean energy regulator`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.planningportal.nsw.gov.au**
+    - status: `200`
+    - redirects to: `https://www2.planning.nsw.gov.au/`
+    - page title: `home | planning`
+    - referenced in: ./content/local-council.js
+- **https://www.dea.ga.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.ga.gov.au/scientific-topics/dea`
+    - page title: `digital earth australia | geoscience australia`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://nationalmap.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.ga.gov.au/scientific-topics/national-location-information/nationalmap`
+    - page title: `nationalmap | geoscience australia`
+    - referenced in: ./content/netzero-surveillance-au.md, ./content/netzero-surveillance.js
+- **https://www.abf.gov.au/entering-and-leaving-australia/smartgates**
+    - status: `200`
+    - redirects to: `https://www.abf.gov.au:443/entering-and-leaving-australia/smartgate`
+    - page title: `smartgates`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.police.wa.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/western-australia-police-force`
+    - page title: `western australia police force`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.police.wa.gov.au/Your-Safety/State-CCTV-Register**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/western-australia-police-force`
+    - page title: `western australia police force`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.police.wa.gov.au/About-Us/News/Technology-Targets-Driving-Offences**
+    - status: `200`
+    - redirects to: `https://www.wa.gov.au/organisation/western-australia-police-force`
+    - page title: `western australia police force`
+    - referenced in: ./content/surveillance-cameras-au.md, ./content/surveillance-cameras.js
+- **https://www.australia.gov.au/**
+    - status: `200`
+    - redirects to: `https://my.gov.au/en/services?redirectFrom=australia.gov.au`
+    - page title: `find government payments and services | mygov`
+    - referenced in: ./action.html
+- **https://www.myhealthrecord.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.digitalhealth.gov.au/initiatives-and-programs/my-health-record`
+    - page title: `my health record`
+    - referenced in: ./forms.html
+- **https://www.bdm.nsw.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.nsw.gov.au/departments-and-agencies/births-deaths-marriages`
+    - page title: `nsw registry of births, deaths &amp; marriages | nsw government`
+    - referenced in: ./forms.html
+- **https://census.abs.gov.au**
+    - status: `200`
+    - redirects to: `https://info.census.abs.gov.au:443/`
+    - page title: `census information`
+    - referenced in: ./content/abs-census.js
+- **https://www.skills.gov.au/**
+    - status: `200`
+    - redirects to: `https://www.yourcareer.gov.au/`
+    - referenced in: ./free-pathways.html
+- **https://aemc.gov.au**
+    - status: `200`
+    - redirects to: `https://www.aemc.gov.au:443/`
+    - page title: `aemc`
+    - referenced in: ./content/aemc.js
+- **https://education.nsw.gov.au/teaching-and-learning/disability-learning-and-support**
+    - status: `200`
+    - redirects to: `https://login.microsoftonline.com:443/05a0e69a-418a-47c1-9c25-9387261bf991/wsfed?wa=wsignin1.0&wtrealm=http%3a%2f%2ffs.det.nsw.edu.au%2fadfs%2fservices%2ftrust&wctx=c867021b-2339-4769-a2f9-0975845e1ff5&client-request-id=359b0602-a78d-4d0b-d13c-0080040000f4`
+    - page title: `redirecting`
+    - referenced in: ./free-pathways.html
+- **https://www.ncbi.nlm.nih.gov/pmc/**
+    - status: `200`
+    - redirects to: `https://pmc.ncbi.nlm.nih.gov/`
+    - page title: `pmc home`
+    - referenced in: ./free-pathways.html
+- **https://www.nla.gov.au**
+    - status: `200`
+    - redirects to: `https://www.library.gov.au/`
+    - page title: `home | national library of australia (nla)`
+    - referenced in: ./content/cultural-institutions.js
+- **https://firb.gov.au/guidance/fees**
+    - status: `200`
+    - redirects to: `https://foreigninvestment.gov.au/`
+    - page title: `foreign investment in australia | foreign investment in australia`
+    - referenced in: ./content/firb.js
+- **https://legislation.gov.au**
+    - status: `200`
+    - redirects to: `https://www.legislation.gov.au:443/`
+    - page title: `home page - federal register of legislation`
+    - referenced in: ./content/hansard.js
+- **https://www.cleanenergyregulator.gov.au**
+    - status: `200`
+    - redirects to: `https://cer.gov.au/`
+    - page title: `promoting biodiversity, emissions reduction and renewable energy uptake | clean energy regulator`
+    - referenced in: ./content/renewable-energy-transition.js
+- **https://parlinfo.aph.gov.au**
+    - status: `200`
+    - redirects to: `https://parlinfo.aph.gov.au:443/parlInfo/search/search.w3p`
+    - page title: `parlinfo -
+        basic search`
+    - referenced in: ./content/hansard.js
+- **https://www.aat.gov.au**
+    - status: `200`
+    - redirects to: `https://www.art.gov.au:443/`
+    - page title: `homepage | administrative review tribunal`
+    - referenced in: ./content/veterans-affairs.js
+- **https://www.housing.nsw.gov.au**
+    - status: `200`
+    - redirects to: `https://www.nsw.gov.au/housing-and-construction/social-affordable`
+    - page title: `social and affordable housing | nsw government`
+    - referenced in: ./content/public-housing-homelessness.js
+
+## OK (1187) - no action
+
+Omitted from report. Full results in link-health-results.json.

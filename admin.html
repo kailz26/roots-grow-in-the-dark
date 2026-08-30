@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Roots Grow in the Dark</title>
+<meta name="description" content="Host-only admin tools for adding producers, businesses, exclusions, events.">
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .ad-wrap { max-width: 980px; margin: 0 auto; padding: 28px 22px 80px; }
+  .ad-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .ad-back:hover { color: var(--ink); }
+  .ad-top { text-align: center; margin-bottom: 28px; }
+  .ad-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .ad-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .ad-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 640px; margin: 0 auto; font-style: italic; }
+
+  .ad-loading { text-align: center; padding: 80px 0; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .ad-denied { padding: 30px; background: rgba(92,26,26,0.18); border: 1px solid var(--oxblood-bright); text-align: center; font-family: 'Cormorant Garamond', serif; color: var(--ink-soft); }
+  .ad-denied a { color: var(--gold); }
+
+  .ad-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; padding: 14px 16px; background: rgba(15,13,11,0.5); border: 1px solid var(--gold-soft); border-radius: 3px; }
+  .ad-tab { padding: 9px 16px; background: transparent; border: 1px solid var(--rule-mid); color: var(--ink-soft); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; cursor: pointer; border-radius: 2px; transition: all 0.15s; }
+  .ad-tab:hover { color: var(--ink); border-color: var(--gold-soft); }
+  .ad-tab.active { color: var(--gold); border-color: var(--gold); background: rgba(201,169,97,0.08); }
+
+  .ad-panel { display: none; padding: 24px 26px; background: rgba(15,13,11,0.5); border: 1px solid var(--gold-soft); border-radius: 3px; }
+  .ad-panel.active { display: block; }
+  .ad-panel h2 { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 3px; color: var(--gold); margin: 0 0 6px; font-weight: 500; }
+  .ad-panel .file-note { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); font-style: italic; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px dashed rgba(138,122,92,0.2); }
+  .ad-panel .file-note code { font-family: 'Courier New', monospace; background: rgba(201,169,97,0.08); padding: 1px 6px; color: var(--gold); }
+
+  .ad-field { margin-bottom: 14px; }
+  .ad-field label { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-soft); margin-bottom: 5px; }
+  .ad-field label .req { color: var(--oxblood-bright); margin-left: 4px; }
+  .ad-field input, .ad-field select, .ad-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    box-sizing: border-box;
+  }
+  .ad-field textarea { resize: vertical; min-height: 70px; }
+  .ad-field input:focus, .ad-field select:focus, .ad-field textarea:focus { outline: none; border-color: var(--gold); }
+  .ad-field .hint { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--ink-mute); margin-top: 4px; font-style: italic; }
+  .ad-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .ad-row2 { grid-template-columns: 1fr; } }
+
+  .ad-output {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: #15110e;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+  }
+  .ad-output h3 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2.5px; color: var(--gold); margin: 0 0 10px; font-weight: 500; }
+  .ad-output pre { background: #0a0908; color: #ded4c0; font-family: 'Courier New', monospace; font-size: 13px; padding: 14px 16px; border-radius: 2px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; line-height: 1.5; }
+  .ad-output .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ad-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 8px 16px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; cursor: pointer; border-radius: 2px; transition: background 0.2s; }
+  .ad-btn:hover { background: rgba(201, 169, 97, 0.08); }
+  .ad-output .steps { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); line-height: 1.6; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(138,122,92,0.2); }
+  .ad-output .steps ol { margin: 6px 0 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="ad-wrap">
+
+  <a href="index.html" class="ad-back">&larr; HOME</a>
+
+  <div class="ad-top">
+    <div class="ad-eyebrow">HOST ADMIN</div>
+    <h1 class="ad-h1">Add an entry, get the snippet</h1>
+    <p class="ad-intro">
+      Fill the form for the directory you're adding to. The page builds the JSON for you — copy it, paste into the file shown, save, push, redeploy.
+    </p>
+  </div>
+
+  <div id="ad-gate"><div class="ad-loading">Checking access…</div></div>
+  <div id="ad-app" style="display:none;">
+
+    <div class="ad-tabs">
+      <button class="ad-tab active" data-panel="producer">PRODUCER (FOOD)</button>
+      <button class="ad-tab" data-panel="business">BUSINESS DIRECTORY</button>
+      <button class="ad-tab" data-panel="exclusion">EXCLUSION LIST</button>
+      <button class="ad-tab" data-panel="event">COMMUNITY EVENT</button>
+    </div>
+
+    <!-- ============ PRODUCER ============ -->
+    <div class="ad-panel active" id="panel-producer">
+      <h2>ADD A FOOD PRODUCER</h2>
+      <p class="file-note">Paste the snippet into the <code>"producers": [ ... ]</code> array in <code>content/producers.json</code>. Page: <a href="producers.html" target="_blank" style="color:var(--gold);">producers.html</a></p>
+
+      <form id="form-producer">
+        <div class="ad-field"><label>Business name<span class="req">*</span></label><input name="name" required></div>
+        <div class="ad-row2">
+          <div class="ad-field"><label>Category<span class="req">*</span></label>
+            <select name="category" required>
+              <option value="">Choose…</option>
+              <option value="eggs">Eggs</option>
+              <option value="meats">Meats &amp; Smallgoods</option>
+              <option value="vegetables">Vegetables &amp; Greens</option>
+              <option value="fruits">Fruits</option>
+              <option value="honey">Honey</option>
+              <option value="dairy">Dairy</option>
+              <option value="herbs-spices">Herbs &amp; Spices</option>
+              <option value="fish-seafood">Fish &amp; Seafood</option>
+              <option value="grains-flour">Grains, Flour &amp; Bread</option>
+              <option value="preserves-pantry">Preserves &amp; Pantry</option>
+            </select>
+          </div>
+          <div class="ad-field"><label>State<span class="req">*</span></label>
+            <select name="state" required>
+              <option value="">Choose…</option>
+              <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option>
+              <option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
+            </select>
+          </div>
+        </div>
+        <div class="ad-field"><label>Suburb / area</label><input name="suburb"></div>
+        <div class="ad-field"><label>What they do<span class="req">*</span></label><textarea name="what" required></textarea></div>
+        <div class="ad-row2">
+          <div class="ad-field"><label>Website</label><input name="website" type="url" placeholder="https://"></div>
+          <div class="ad-field"><label>Phone</label><input name="phone" placeholder="04xx xxx xxx"></div>
+        </div>
+        <div class="ad-field"><label>Tags (comma-separated)</label><input name="tags" placeholder="free-range, organic, local"><div class="hint">Short keywords shown as small chips.</div></div>
+        <div class="ad-field"><label>Vetting status<span class="req">*</span></label>
+          <select name="vetting_status" required>
+            <option value="submitted">submitted — community submission, not yet checked</option>
+            <option value="verified">verified — ABN active, ownership confirmed</option>
+            <option value="vetted-plus">vetted-plus — verified + ethical claims checked</option>
+          </select>
+        </div>
+        <button type="submit" class="ad-btn">BUILD JSON SNIPPET</button>
+      </form>
+      <div id="out-producer"></div>
+    </div>
+
+    <!-- ============ BUSINESS DIRECTORY ============ -->
+    <div class="ad-panel" id="panel-business">
+      <h2>ADD A BUSINESS (TRADES / SERVICES / PROFESSIONAL)</h2>
+      <p class="file-note">Saves directly to the live <code>directory.html</code> page. No file edit, no redeploy. Untick "publish" if you want to draft it first.</p>
+
+      <form id="form-business">
+        <div class="ad-field"><label>Business name<span class="req">*</span></label><input name="name" required></div>
+        <div class="ad-row2">
+          <div class="ad-field"><label>Category<span class="req">*</span></label>
+            <select name="category" required>
+              <option value="">Choose…</option>
+              <option value="trades-construction">Trades &amp; Construction</option>
+              <option value="repair-services">Repair &amp; Services</option>
+              <option value="food-produce">Food &amp; Produce</option>
+              <option value="health-wellbeing">Health &amp; Wellbeing</option>
+              <option value="education-learning">Education &amp; Learning</option>
+              <option value="hospitality-cafes">Hospitality &amp; Cafés</option>
+              <option value="professional-services">Professional Services</option>
+              <option value="retail-specialty">Retail &amp; Specialty</option>
+            </select>
+          </div>
+          <div class="ad-field"><label>State<span class="req">*</span></label>
+            <select name="state" required>
+              <option value="">Choose…</option>
+              <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option>
+              <option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
+            </select>
+          </div>
+        </div>
+        <div class="ad-field"><label>Suburb / area</label><input name="suburb"></div>
+        <div class="ad-field"><label>Logo path</label><input name="logo" placeholder="images/businesses/their-name.webp"><div class="hint">Drop the logo file into <code>images/businesses/</code> first (WebP, max 600px). Leave blank if no logo yet.</div></div>
+        <div class="ad-field"><label>What they do<span class="req">*</span></label><textarea name="what" required></textarea></div>
+        <div class="ad-row2">
+          <div class="ad-field"><label>Website</label><input name="website" type="url" placeholder="https://"></div>
+          <div class="ad-field"><label>Phone</label><input name="phone"></div>
+        </div>
+        <div class="ad-field"><label>ABN</label><input name="abn" placeholder="11 222 333 444"><div class="hint">Verify at <a href="https://abr.business.gov.au/" target="_blank" style="color:var(--gold);">abr.business.gov.au</a></div></div>
+        <div class="ad-field"><label>Licence(s) — if regulated trade</label><input name="licence" placeholder="EC12345 (NSW Electrical)"></div>
+        <div class="ad-field"><label>Tags (comma-separated)</label><input name="tags" placeholder="womens-owned, regional, family-business"></div>
+        <div class="ad-row2">
+          <div class="ad-field"><label>Verified by host?</label>
+            <select name="verified">
+              <option value="false">No — applied, awaiting full vetting</option>
+              <option value="true">Yes — passed all seven checks</option>
+            </select>
+          </div>
+          <div class="ad-field"><label>Publish now?</label>
+            <select name="published">
+              <option value="true">Yes — show on directory page immediately</option>
+              <option value="false">No — save as draft, hidden from public</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="ad-btn">SAVE TO DIRECTORY</button>
+      </form>
+      <div id="out-business"></div>
+      <h3 style="margin-top:32px;font-family:var(--font-caps);font-size:11px;letter-spacing:2px;color:var(--gold);">RECENT (LAST 10)</h3>
+      <div id="recent-business" style="margin-top:8px;font-family:'Cormorant Garamond',serif;color:var(--ink-mute);font-size:14px;">Loading…</div>
+    </div>
+
+    <!-- ============ EXCLUSION LIST ============ -->
+    <div class="ad-panel" id="panel-exclusion">
+      <h2>ADD AN EXCLUDED COMPANY</h2>
+      <p class="file-note">Paste into the <code>"excluded": [ ... ]</code> array in <code>content/exclusion-list.json</code>. Page: <a href="exclusion-list.html" target="_blank" style="color:var(--gold);">exclusion-list.html</a>. <strong>Every entry must cite a primary source.</strong></p>
+
+      <form id="form-exclusion">
+        <div class="ad-field"><label>Company name (full legal name)<span class="req">*</span></label><input name="name" required placeholder="e.g. Acme Holdings Pty Ltd"></div>
+        <div class="ad-field"><label>Category<span class="req">*</span></label>
+          <select name="category" required>
+            <option value="">Choose…</option>
+            <option>Banking Royal Commission findings</option>
+            <option>AUSTRAC enforcement actions</option>
+            <option>Casino Royal Commissions / Inquiries</option>
+            <option>Modern Slavery findings</option>
+            <option>DFAT autonomous sanctions</option>
+          </select>
+        </div>
+        <div class="ad-field"><label>Finding (1-2 sentences, factual)<span class="req">*</span></label><textarea name="finding" required placeholder="e.g. Agreed to a $1.3 billion civil penalty for 23 million breaches of the AML/CTF Act."></textarea></div>
+        <div class="ad-field"><label>Primary source URL #1<span class="req">*</span></label><input name="src1_url" type="url" required></div>
+        <div class="ad-field"><label>Primary source label #1<span class="req">*</span></label><input name="src1_label" required placeholder="e.g. AUSTRAC v Westpac penalty 2020"></div>
+        <div class="ad-field"><label>Primary source URL #2 (optional)</label><input name="src2_url" type="url"></div>
+        <div class="ad-field"><label>Primary source label #2 (optional)</label><input name="src2_label"></div>
+        <div class="ad-field"><label>Review status (when reviewable)</label><textarea name="review_status" placeholder="e.g. Continues under remediation obligations."></textarea></div>
+        <button type="submit" class="ad-btn">BUILD JSON SNIPPET</button>
+      </form>
+      <div id="out-exclusion"></div>
+    </div>
+
+    <!-- ============ EVENT ============ -->
+    <div class="ad-panel" id="panel-event">
+      <h2>ADD A COMMUNITY EVENT</h2>
+      <p class="file-note">Paste into the <code>"events": [ ... ]</code> array in <code>content/events.json</code>. Page: <a href="events.html" target="_blank" style="color:var(--gold);">events.html</a></p>
+
+      <form id="form-event">
+        <div class="ad-field"><label>Event title<span class="req">*</span></label><input name="title" required></div>
+        <div class="ad-row2">
+          <div class="ad-field"><label>Date<span class="req">*</span></label><input name="when" type="date" required></div>
+          <div class="ad-field"><label>Time (optional)</label><input name="time" placeholder="e.g. 10am-2pm"></div>
+        </div>
+        <div class="ad-row2">
+          <div class="ad-field"><label>State<span class="req">*</span></label>
+            <select name="state" required>
+              <option value="">Choose…</option>
+              <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option>
+              <option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
+            </select>
+          </div>
+          <div class="ad-field"><label>Suburb / town<span class="req">*</span></label><input name="suburb" required></div>
+        </div>
+        <div class="ad-field"><label>Event type<span class="req">*</span></label>
+          <select name="type" required>
+            <option value="">Choose…</option>
+            <option value="working-bee">Working bee</option>
+            <option value="learning">Learning / talk / workshop</option>
+            <option value="community-market">Community market</option>
+            <option value="fundraiser">Fundraiser</option>
+            <option value="support-group">Support group</option>
+            <option value="gathering">Gathering / social</option>
+            <option value="protest-action">Protest / action</option>
+          </select>
+        </div>
+        <div class="ad-field"><label>What it is<span class="req">*</span></label><textarea name="what" required></textarea></div>
+        <div class="ad-field"><label>Contact (email or phone)</label><input name="contact" placeholder="email@example.com or 04xx xxx xxx"></div>
+        <div class="ad-field"><label>Tags (comma-separated)</label><input name="tags" placeholder="free, family-friendly, all-welcome"></div>
+        <button type="submit" class="ad-btn">BUILD JSON SNIPPET</button>
+      </form>
+      <div id="out-event"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="member-layer.js"></script>
+<script src="safety.js"></script>
+<script>
+(async function(){
+  // Host gate
+  const gate = document.getElementById('ad-gate');
+  const app = document.getElementById('ad-app');
+
+  async function check() {
+    if (!window.RGITD_AUTH) {
+      gate.innerHTML = '<div class="ad-denied">Auth library not loaded. Reload the page.</div>';
+      return false;
+    }
+    const user = await window.RGITD_AUTH.getUser();
+    if (!user) {
+      gate.innerHTML = '<div class="ad-denied">You need to be signed in as host. <a href="login.html?next=admin.html">Sign in here</a>.</div>';
+      return false;
+    }
+    const profile = await window.RGITD_AUTH.getProfile();
+    const cfg = window.RGITD_CONFIG || {};
+    const hostByEmail = !!(cfg.HOST_EMAIL && user.email && user.email.toLowerCase() === String(cfg.HOST_EMAIL).toLowerCase());
+    const hostByRole = window.RGITD_AUTH.isHost(profile);
+    if (!hostByEmail && !hostByRole) {
+      gate.innerHTML = '<div class="ad-denied">Host only. Signed in as ' + (user.email || 'unknown') + '. <a href="member-dashboard.html">Back to member dashboard</a>.</div>';
+      return false;
+    }
+    return true;
+  }
+  const ok = await check();
+  if (!ok) return;
+  gate.style.display = 'none';
+  app.style.display = 'block';
+
+  // Tab switching
+  document.querySelectorAll('.ad-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ad-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ad-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+    });
+  });
+
+  function fd(form) {
+    const o = {};
+    new FormData(form).forEach((v, k) => { o[k] = String(v).trim(); });
+    return o;
+  }
+
+  function tagsArr(s) {
+    return s ? s.split(',').map(t => t.trim()).filter(Boolean) : [];
+  }
+
+  function today() {
+    // Use server-safe date — based on user's local date string
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function emit(outId, fileLabel, arrayKey, obj) {
+    const json = JSON.stringify(obj, null, 2);
+    const out = document.getElementById(outId);
+    out.innerHTML =
+      '<div class="ad-output">' +
+        '<h3>SNIPPET READY — PASTE INTO ' + fileLabel + '</h3>' +
+        '<pre id="' + outId + '-pre">' + json.replace(/</g,'&lt;') + '</pre>' +
+        '<div class="actions">' +
+          '<button type="button" class="ad-btn" data-copy="' + outId + '-pre">COPY SNIPPET</button>' +
+          '<button type="button" class="ad-btn" data-download="' + outId + '" data-name="entry.json">DOWNLOAD .JSON</button>' +
+        '</div>' +
+        '<div class="steps"><strong>Next:</strong>' +
+          '<ol>' +
+            '<li>Open <code>' + fileLabel + '</code> in your editor.</li>' +
+            '<li>Find the <code>"' + arrayKey + '"</code> array.</li>' +
+            '<li>Paste the snippet INSIDE the array — as a new entry. Add a comma after the previous entry if needed.</li>' +
+            '<li>Save the file, rebuild the deploy zip, upload to Cloudflare Pages.</li>' +
+          '</ol>' +
+        '</div>' +
+      '</div>';
+    out.querySelector('[data-copy]').addEventListener('click', function(){
+      navigator.clipboard.writeText(json).then(() => {
+        this.textContent = 'COPIED ✓';
+        setTimeout(() => { this.textContent = 'COPY SNIPPET'; }, 1800);
+      });
+    });
+    out.querySelector('[data-download]').addEventListener('click', function(){
+      const blob = new Blob([json], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = this.dataset.name;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 400);
+    });
+  }
+
+  // ====== PRODUCER ======
+  document.getElementById('form-producer').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = fd(e.target);
+    const obj = {
+      name: d.name,
+      category: d.category,
+      state: d.state,
+      suburb: d.suburb,
+      what: d.what,
+      tags: tagsArr(d.tags),
+      vetting_status: d.vetting_status,
+      added: today()
+    };
+    if (d.website) obj.website = d.website;
+    if (d.phone) obj.phone = d.phone;
+    emit('out-producer', 'content/producers.json', 'producers', obj);
+  });
+
+  // ====== BUSINESS (writes directly to Supabase directory_listings table) ======
+  let _sbBiz = null;
+  async function getSb() {
+    if (_sbBiz) return _sbBiz;
+    const cfg = window.RGITD_CONFIG || {};
+    if (!cfg.IS_LIVE) return null;
+    const mod = await import('https://esm.sh/@supabase/supabase-js@2.45.0');
+    _sbBiz = mod.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+    return _sbBiz;
+  }
+
+  async function loadRecentBusiness() {
+    const out = document.getElementById('recent-business');
+    const sb = await getSb();
+    if (!sb) { out.textContent = 'Supabase not configured.'; return; }
+    const { data, error } = await sb.from('directory_listings')
+      .select('id, name, category, state, suburb, published, verified, created_at')
+      .order('created_at', { ascending: false })
+      .limit(10);
+    if (error) { out.textContent = 'Failed to load: ' + error.message; return; }
+    if (!data || !data.length) { out.textContent = 'No entries yet. Add your first using the form above.'; return; }
+    out.innerHTML = data.map(r => {
+      const date = new Date(r.created_at).toLocaleDateString('en-AU', { day:'2-digit', month:'short' });
+      const badges = [];
+      if (r.published) badges.push('<span style="color:var(--gold);font-size:10px;letter-spacing:1px;">LIVE</span>');
+      else badges.push('<span style="color:var(--ink-mute);font-size:10px;letter-spacing:1px;">DRAFT</span>');
+      if (r.verified) badges.push('<span style="color:var(--gold-soft);font-size:10px;letter-spacing:1px;">VERIFIED</span>');
+      return '<div style="padding:8px 0;border-bottom:1px solid var(--rule-mid);">'
+        + '<strong style="color:var(--ink);">' + (r.name || '(no name)') + '</strong>'
+        + ' <span style="color:var(--ink-mute);font-size:12px;">· ' + r.category + ' · ' + r.state + (r.suburb ? ' · ' + r.suburb : '') + ' · ' + date + '</span>'
+        + ' <span style="margin-left:8px;">' + badges.join(' ') + '</span>'
+        + '</div>';
+    }).join('');
+  }
+
+  document.getElementById('form-business').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const out = document.getElementById('out-business');
+    out.innerHTML = '<div style="padding:14px 18px;background:rgba(201,169,97,0.08);border-left:2px solid var(--gold-soft);color:var(--ink-mute);font-style:italic;">Saving…</div>';
+    const sb = await getSb();
+    if (!sb) {
+      out.innerHTML = '<div class="ad-output" style="border-left-color:#c97a7a;color:#c97a7a;">Supabase not configured. Check config.js.</div>';
+      return;
+    }
+    const d = fd(e.target);
+    const row = {
+      name: d.name,
+      category: d.category,
+      state: d.state,
+      suburb: d.suburb || null,
+      what: d.what,
+      website: d.website || null,
+      phone: d.phone || null,
+      abn: d.abn || null,
+      licence: d.licence || null,
+      tags: tagsArr(d.tags),
+      verified: d.verified === 'true',
+      published: d.published !== 'false'
+    };
+    const { data, error } = await sb.from('directory_listings').insert(row).select().single();
+    if (error) {
+      out.innerHTML = '<div class="ad-output" style="border-left-color:#c97a7a;color:#c97a7a;">Save failed: ' + (error.message || 'unknown') + '</div>';
+      return;
+    }
+    out.innerHTML = '<div style="padding:14px 18px;background:rgba(201,169,97,0.1);border-left:2px solid var(--gold);">'
+      + '<strong style="color:var(--gold);">Saved.</strong> '
+      + (row.published ? 'Live on the directory page now.' : 'Saved as draft.')
+      + ' <span style="color:var(--ink-mute);">Refresh <a href="directory.html" target="_blank" style="color:var(--gold);">directory.html</a> in a new tab to see it.</span>'
+      + '</div>';
+    e.target.reset();
+    loadRecentBusiness();
+  });
+
+  // Load the recent list on page load
+  loadRecentBusiness();
+
+  // ====== EXCLUSION ======
+  document.getElementById('form-exclusion').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = fd(e.target);
+    const sources = [];
+    if (d.src1_label && d.src1_url) sources.push({label: d.src1_label, url: d.src1_url});
+    if (d.src2_label && d.src2_url) sources.push({label: d.src2_label, url: d.src2_url});
+    const obj = {
+      name: d.name,
+      category: d.category,
+      finding: d.finding,
+      sources: sources
+    };
+    if (d.review_status) obj.review_status = d.review_status;
+    emit('out-exclusion', 'content/exclusion-list.json', 'excluded', obj);
+  });
+
+  // ====== EVENT ======
+  document.getElementById('form-event').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = fd(e.target);
+    const obj = {
+      title: d.title,
+      when: d.when,
+      state: d.state,
+      suburb: d.suburb,
+      type: d.type,
+      what: d.what,
+      tags: tagsArr(d.tags)
+    };
+    if (d.time) obj.time = d.time;
+    if (d.contact) obj.contact = d.contact;
+    emit('out-event', 'content/events.json', 'events', obj);
+  });
+})();
+</script>
+</body>
+</html>

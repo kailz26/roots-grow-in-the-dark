@@ -1,0 +1,42 @@
+# Normalise line endings to LF. This repo is authored on Windows but the Python
+# build scripts write LF, so without this every rebuild produces noisy diffs.
+* text=auto eol=lf
+
+# ---------------------------------------------------------------------------
+# WARNING - DO NOT RUN ANY AUTO-FORMATTER OVER content/
+#
+# Every file in content/ is ONE long line of escaped JavaScript holding a whole
+# guide, for example:
+#     window.DOCS=window.DOCS||{};window.DOCS["slug"]="# Title\n\n...";
+#
+# Prettier, ESLint --fix, "format on save", or an .editorconfig that trims or
+# wraps lines WILL corrupt all 324 guides. Content is edited by regenerating it
+# with the scripts in tools/, never by hand and never by a formatter.
+# ---------------------------------------------------------------------------
+
+# Binary assets: never diff, never line-ending-normalise
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.svg   text eol=lf
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.pdf   binary
+*.zip   binary
+*.mp3   binary
+*.mp4   binary
+
+# Generated files: keep them out of GitHub's language statistics so the repo
+# is reported by what is actually authored, not by build output.
+library.html      linguist-generated=true
+search.html       linguist-generated=true
+cluster.html      linguist-generated=true
+system-maps.html  linguist-generated=true
+map.html          linguist-generated=true
+sitemap.xml       linguist-generated=true
+content/*.js      linguist-generated=true

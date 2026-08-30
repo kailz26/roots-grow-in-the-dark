@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster - Roots Grow in the Dark</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 12 L12 4 L21 12 M5 10 V20 H19 V10"/></svg>Home</a>
+      <a href="about.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8 V8.01 M12 12 V17"/></svg>About</a>
+      <a href="library.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 4 H18 V20 H6 Z M9 8 H15 M9 12 H15 M9 16 H13"/></svg>Library</a>
+      <a href="system-maps.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M7 7 L11 13 M17 7 L13 13 M11 15 L7 19 M13 15 L17 19"/></svg>System Maps</a>
+      <a href="merch.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 8 H18 V20 H6 Z M9 8 V6 Q9 4 12 4 Q15 4 15 6 V8"/></svg>Merch</a>
+    </nav>
+    <div class="sidebar-quote"><p>Information that is already public should be findable.</p></div>
+  </aside>
+
+  <main>
+
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+    </div>
+
+    <section style="text-align:center; margin-bottom: 50px;">
+      <div class="section-label" id="clusterTag">Loading</div>
+      <h1 id="clusterTitle" class="hero-title" style="font-size: clamp(32px, 5vw, 52px); letter-spacing: 5px;">CLUSTER</h1>
+      <div class="ornament">
+        <svg viewBox="0 0 60 16"><path d="M0 8 H22 M38 8 H60" stroke="#8a7a5c" stroke-width="0.6" fill="none"/><circle cx="30" cy="8" r="3" fill="#8a7a5c"/><path d="M30 4 Q33 8 30 12 Q27 8 30 4" fill="#5c1a1a"/></svg>
+      </div>
+      <p class="hero-subhead" id="clusterIntro" style="margin-top: 20px;"></p>
+      <p style="margin-top: 20px;"><a href="library.html" style="color: var(--gold); font-family: var(--font-caps); font-size: 11px; letter-spacing: 3px;">VIEW FULL LIBRARY &rarr;</a></p>
+    </section>
+
+    <section class="cluster-block">
+      <div class="doc-list" id="docList">
+        <p style="color: var(--ink-deep); font-style: italic; padding: 30px; text-align: center;">Loading docs...</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-meta">
+        <span>Library updated: May 2026</span>
+        <a href="about.html">About this project</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+// Cluster definitions + their docs
+const CLUSTERS = {
+  'law':            { name: 'Law & Rights',    intro: 'Statutes, rights, complaints pathways, tenancy, consumer protection, travel, legal research, and the patterns of manipulation that play out in workplaces, relationships, and institutions.' },
+  'government':     { name: 'Government',      intro: 'How laws are made, Centrelink and the wider social safety net, and the things that bank on you not knowing - Medicare, PBS, banking, insurance, telco.' },
+  'finance':        { name: 'Finance',         intro: 'Cash and payment privacy, banking and consumer credit, BNPL reforms, and what happens to your money when you die.' },
+  'infrastructure': { name: 'Infrastructure',  intro: 'The physical systems beneath modern Australian life: data centres, smart meters and energy telemetry, surveillance cameras, climate data reporting.' },
+  'health':         { name: 'Health',          intro: 'Body literacy, mental health pathways, hormonal and reproductive health (the under-served layer), foundations of sleep and movement, food growing, food system navigation.' },
+  'technology':     { name: 'Technology',      intro: 'Identity systems, workplace surveillance, cyber security basics, and information hygiene in an age of algorithmic amplification.' },
+  'society':        { name: 'Society',         intro: 'Community organising, mutual aid networks, and emergency preparedness for the Australian disaster reality.' }
+};
+
+const DOCS = [
+  { slug: 'citizens-companion',          cluster: 'law',            title: "Citizen's Companion",        desc: "Your rights, complaints pathways, FOI templates, DV safety, NDB response." },
+  { slug: 'legal-framework',             cluster: 'law',            title: 'Legal Framework',             desc: 'Privacy Act, surveillance Acts, TIA Act, SOCI Act, AML/CTF.' },
+  { slug: 'housing-and-rental',          cluster: 'law',            title: 'Housing and Rental',          desc: 'Tenancy rights, bonds, evictions, landlord surveillance, neighbour disputes.' },
+  { slug: 'consumer-rights',             cluster: 'law',            title: 'Consumer Rights',             desc: 'Australian Consumer Law, right to repair, telematics, mobile unlocking.' },
+  { slug: 'travel-rights',               cluster: 'law',            title: 'Travel Rights',               desc: 'Flights, cruises, accommodation, travel insurance, passports.' },
+  { slug: 'austlii-guide',               cluster: 'law',            title: 'AustLII Guide',               desc: 'How to research Australian law using the free AustLII database.' },
+  { slug: 'manipulation-and-gaslighting',cluster: 'law',            title: 'Manipulation and Gaslighting',desc: 'Recognising manipulation in work, news, relationships, family.' },
+  { slug: 'courts-and-tribunals',        cluster: 'law',            title: 'Courts and Tribunals',        desc: 'Where to go for what. Federal vs state systems, NCAT/VCAT/QCAT, ART, FCFCOA, High Court, self-representation.' },
+  { slug: 'legal-aid',                   cluster: 'law',            title: 'Free Legal Help',             desc: "Legal Aid, Community Legal Centres, duty lawyers, ATSILS, women's legal services, pro bono." },
+  { slug: 'constitution',                cluster: 'law',            title: 'The Australian Constitution', desc: "What it says, what it doesn't. Separation of powers, the Crown, High Court, referendums, implied rights." },
+  { slug: 'discrimination-law',          cluster: 'law',            title: 'Discrimination Law',          desc: 'Federal AHRC and state bodies, protected attributes, employment/services/accommodation, conciliation.' },
+  { slug: 'whistleblower',               cluster: 'law',            title: 'Whistleblower Protections',   desc: 'PID Act, Corporations Act regime, tax whistleblowing, NACC, retaliation, strategic considerations.' },
+  { slug: 'family-law',                  cluster: 'law',            title: 'Family Law',                  desc: 'Separation, divorce, parenting orders, property settlement, FCFCOA, FRC mediation, family violence.' },
+  { slug: 'political-mechanics',         cluster: 'government',     title: 'Political Mechanics',         desc: 'How laws are made, voting, budgets, oversight, public submissions.' },
+  { slug: 'centrelink',                  cluster: 'government',     title: 'Centrelink',                  desc: 'Payments, mutual obligations, social workers, ARO and ART appeals.' },
+  { slug: 'ndis',                        cluster: 'government',     title: 'NDIS',                        desc: 'Access requests, plan funding, reviews, ART appeals, free advocacy.' },
+  { slug: 'child-support',               cluster: 'government',     title: 'Child Support',               desc: 'Assessments, objections, Change of Assessment, Reason 8 income capacity, departure orders.' },
+  { slug: 'medicare',                    cluster: 'government',     title: 'Medicare and the Safety Nets', desc: 'Bulk billing, the MBS, both Safety Nets, MHTP, CDM, Medicare Levy and Surcharge.' },
+  { slug: 'pbs',                         cluster: 'government',     title: 'PBS and the PBS Safety Net',   desc: 'Co-payments, Safety Net thresholds, 60-day prescribing, authority scripts, Closing the Gap, SAS.' },
+  { slug: 'mygov',                       cluster: 'government',     title: 'myGov',                       desc: 'Account setup, linking services, 2FA, phishing, recovery, myID and TDIF.' },
+  { slug: 'hecs-help',                   cluster: 'government',     title: 'HECS-HELP',                   desc: 'Repayment thresholds, indexation, voluntary payments, 2024 reforms, overseas, death, bankruptcy.' },
+  { slug: 'dsp',                         cluster: 'government',     title: 'Disability Support Pension',  desc: 'Impairment Tables, CITW test, Program of Support, manifest grants, ARO and ART appeals.' },
+  { slug: 'carer-payment',               cluster: 'government',     title: 'Carer Payment and Allowance', desc: 'The two payments, who qualifies, 25-hour rule, application, what changes, appeals.' },
+  { slug: 'local-council',               cluster: 'government',     title: 'Local Council',               desc: 'What councils do, rates, DAs, council meetings, by-laws, state Ombudsman pathway.' },
+  { slug: 'fair-work',                   cluster: 'government',     title: 'Fair Work',                   desc: 'Awards, EAs, unfair dismissal (21-day), general protections, FWO vs FWC, contractors vs employees.' },
+  { slug: 'passport',                    cluster: 'government',     title: 'Australian Passport',         desc: 'Application, renewal, child passports, expedited, lost/stolen, restrictions.' },
+  { slug: 'ombudsmen',                   cluster: 'government',     title: 'Ombudsmen Navigator',         desc: 'Which free referee for which problem. Commonwealth, state, industry Ombudsmen mapped.' },
+  { slug: 'education',                   cluster: 'government',     title: 'Australian Education System', desc: 'School (public/private/Catholic), Childcare Subsidy, TAFE/VET, university, ATAR, NAPLAN.' },
+  { slug: 'defence-aukus',               cluster: 'government',     title: 'Defence, AUKUS, National Security', desc: 'ADF, AUKUS submarines, Five Eyes, ASIO/ASIS/ASD, defence budget, foreign interference, veterans.' },
+  { slug: 'system-navigation',           cluster: 'government',     title: 'System Navigation',           desc: 'Medicare, PBS, banking, insurance, telco - the things that bank on you not knowing.' },
+  { slug: 'cash-and-payment-privacy',    cluster: 'finance',        title: 'Cash and Payment Privacy',    desc: 'Cash as the only unsurveilled payment, banking metadata, AUSTRAC reporting.' },
+  { slug: 'before-you-die',              cluster: 'finance',        title: 'Before You Die',              desc: 'Digital legacy, wills, super, executor duties, the immediate aftermath.' },
+  { slug: 'tax-returns',                 cluster: 'finance',        title: 'Individual Tax Returns',      desc: 'When to lodge, deductions, offsets people miss, audits, tax debt and hardship.' },
+  { slug: 'mortgages-credit',            cluster: 'finance',        title: 'Mortgages and Credit Ratings', desc: 'How mortgages work, types, LMI, refinancing, hardship, credit reports, free disputes.' },
+  { slug: 'insurance',                   cluster: 'finance',        title: 'Insurance Basics',            desc: 'Home, car, health, life, income protection. Claims, AFCA disputes, underinsurance.' },
+  { slug: 'wills-poa',                   cluster: 'finance',        title: 'Wills, POA, Guardianship',    desc: 'Wills, intestacy, executor duties, family provision, EPOA, guardianship, advance care directives.' },
+  { slug: 'data-centres',                cluster: 'infrastructure', title: 'Data Centres',                desc: 'Australian data centres, cloud sovereignty, IRAP certification, SOCI Act.' },
+  { slug: 'energy-grid-telemetry',       cluster: 'infrastructure', title: 'Energy Grid Telemetry',       desc: 'Smart meters, NMI, CDR Energy, DER register, AEMO.' },
+  { slug: 'surveillance-cameras',        cluster: 'infrastructure', title: 'Surveillance Cameras',        desc: 'CCTV, ANPR, body-worn cameras, facial recognition in public.' },
+  { slug: 'netzero-surveillance',        cluster: 'infrastructure', title: 'Net Zero and Climate Data',   desc: 'Clean Energy Regulator, NGER, ACCU, AASB S2 climate disclosure.' },
+  { slug: 'nbn-telco',                   cluster: 'infrastructure', title: 'NBN, Telcos, and the TIO',    desc: 'How NBN works, choosing a telco, TCP Code, 10-day rule, TIO complaints, compensation.' },
+  { slug: 'climate-policy',              cluster: 'infrastructure', title: 'Climate Policy and EPBC Act', desc: 'Climate Change Act 2022, targets, Safeguard Mechanism, ACCU, EPBC, federal/state, transition.' },
+  { slug: 'mental-health',               cluster: 'health',         title: 'Mental Health',               desc: 'Crisis lines, Mental Health Treatment Plan, therapies, peer support.' },
+  { slug: 'body-literacy',               cluster: 'health',         title: 'Body Literacy',               desc: 'TGA framework, herbal medicines, soil-food-body, mineral testing.' },
+  { slug: 'reproductive-hormonal',       cluster: 'health',         title: 'Reproductive and Hormonal',   desc: "Endometriosis, menopause, PCOS, men's hormonal health. The under-served layer." },
+  { slug: 'foundations',                 cluster: 'health',         title: 'Foundations',                 desc: 'Sleep, movement, sun, breath, connection. The compounding foundations.' },
+  { slug: 'food-growing',                cluster: 'health',         title: 'Food Growing',                desc: 'Climate zones, native bush foods, soil safety, seed saving, backyard chickens.' },
+  { slug: 'food-system',                 cluster: 'health',         title: 'Food System',                 desc: 'Supermarket navigation, labels, microplastics, hexane, meat ethics, duopoly.' },
+  { slug: 'grocery-cheat-sheet',         cluster: 'health',         title: 'Grocery Cheat Sheet',         desc: 'Printable in-aisle reference for label reading and additive numbers.' },
+  { slug: 'identity',                    cluster: 'technology',     title: 'Identity Layer',              desc: 'Digital ID Act, NDLFRS, FVS, TEx, state digital licence apps.' },
+  { slug: 'workplace-surveillance',      cluster: 'technology',     title: 'Workplace Surveillance',      desc: 'NSW WSA, ACT WPA, M365 telemetry, biometric attendance.' },
+  { slug: 'cyber-security',              cluster: 'technology',     title: 'Cyber Security',              desc: 'ACSC priority three, MFA, password managers, recovery contacts, breach response.' },
+  { slug: 'information-hygiene',         cluster: 'technology',     title: 'Information Hygiene',         desc: 'Manipulation, propaganda, algorithmic amplification, media literacy.' },
+  { slug: 'community-action',            cluster: 'society',        title: 'Community Action',            desc: 'Pooling resources, organising, mutual aid, advocacy groups, burnout prevention.' },
+  { slug: 'mutual-aid',                  cluster: 'society',        title: 'Mutual Aid',                  desc: 'Skill swaps, tool libraries, time banking, information swapping, Buy Nothing.' },
+  { slug: 'emergency-preparedness',      cluster: 'society',        title: 'Emergency Preparedness',      desc: 'Bushfire, flood, cyclone, heatwave, blackout. Australian disaster reality.' }
+];
+
+const params = new URLSearchParams(window.location.search);
+const clusterKey = (params.get('c') || '').toLowerCase();
+const cluster = CLUSTERS[clusterKey];
+
+if (!cluster) {
+  document.getElementById('clusterTag').textContent = 'Not found';
+  document.getElementById('clusterTitle').textContent = 'UNKNOWN CLUSTER';
+  document.getElementById('clusterIntro').innerHTML = '<a href="library.html" style="color: var(--gold);">Browse the full library &rarr;</a>';
+  document.getElementById('docList').innerHTML = '';
+} else {
+  document.title = cluster.name + ' - Roots Grow in the Dark';
+  document.getElementById('clusterTag').textContent = 'Cluster';
+  document.getElementById('clusterTitle').textContent = cluster.name.toUpperCase();
+  document.getElementById('clusterIntro').textContent = cluster.intro;
+
+  const docs = DOCS.filter(d => d.cluster === clusterKey);
+  const list = document.getElementById('docList');
+  list.innerHTML = '';
+  for (const d of docs) {
+    const a = document.createElement('a');
+    a.href = 'doc.html?d=' + d.slug;
+    a.className = 'doc-item';
+    a.innerHTML =
+      '<div class="doc-title">' + d.title + '</div>' +
+      '<div class="doc-desc">' + d.desc + '</div>' +
+      '<div class="doc-meta">Verified May 2026</div>';
+    list.appendChild(a);
+  }
+}
+</script>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+</body>
+</html>

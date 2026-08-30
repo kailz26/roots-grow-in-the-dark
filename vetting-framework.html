@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vetting Framework - Australian Business Directory - Roots Grow in the Dark</title>
+<meta name="description" content="What we check before a business is listed. Operational standards for the Australian Business Directory.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .vf-wrap { max-width: 880px; margin: 0 auto; padding: 28px 22px 80px; }
+  .vf-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .vf-back:hover { color: var(--ink); }
+  .vf-top { text-align: center; margin-bottom: 28px; }
+  .vf-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .vf-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .vf-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 640px; margin: 0 auto; font-style: italic; }
+
+  .vf-section {
+    margin: 28px 0;
+    padding: 22px 24px;
+    background: rgba(15,13,11,0.4);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+  }
+  .vf-section h2 { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 3px; color: var(--gold); margin: 0 0 14px; font-weight: 500; }
+  .vf-section h3 { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: var(--ink); margin: 18px 0 6px; font-weight: 500; }
+  .vf-section p, .vf-section li { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 8px; }
+  .vf-section strong { color: var(--ink); }
+  .vf-section ul { margin: 8px 0 12px; padding-left: 22px; }
+  .vf-section li { padding: 2px 0; }
+
+  .vf-check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: rgba(0,0,0,0.2);
+    border-left: 3px solid var(--gold);
+    margin-bottom: 10px;
+    border-radius: 2px;
+  }
+  .vf-check .num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    flex-shrink: 0;
+    min-width: 38px;
+  }
+  .vf-check .body { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.55; }
+  .vf-check .body strong { color: var(--ink); display: block; margin-bottom: 4px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; }
+  .vf-check .body a { color: var(--gold); }
+
+  .vf-cadence {
+    margin: 14px 0;
+    padding: 14px 18px;
+    background: rgba(92, 26, 26, 0.12);
+    border-left: 3px solid var(--oxblood-bright);
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .vf-cadence strong { color: var(--oxblood-bright); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; display: block; margin-bottom: 4px; }
+
+  .vf-links {
+    margin-top: 36px;
+    padding: 18px 22px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--ink-mute);
+    line-height: 1.7;
+  }
+  .vf-links a { color: var(--gold); margin: 0 8px; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="vf-wrap">
+
+  <a href="trade.html" class="vf-back">&larr; COMMUNITY TRADE</a>
+
+  <div class="vf-top">
+    <div class="vf-eyebrow">OPERATIONAL STANDARD</div>
+    <h1 class="vf-h1">Australian Business Directory &mdash; Vetting Framework</h1>
+    <p class="vf-intro">
+      How we verify a business before it goes in the directory. The why is in our <a href="doc.html?d=editorial-position">Editorial Position</a>. This is the operational checklist.
+    </p>
+  </div>
+
+    <nav style="display:flex; flex-wrap:wrap; gap:10px; margin: 8px 0 26px; padding:14px 16px; background:rgba(15,13,11,0.5); border:1px solid var(--gold-soft); border-radius:3px; align-items:center;">
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:2.5px; color:var(--gold); margin-right:6px;">ALSO IN COMMUNITY:</span>
+    <a href="trade.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY TRADE</a>
+    <a href="directory.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">BUSINESS DIRECTORY</a>
+    <a href="producers.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">LOCAL PRODUCERS & FARMERS</a>
+    <a href="events.html" style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--ink-soft); text-decoration:none; border:1px solid var(--rule-mid); padding:6px 12px; border-radius:2px;">COMMUNITY EVENTS</a>
+    <span style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--gold); border:1px solid var(--gold); padding:6px 12px; border-radius:2px; background:rgba(201,169,97,0.10); cursor:default;">VETTING</span>
+    </nav>
+
+
+  <div class="vf-section">
+    <h2>WHAT GETS CHECKED BEFORE LISTING</h2>
+    <p>Every applicant is checked against the seven points below. A miss on any one is a hard stop until it's resolved.</p>
+
+    <div class="vf-check">
+      <div class="num">01</div>
+      <div class="body">
+        <strong>ABN verified active</strong>
+        ABN exists, is active, business name matches the applicant. Checked at <a href="https://abr.business.gov.au/" target="_blank">abr.business.gov.au</a>. GST registration noted (relevant for tax-listing accuracy).
+      </div>
+    </div>
+
+    <div class="vf-check">
+      <div class="num">02</div>
+      <div class="body">
+        <strong>ASIC company status verified</strong>
+        If the business is a Pty Ltd, the company is registered, not deregistered or under external administration. Director names checked against ASIC banned-and-disqualified register.
+      </div>
+    </div>
+
+    <div class="vf-check">
+      <div class="num">03</div>
+      <div class="body">
+        <strong>Licence held (regulated work only)</strong>
+        Electrical, plumbing, building, gas, conveyancing, legal, financial-advice, medical/AHPRA-regulated businesses must supply current licence number(s). Verified with the relevant state body.
+      </div>
+    </div>
+
+    <div class="vf-check">
+      <div class="num">04</div>
+      <div class="body">
+        <strong>Australian ownership confirmed</strong>
+        Directors and beneficial owners (>25%) are Australian residents and Australian citizens or permanent residents. Foreign-controlled entities are not listed in the &ldquo;Australian-owned&rdquo; directory but may be cross-referenced if relevant.
+      </div>
+    </div>
+
+    <div class="vf-check">
+      <div class="num">05</div>
+      <div class="body">
+        <strong>No active regulator finding</strong>
+        Cross-checked against our <a href="exclusion-list.html">Exclusion List</a>, the ACCC enforcement register, ASIC enforcement actions, AUSTRAC penalty register, and the DFAT sanctions list.
+      </div>
+    </div>
+
+    <div class="vf-check">
+      <div class="num">06</div>
+      <div class="body">
+        <strong>No editorial-position exclusion</strong>
+        Cross-checked against the named editorial-position categories in our <a href="doc.html?d=editorial-position">Editorial Position</a> doc (Palantir-aligned surveillance, predatory finance, greenwashing, etc.). Edge cases referred to host review.
+      </div>
+    </div>
+
+    <div class="vf-check">
+      <div class="num">07</div>
+      <div class="body">
+        <strong>Insurance disclosed</strong>
+        For trades and services: public liability or professional indemnity disclosed. Members can see at a glance whether a business carries insurance for the work it offers.
+      </div>
+    </div>
+  </div>
+
+  <div class="vf-section">
+    <h2>WHAT THE BUSINESS SUPPLIES</h2>
+    <ul>
+      <li>ABN, ACN if applicable, registered business name</li>
+      <li>Trading name(s) used in marketing</li>
+      <li>Trading address (state-level minimum; suburb optional)</li>
+      <li>Director/owner name(s)</li>
+      <li>Confirmation that directors are Australian citizens or PRs</li>
+      <li>Licence number(s) for any regulated work</li>
+      <li>Public liability / professional indemnity policy number and insurer</li>
+      <li>Statement of operations &mdash; what they offer, in plain English</li>
+      <li>Declaration: no current proceedings by ACCC, ASIC, AUSTRAC, APRA, or OAIC</li>
+    </ul>
+  </div>
+
+  <div class="vf-section">
+    <h2>RE-VERIFICATION CADENCE</h2>
+    <div class="vf-cadence">
+      <strong>Annual</strong>
+      ABN, ASIC, licence, and insurance status re-checked once a year. Listings whose status no longer verifies are paused until the business updates them.
+    </div>
+    <div class="vf-cadence">
+      <strong>Quarterly</strong>
+      Exclusion List reviewed against current ACCC, ASIC, AUSTRAC, APRA, OAIC, and Royal Commission outputs. New findings added; rectified entries reviewed.
+    </div>
+    <div class="vf-cadence">
+      <strong>Ad-hoc, within 14 days</strong>
+      Any member-reported concern triggers a review against the standards above. Listings stay live during review unless the concern is serious (regulatory action announced, safety risk, court finding).
+    </div>
+  </div>
+
+  <div class="vf-section">
+    <h2>WHEN A LISTING COMES DOWN</h2>
+    <p>A listing is removed if any of the following occurs:</p>
+    <ul>
+      <li>The business is named in a new ACCC, ASIC, AUSTRAC, APRA, OAIC, or Royal Commission adverse finding</li>
+      <li>The business's licence is cancelled, suspended, or not renewed</li>
+      <li>The business deregisters or enters external administration</li>
+      <li>The business's ABN cancels</li>
+      <li>Three or more verified member complaints raise the same concern</li>
+      <li>The business asks to be removed</li>
+    </ul>
+    <p>Removed listings stay in our internal history record (not public) for audit purposes.</p>
+  </div>
+
+  <div class="vf-section">
+    <h2>HOW MEMBERS RAISE A CONCERN</h2>
+    <p>Any member can submit a concern about a listed business via the <strong>Report</strong> link on the business's directory entry, or by email to <a href="mailto:hello@rootsgrowinthedark.org">hello@rootsgrowinthedark.org</a>. Reports include:</p>
+    <ul>
+      <li>What happened (dates, amounts, what was promised)</li>
+      <li>What evidence you have (invoices, messages, photos, regulator complaint numbers)</li>
+      <li>Whether you've raised it with the relevant regulator or ombudsman</li>
+    </ul>
+    <p>We do not adjudicate disputes. We weigh evidence against the standards on this page and act on the listing. Disputes between you and the business itself go through the proper channels: <a href="doc.html?d=accc-consumer">ACCC</a>, <a href="doc.html?d=afca">AFCA</a>, state Fair Trading, NCAT/VCAT/QCAT, or the relevant industry ombudsman.</p>
+  </div>
+
+  <div class="vf-section">
+    <h2>WHAT THIS FRAMEWORK IS NOT</h2>
+    <p>It is not a guarantee. Inclusion in our directory means the business passed our checks at the time of listing &mdash; it does not mean we vouch for the quality, suitability, or outcome of any particular job they do for you. Get a quote, see references, read reviews, and trust your own judgement.</p>
+    <p>It is not a regulator. We don't enforce penalties or order remediation. We refer you to the regulator that can.</p>
+    <p>It is not pay-to-play. Businesses can be listed without paying. We do not accept paid placement. See our <a href="doc.html?d=editorial-position">Editorial Position</a> for the full conflict-of-interest disclosure.</p>
+  </div>
+
+  <div class="vf-links">
+    <a href="doc.html?d=editorial-position">Editorial Position &rarr;</a>
+    <a href="exclusion-list.html">Exclusion List &rarr;</a>
+    <a href="trade.html">Community Trade &rarr;</a>
+    <a href="terms-trade.html">Trade Terms &rarr;</a>
+  </div>
+
+</div>
+
+</body>
+</html>

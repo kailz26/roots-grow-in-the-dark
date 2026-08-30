@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick action - Roots Grow in the Dark</title>
+<meta name="description" content="What to do, who to call, and which form to fill in. Plain language. For when you need help right now.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-bg">
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<!-- Fixed full-viewport hero background. CSS in styles.css. Deliberately the
+     quietest artwork on the site: this page is for people mid-crisis. -->
+<div class="page-bg-layer" aria-hidden="true">
+  <img src="images/community/hero-network.webp" alt="">
+</div>
+<div class="page-bg-overlay" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+    <nav class="nav">
+      <a href="community.html" class="nav-item"><img src="images/community/community-trade-tile.webp" class="nav-img" alt="" loading="lazy">Community Trade</a>
+      <a href="directory.html" class="nav-item"><img src="images/community/business-directory-tile.webp" class="nav-img" alt="" loading="lazy">Business Directory</a>
+      <a href="library.html" class="nav-item"><img src="images/community/library-tile.webp" class="nav-img" alt="" loading="lazy">Library</a>
+      <a href="system-maps.html" class="nav-item"><img src="images/community/system-maps-tile.webp" class="nav-img" alt="" loading="lazy">System Maps</a>
+      <a href="merch.html" class="nav-item"><img src="images/community/merch-tile.webp" class="nav-img" alt="" loading="lazy">Merch</a>
+      <a href="about.html" class="nav-item"><img src="images/community/about-tile.webp" class="nav-img" alt="" loading="lazy">About</a>
+      <a href="join.html" class="nav-item"><img src="images/community/ways-to-contribute-tile.webp" class="nav-img" alt="" loading="lazy">Ways to Contribute</a>
+      <a href="mailto:hello@rootsgrowinthedark.org" class="nav-item"><img src="images/community/get-in-touch-tile.webp" class="nav-img" alt="" loading="lazy">Get in Touch</a>
+    </nav>
+    <div class="sidebar-quote"><p>What you can do, in the next 30 minutes.</p></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+    </div>
+
+    <div class="action-page" id="actionPage">
+      <!-- Rendered by JS below -->
+    </div>
+
+    <footer>
+      <div class="footer-meta">
+        <span>This is not legal advice. The official sources linked are the authoritative ones.</span>
+        <a href="library.html">Browse all documents</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg></a>
+        <a href="support.html" aria-label="Grow the Roots"><svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg></a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+  </main>
+
+</div>
+
+<script>
+// ============================================================
+// ACTION PAGE - situation-based quick-action content
+// Each situation has: title, intro, urgent (bool), phones, forms, steps, deeper, safety
+// ============================================================
+
+const SITUATIONS = {
+
+  'immediate-danger': {
+    urgent: true,
+    eyebrow: "If you are in danger right now",
+    title: "Call 000. Get to a safe place.",
+    intro: "If you are in immediate danger, call 000 first. The other lines below are free, confidential, and can help with safety planning, leaving safely, and what comes next.",
+    phones: [
+      { label: "Police, ambulance, fire (24 hours)", number: "000", tel: "000" },
+      { label: "1800RESPECT - family and domestic violence (24 hours, free)", number: "1800 737 732", tel: "1800737732" },
+      { label: "Kids Helpline - children and young people up to 25", number: "1800 55 1800", tel: "1800551800" },
+      { label: "13YARN - First Nations 24 hour crisis line", number: "13 92 76", tel: "139276" },
+      { label: "MensLine - support for men", number: "1300 78 99 78", tel: "1300789978" },
+      { label: "Lifeline - mental health crisis support", number: "13 11 14", tel: "131114" }
+    ],
+    forms: [
+      { label: "Find a women's refuge or safe house near you (WESNET)", url: "https://wesnet.org.au/help/", official: true },
+      { label: "Family Violence Information Sharing Scheme - what police can share", url: "https://www.respectvictoria.vic.gov.au/", official: true },
+      { label: "1800RESPECT online chat", url: "https://www.1800respect.org.au/", official: true }
+    ],
+    steps: [
+      "If you can, get to a safe place - a neighbour, a friend, a 24-hour service, a refuge.",
+      "Call 000 if you are in immediate physical danger. They can stay on the line.",
+      "If you cannot speak safely, the SOS feature on your phone can call 000 silently. iPhone: hold side button + volume. Android: press power 5 times.",
+      "If you can, take ID documents, medication, your phone charger, and any documents about children. If not, the agencies above can help you replace them later.",
+      "1800RESPECT can do safety planning with you over the phone in any language."
+    ],
+    deeper: [
+      { label: "Manipulation and Gaslighting (recognising the patterns)", url: "doc.html?d=manipulation-and-gaslighting" },
+      { label: "The Citizen's Companion - DV and tech-facilitated abuse section", url: "doc.html?d=citizens-companion" },
+      { label: "Cyber Security - if your devices have been monitored", url: "doc.html?d=cyber-security" }
+    ],
+    safety: "If your devices may have been monitored (location tracking, password access, parental controls), 1800RESPECT can help you with safe-device guidance before you make any of these calls from your usual phone."
+  },
+
+  'mental-health-crisis': {
+    urgent: true,
+    eyebrow: "Mental health crisis",
+    title: "You are not alone. These lines are free and answered 24 hours.",
+    intro: "If you are in crisis, please use one of these lines now. They are free, confidential, and you do not need to be sure what to say.",
+    phones: [
+      { label: "Lifeline - 24 hour crisis support", number: "13 11 14", tel: "131114" },
+      { label: "13YARN - First Nations 24 hour crisis line", number: "13 92 76", tel: "139276" },
+      { label: "Suicide Call Back Service (24 hours)", number: "1300 659 467", tel: "1300659467" },
+      { label: "Beyond Blue (24 hours)", number: "1300 22 4636", tel: "1300224636" },
+      { label: "Kids Helpline (up to age 25)", number: "1800 55 1800", tel: "1800551800" },
+      { label: "MensLine Australia", number: "1300 78 99 78", tel: "1300789978" },
+      { label: "QLife (LGBTIQ+ peer support, 3pm-midnight)", number: "1800 184 527", tel: "1800184527" },
+      { label: "If life is in immediate danger - call 000", number: "000", tel: "000" }
+    ],
+    forms: [
+      { label: "Lifeline online chat (7pm-midnight AEST nightly)", url: "https://www.lifeline.org.au/crisis-chat/", official: true },
+      { label: "Beyond Blue online chat (24 hours)", url: "https://www.beyondblue.org.au/get-support/talk-to-a-counsellor/chat", official: true },
+      { label: "Find a Mental Health Treatment Plan (10-20 subsidised sessions a year via GP)", url: "https://www.health.gov.au/our-work/better-access-initiative", official: true }
+    ],
+    steps: [
+      "Pick up the phone. They will answer, you do not need words ready.",
+      "If you cannot speak, online chat is available on Lifeline and Beyond Blue.",
+      "If you are with someone in crisis, stay with them and call the line with them.",
+      "Once the immediate moment has passed, book an urgent GP appointment for a Mental Health Treatment Plan - up to 20 subsidised psychologist or social worker sessions per year.",
+      "If hospital or after-hours care is needed, your state Mental Health line can advise: NSW 1800 011 511, VIC 1300 651 251, QLD 1300 64 22 55, SA 13 14 65, WA 1800 676 822, TAS 1800 332 388, NT 1800 682 288, ACT 1800 629 354."
+    ],
+    deeper: [
+      { label: "Mental Health doc - therapies, peer support, the system", url: "doc.html?d=mental-health" },
+      { label: "Manipulation and Gaslighting (if you are doubting yourself)", url: "doc.html?d=manipulation-and-gaslighting" },
+      { label: "Foundations - the basics that protect you over time", url: "doc.html?d=foundations" }
+    ],
+    safety: "If you are looking after someone else in crisis: stay with them, remove access to means of harm where possible, and call one of the lines together. You do not have to know what to do next - they will help you both."
+  },
+
+  'scammed': {
+    urgent: false,
+    eyebrow: "I think I've been scammed",
+    title: "Move fast. Report it, freeze the money, get help.",
+    intro: "Scams move quickly so your response has to. The first hour matters most. Free, official help is available - you do not need to handle this alone.",
+    phones: [
+      { label: "IDCARE - free identity and cyber support (national)", number: "1800 595 160", tel: "1800595160" },
+      { label: "Your bank's lost-or-stolen card line (on the back of your card)", number: "Check card", tel: "" },
+      { label: "Australian Cyber Security Hotline (24 hours)", number: "1300 292 371", tel: "1300292371" },
+      { label: "National Debt Helpline - free financial counselling", number: "1800 007 007", tel: "1800007007" }
+    ],
+    forms: [
+      { label: "Report a scam to Scamwatch (ACCC)", url: "https://www.scamwatch.gov.au/report-a-scam", official: true },
+      { label: "ReportCyber - police-coordinated cybercrime reporting", url: "https://www.cyber.gov.au/report-and-recover/report", official: true },
+      { label: "Tell your bank in writing about an unauthorised transaction (mandatory chargeback protections under ePayments Code)", url: "https://asic.gov.au/regulatory-resources/financial-services/epayments-code/", official: true },
+      { label: "Lodge an AFCA complaint if your bank or super fund will not refund you", url: "https://www.afca.org.au/make-a-complaint", official: true }
+    ],
+    steps: [
+      "Stop. Do not click any more links, do not give any more details, do not transfer any more money - even if they say they are 'helping you recover' what you lost (this is a second scam).",
+      "Call your bank's lost-card line immediately. Freeze cards, change online banking passwords, watch for further transactions.",
+      "Report to Scamwatch and ReportCyber (links above) - this creates the official record. Save the reference number.",
+      "If your ID was given (driver's licence, Medicare, passport), call IDCARE 1800 595 160 for free help putting fraud markers in place.",
+      "If your bank will not refund an unauthorised payment, lodge an IDR complaint with the bank in writing - then AFCA if they do not respond within 30 days (45 for super, 21 for credit hardship).",
+      "If you are out of pocket and in hardship, the National Debt Helpline 1800 007 007 has free financial counsellors."
+    ],
+    deeper: [
+      { label: "First Guardian and Shield - the $1bn super fraud, what it looks like", url: "doc.html?d=first-guardian-shield" },
+      { label: "Dispute Processes - AFCA, ASIC, CSLR pathway in detail", url: "doc.html?d=dispute-processes" },
+      { label: "Cyber Security - protecting your accounts going forward", url: "doc.html?d=cyber-security" },
+      { label: "Information Hygiene - sharing details online safely", url: "doc.html?d=information-hygiene" }
+    ],
+    safety: "Scam recovery scams are common - if anyone calls offering to help you 'recover' what you lost for a fee, it is a second scam. Official agencies do not charge for help. IDCARE, AFCA, Scamwatch, the National Debt Helpline are all free."
+  },
+
+  'lost-super': {
+    urgent: false,
+    eyebrow: "I lost super money or got a letter from my fund",
+    title: "First Guardian, Shield, or another super matter. Here is the pathway.",
+    intro: "Around 12,000 Australians lost money in the First Guardian and Shield collapses. ASIC has 12 cases against 21 defendants and over $421 million has been preserved. AFCA has received over 2,100 complaints. You can lodge yours free.",
+    phones: [
+      { label: "AFCA - free complaints line for super and finance", number: "1800 931 678", tel: "1800931678" },
+      { label: "National Debt Helpline - free financial counselling", number: "1800 007 007", tel: "1800007007" },
+      { label: "ASIC Moneysmart phone line", number: "1300 300 630", tel: "1300300630" },
+      { label: "Australian Taxation Office - super hotline", number: "13 10 20", tel: "131020" }
+    ],
+    forms: [
+      { label: "Check the ASIC Financial Adviser Register (is your adviser banned?)", url: "https://moneysmart.gov.au/financial-advice/financial-advisers-register", official: true },
+      { label: "Lodge an AFCA complaint (free, binding on the firm)", url: "https://www.afca.org.au/make-a-complaint", official: true },
+      { label: "Find your lost super via the ATO (Super for individuals and families)", url: "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families", official: true },
+      { label: "Report misconduct to ASIC (creates the official record)", url: "https://asic.gov.au/about-asic/contact-us/how-to-complain/", official: true },
+      { label: "Check the Compensation Scheme of Last Resort scope", url: "https://cslr.org.au/", official: true }
+    ],
+    steps: [
+      "Stop. Do not transfer any more money or sign anything else, even if a 'recovery agent' contacts you.",
+      "Check the adviser who recommended the fund - search the ASIC Financial Adviser Register. Note their licensee and any bans.",
+      "Get your super statement, the statement of advice (if any), and every email between you and the adviser. Save copies.",
+      "Lodge an internal dispute resolution (IDR) complaint with the recommending licensee in writing. Use the word 'complaint'. They have 45 days to respond on super.",
+      "If unresolved, lodge with AFCA online. Free, independent, decisions binding on the firm.",
+      "If the firm is insolvent, the Compensation Scheme of Last Resort may pay up to $150,000 per eligible determination.",
+      "Report the misconduct to ASIC - this does not get your money back but builds the regulator's case."
+    ],
+    deeper: [
+      { label: "First Guardian and Shield - the full case and pattern", url: "doc.html?d=first-guardian-shield" },
+      { label: "Dispute Processes - the AFCA pathway in detail", url: "doc.html?d=dispute-processes" },
+      { label: "Australian Banking History - context for the broader financial sector", url: "doc.html?d=banking" },
+      { label: "Manipulation and Gaslighting - lead generator pressure patterns", url: "doc.html?d=manipulation-and-gaslighting" }
+    ],
+    safety: "If anyone contacts you offering to 'recover' your lost super for a fee, it is almost certainly a second scam. AFCA, ASIC and the National Debt Helpline are all free."
+  },
+
+  'centrelink-decision': {
+    urgent: false,
+    eyebrow: "I disagree with a Centrelink decision",
+    title: "Free internal review, then free tribunal. You have 13 weeks.",
+    intro: "Centrelink decisions can be reviewed for free at two levels: internally by an Authorised Review Officer (ARO), then externally by the Administrative Review Tribunal (ART). Many decisions are overturned at review. Welfare Rights Centres can help you free.",
+    phones: [
+      { label: "Welfare Rights Centre NSW", number: "(02) 9211 5300", tel: "0292115300" },
+      { label: "Social Security Rights Victoria", number: "(03) 9481 0355", tel: "0394810355" },
+      { label: "Welfare Rights Centre QLD (Caxton)", number: "(07) 3214 6333", tel: "0732146333" },
+      { label: "Welfare Rights and Advocacy Service WA", number: "(08) 9328 1751", tel: "0893281751" },
+      { label: "Welfare Rights Centre SA", number: "(08) 8223 1338", tel: "0882231338" },
+      { label: "Centrelink (general)", number: "13 10 21", tel: "131021" },
+      { label: "ART - Administrative Review Tribunal", number: "1800 228 333", tel: "1800228333" }
+    ],
+    forms: [
+      { label: "Request an ARO review (within 13 weeks of the decision)", url: "https://www.servicesaustralia.gov.au/reviews-and-appeals", official: true },
+      { label: "ART application - Administrative Review Tribunal", url: "https://www.art.gov.au/", official: true },
+      { label: "Welfare Rights Centres directory", url: "https://welfarerightscentre.org.au/", official: true },
+      { label: "Robodebt Royal Commission final report (background on past errors)", url: "https://robodebt.royalcommission.gov.au/", official: true }
+    ],
+    steps: [
+      "Write down what the decision was, when you got it, and why you disagree. One page is enough.",
+      "Within 13 weeks of the decision, request an ARO review. You can do this by phone, in person, or in writing. Best in writing.",
+      "Ask in writing for the file, your statement, and the reasons. Centrelink must give you these.",
+      "Get free help from a Welfare Rights Centre. They specialise in this. They are funded by Legal Aid.",
+      "If the ARO does not change the decision, you have 52 weeks to apply to the ART (free, no lawyer needed).",
+      "If the ART is in your favour, your payment is backdated to the original decision date."
+    ],
+    deeper: [
+      { label: "Centrelink doc - full pathway, payments, mistakes, mutual obligations", url: "doc.html?d=centrelink" },
+      { label: "System Navigation - Medicare, PBS, the broader benefits picture", url: "doc.html?d=system-navigation" },
+      { label: "The Citizen's Companion - FOI and the rights framework", url: "doc.html?d=citizens-companion" },
+      { label: "Dispute Processes - the broader complaint pathway", url: "doc.html?d=dispute-processes" }
+    ],
+    safety: "Internal review and tribunal review are both FREE. If anyone asks you to pay to 'fix' a Centrelink decision, walk away. Welfare Rights Centres are free."
+  },
+
+  'loved-one-died': {
+    urgent: false,
+    eyebrow: "Someone I love has died",
+    title: "Take your time. Here is what needs to happen and in roughly what order.",
+    intro: "Grief is not on a schedule and most things can wait a few days. The list below is in rough order of urgency, not importance. Free support and free legal help are available.",
+    phones: [
+      { label: "GriefLine (free, 12pm-3am AEST)", number: "1300 845 745", tel: "1300845745" },
+      { label: "Lifeline (24 hours)", number: "13 11 14", tel: "131114" },
+      { label: "Australian Centre for Grief and Bereavement", number: "1800 642 066", tel: "1800642066" },
+      { label: "Services Australia - bereavement payments", number: "132 300", tel: "132300" },
+      { label: "ATO - deceased estate help", number: "13 28 61", tel: "132861" }
+    ],
+    forms: [
+      { label: "Register a death (state-by-state Births Deaths and Marriages)", url: "https://www.australia.gov.au/information-and-services/family-and-community/death", official: true },
+      { label: "Apply for probate or letters of administration (your state Supreme Court)", url: "https://www.lawcouncil.au/policy-agenda/wills-and-estate-planning", official: true },
+      { label: "Notify Services Australia of a death (search 'when someone dies' on their site)", url: "https://www.servicesaustralia.gov.au/", official: true },
+      { label: "Notify the ATO of a death", url: "https://www.ato.gov.au/individuals-and-families/deceased-estates", official: true },
+      { label: "Find a will (state registers via your state Supreme Court)", url: "https://www.lawcouncil.au/", official: true }
+    ],
+    steps: [
+      "If at home or unexpected, call a doctor or 000. The doctor or coroner will issue the medical certificate of cause of death.",
+      "Contact a funeral director within a few days - they handle most state paperwork including registering the death.",
+      "Find the will if you know where it is. If not, your state's Supreme Court will registry can be searched.",
+      "Apply for the Death Certificate (you'll need it for almost everything else). Get multiple originals - banks and super funds will ask.",
+      "Notify Centrelink, Medicare, the ATO, and any super funds. Each has a 'when someone dies' webform.",
+      "If the estate is large enough, you (or whoever is named executor) may need probate. State Supreme Court website has the application.",
+      "Super death benefits do NOT automatically go through the will - they go via beneficiary nomination. Check what was nominated.",
+      "Take your time on everything else. Most things can wait weeks or months."
+    ],
+    deeper: [
+      { label: "Before You Die - the full guide to digital legacy, wills, super, executor duties", url: "doc.html?d=before-you-die" },
+      { label: "Centrelink - bereavement payments", url: "doc.html?d=centrelink" },
+      { label: "Cash and Payment Privacy - what banks do on death notification", url: "doc.html?d=cash-and-payment-privacy" },
+      { label: "Mental Health - grief support pathways", url: "doc.html?d=mental-health" }
+    ],
+    safety: "You do not have to do everything in the first week. Grief is not deadline-based. The list above looks long but most can wait. The first essentials are: certify the death, register it (via funeral director), and find the will."
+  },
+
+  'landlord-repair': {
+    urgent: false,
+    eyebrow: "My landlord won't fix something",
+    title: "Repairs are not optional. Here is the pathway by state.",
+    intro: "Every state has a residential tenancies tribunal. Tenants' unions are free and far more useful than any general document. Repairs can be urgent (must be fixed immediately) or non-urgent (reasonable time, typically up to 14 days).",
+    phones: [
+      { label: "Tenants' Union NSW", number: "(02) 8117 3700", tel: "0281173700" },
+      { label: "Tenants Victoria", number: "(03) 9416 2577", tel: "0394162577" },
+      { label: "Tenants Queensland", number: "1300 744 263", tel: "1300744263" },
+      { label: "Tenancy WA", number: "(08) 9221 0088", tel: "0892210088" },
+      { label: "Tenants' Information and Advocacy Service SA", number: "(08) 8223 1234", tel: "0882231234" },
+      { label: "Tenants' Union Tasmania", number: "(03) 6223 2641", tel: "0362232641" },
+      { label: "Tenants' Union ACT", number: "(02) 6247 2011", tel: "0262472011" }
+    ],
+    forms: [
+      { label: "NSW Civil and Administrative Tribunal (NCAT) - tenancy applications", url: "https://www.ncat.nsw.gov.au/", official: true },
+      { label: "Victorian Civil and Administrative Tribunal (VCAT) - residential tenancies", url: "https://www.vcat.vic.gov.au/case-types/residential-tenancies", official: true },
+      { label: "Queensland Civil and Administrative Tribunal (QCAT) - tenancy", url: "https://www.qcat.qld.gov.au/matter-types/residential-tenancy-disputes", official: true },
+      { label: "Find your state's tenants' union (national directory)", url: "https://www.tenants.org.au/", official: true }
+    ],
+    steps: [
+      "Tell your landlord or agent in writing. Email is best - it creates a record. State whether it is urgent or non-urgent.",
+      "Urgent repairs (burst pipe, no hot water, gas leak, broken toilet) - landlord must respond immediately. Most states allow you to arrange the repair yourself if they do not, up to a defined dollar cap, and the landlord must reimburse.",
+      "Non-urgent repairs - landlord has a reasonable time, typically up to 14 days.",
+      "If they will not act, call your state Tenants' Union. They will tell you the exact process and template for your state.",
+      "Lodge with the state tribunal if the landlord still does not act. Free or low-cost. No lawyer needed.",
+      "If you are facing retaliation (a notice to leave after you complained), most states have specific protections against retaliatory eviction. The Tenants' Union can help."
+    ],
+    deeper: [
+      { label: "Housing and Rental - the full state-by-state tenancy framework", url: "doc.html?d=housing-and-rental" },
+      { label: "Consumer Rights - the Australian Consumer Law overlay", url: "doc.html?d=consumer-rights" },
+      { label: "The Citizen's Companion - the complaints framework", url: "doc.html?d=citizens-companion" },
+      { label: "Cyber Security - if your landlord has surveillance", url: "doc.html?d=cyber-security" }
+    ],
+    safety: "Retaliatory eviction (notice to leave after you complained) is unlawful in most states. The tribunal pathway is free. Tenants' unions are free. Do not move out under pressure without getting advice."
+  },
+
+  'privacy-complaint': {
+    urgent: false,
+    eyebrow: "I want to make a privacy complaint",
+    title: "The OAIC pathway is free. The 30 day rule matters.",
+    intro: "Under the Privacy Act 1988, you can complain about how an organisation handles your personal information. You must complain to the organisation first - they have 30 days. If not resolved, the OAIC investigates.",
+    phones: [
+      { label: "Office of the Australian Information Commissioner (OAIC)", number: "1300 363 992", tel: "1300363992" },
+      { label: "Information and Privacy Commission NSW (state agencies)", number: "1800 472 679", tel: "1800472679" },
+      { label: "Office of the Victorian Information Commissioner", number: "1300 006 842", tel: "1300006842" }
+    ],
+    forms: [
+      { label: "Lodge a privacy complaint with the OAIC", url: "https://www.oaic.gov.au/privacy/privacy-complaints", official: true },
+      { label: "Lodge a privacy complaint with the OAIC (online form)", url: "https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us", official: true },
+      { label: "APP 12 access request template (Citizen's Companion)", url: "doc.html?d=citizens-companion", official: true },
+      { label: "Check Notifiable Data Breach reports", url: "https://www.oaic.gov.au/privacy/notifiable-data-breaches", official: true }
+    ],
+    steps: [
+      "Complain to the organisation in writing first. Email is fine. Use the word 'complaint'.",
+      "Set out: what happened, when, what you want as outcome (correction, deletion, apology, compensation, no contact).",
+      "Wait 30 days. If no response or unsatisfactory response, you can lodge with the OAIC.",
+      "Lodge with the OAIC online or by PDF form. Free. They will try conciliation first.",
+      "If conciliation fails, the OAIC can make a binding determination. This can include compensation.",
+      "If your matter is a state-government one, lodge with your state's information privacy office instead (NSW IPC, OVIC etc)."
+    ],
+    deeper: [
+      { label: "The Citizen's Companion - ready-to-use templates and the full framework", url: "doc.html?d=citizens-companion" },
+      { label: "Legal Framework - the Privacy Act and APPs in detail", url: "doc.html?d=legal-framework" },
+      { label: "Cyber Security - the Notifiable Data Breach scheme", url: "doc.html?d=cyber-security" },
+      { label: "Dispute Processes - the full complaint pathway across regulators", url: "doc.html?d=dispute-processes" }
+    ],
+    safety: "OAIC complaints are free. There is no cost. There is no need for a lawyer. If your privacy complaint is against a small business that does not handle health information, the small-business exemption may apply - the Legal Framework doc has the detail."
+  },
+
+  'data-breach': {
+    urgent: false,
+    eyebrow: "My data was leaked or my account was hacked",
+    title: "Move fast. Free help is available. Do not panic.",
+    intro: "If your data was in a breach (Optus, Medibank, Latitude, MyGov, others), or an account was accessed without your permission, the first 24 hours matter most. IDCARE is the national free identity-and-cyber support service.",
+    phones: [
+      { label: "IDCARE - free identity and cyber support", number: "1800 595 160", tel: "1800595160" },
+      { label: "Australian Cyber Security Hotline (24 hours)", number: "1300 292 371", tel: "1300292371" },
+      { label: "ATO scam reporting", number: "1800 008 540", tel: "1800008540" },
+      { label: "Your bank's lost-or-stolen card line (back of card)", number: "Check card", tel: "" }
+    ],
+    forms: [
+      { label: "Report cybercrime to ReportCyber", url: "https://www.cyber.gov.au/report-and-recover/report", official: true },
+      { label: "Notifiable Data Breach reports (OAIC - check if your breach is registered)", url: "https://www.oaic.gov.au/privacy/notifiable-data-breaches", official: true },
+      { label: "Free credit ban from Equifax (90 days, renewable)", url: "https://www.equifax.com.au/personal/products/credit-ban", official: true },
+      { label: "Free credit ban from illion (search 'credit ban' on their site)", url: "https://www.illion.com.au/", official: true },
+      { label: "Free credit ban from Experian", url: "https://www.experian.com.au/", official: true },
+      { label: "Replace driver licence (state RTA, free if breach-related)", url: "https://www.australia.gov.au/", official: true }
+    ],
+    steps: [
+      "Change passwords on the breached account AND on any other account that used the same password. Use a password manager from now on.",
+      "Turn on two-factor authentication (2FA) on your email, your bank, your super, your MyGov, your Medicare.",
+      "Place a free credit ban with all three credit bureaus (Equifax, illion, Experian) so no new accounts can be opened in your name. Renewable.",
+      "Call IDCARE 1800 595 160 - they will tell you specifically what to replace and how, for free.",
+      "If your driver licence number was in the breach, your state will replace it free.",
+      "Watch your accounts and credit file for unusual activity over the next 12 months.",
+      "If a real loss happens, lodge an IDR complaint with the company, then AFCA. The ePayments Code may protect you for unauthorised transactions."
+    ],
+    deeper: [
+      { label: "Cyber Security - the full breach-response framework", url: "doc.html?d=cyber-security" },
+      { label: "The Citizen's Companion - what to do when you receive a data breach notification", url: "doc.html?d=citizens-companion" },
+      { label: "Identity Layer - what identity records exist", url: "doc.html?d=identity" },
+      { label: "Information Hygiene - reducing your exposure going forward", url: "doc.html?d=information-hygiene" }
+    ],
+    safety: "Watch for follow-up scams in the weeks after a breach. People claiming to be from the breached company, the OAIC, the ACSC, your bank, etc. Official agencies do not ask for your password, two-factor code, or to install remote-access software. If unsure, hang up and call back on a publicly listed number."
+  },
+
+  'financial-hardship': {
+    urgent: false,
+    eyebrow: "I am in financial hardship",
+    title: "Free help. Real protections. You do not have to handle this alone.",
+    intro: "Under federal law, every credit provider must offer hardship arrangements. Financial counsellors are FREE and independent. The National Debt Helpline answers fast.",
+    phones: [
+      { label: "National Debt Helpline (free, independent, confidential)", number: "1800 007 007", tel: "1800007007" },
+      { label: "Mob Strong Debt Help (First Nations)", number: "1800 808 488", tel: "1800808488" },
+      { label: "Older Persons Advocacy Network", number: "1800 700 600", tel: "1800700600" },
+      { label: "Lifeline financial counselling pathway", number: "13 11 14", tel: "131114" },
+      { label: "1800RESPECT (financial abuse is a form of DV)", number: "1800 737 732", tel: "1800737732" }
+    ],
+    forms: [
+      { label: "Find a financial counsellor near you", url: "https://www.ndh.org.au/talk-to-a-financial-counsellor/find-a-financial-counsellor/", official: true },
+      { label: "Apply for a No Interest Loan (Good Shepherd)", url: "https://goodshep.org.au/services/nils/", official: true },
+      { label: "AFCA hardship complaint (against your bank or lender)", url: "https://www.afca.org.au/make-a-complaint", official: true },
+      { label: "Centrelink Payment and Service Finder", url: "https://www.servicesaustralia.gov.au/payment-and-service-finder", official: true },
+      { label: "Find emergency relief near you (AskIzzy)", url: "https://askizzy.org.au/", official: true }
+    ],
+    steps: [
+      "Call the National Debt Helpline 1800 007 007. The wait is usually under 10 minutes. They are free. They will work through your situation with you.",
+      "Tell every credit provider in writing that you are in hardship. Use the word 'hardship'. They must respond within 21 days under the National Consumer Credit Protection Act.",
+      "Check Centrelink. Many people qualify for payments they have not claimed. Use the Payment and Service Finder.",
+      "If you cannot afford essentials, use AskIzzy to find food and material aid near you.",
+      "If your bank or lender refuses fair hardship arrangements, lodge an AFCA complaint. Free.",
+      "A No Interest Loan (NILS) of up to $2,000 is available for white goods, furniture, dental, car repairs - free, no fees, repaid only as you can."
+    ],
+    deeper: [
+      { label: "Dispute Processes - the AFCA hardship pathway in detail", url: "doc.html?d=dispute-processes" },
+      { label: "Centrelink - payments you may not have claimed", url: "doc.html?d=centrelink" },
+      { label: "RBA and Government Spending - the bigger picture on rates", url: "doc.html?d=rba-government-spending" },
+      { label: "Mutual Aid - community supports that exist alongside the formal system", url: "doc.html?d=mutual-aid" }
+    ],
+    safety: "The National Debt Helpline is FREE. Financial counsellors are FREE. They do not sell anything. They are completely independent. They are paid by Commonwealth grants, not by the banks or lenders. Anyone charging a fee for 'debt help' is a different (paid) service - check the financial counsellor directory first."
+  },
+
+  'request-records': {
+    urgent: false,
+    eyebrow: "I want my own records from a company or government",
+    title: "FOI, GIPA, RTI, or APP 12. All free. Ready-to-use templates.",
+    intro: "You have a statutory right to access your own information held by Australian government agencies (FOI in most jurisdictions) and private companies (APP 12 under the Privacy Act). Both processes are free. The Citizen's Companion has ready-to-use templates.",
+    phones: [
+      { label: "OAIC information line (general FOI and privacy)", number: "1300 363 992", tel: "1300363992" },
+      { label: "Information and Privacy Commission NSW (GIPA)", number: "1800 472 679", tel: "1800472679" },
+      { label: "Office of the Victorian Information Commissioner (FOI)", number: "1300 006 842", tel: "1300006842" },
+      { label: "Office of the Information Commissioner QLD (RTI)", number: "1300 869 813", tel: "1300869813" }
+    ],
+    forms: [
+      { label: "Federal FOI (Commonwealth agencies) - portal", url: "https://www.righttoknow.org.au/", official: true },
+      { label: "NSW GIPA application (Information and Privacy Commission)", url: "https://www.ipc.nsw.gov.au/", official: true },
+      { label: "Victorian FOI", url: "https://ovic.vic.gov.au/freedom-of-information/", official: true },
+      { label: "Queensland RTI", url: "https://www.rti.qld.gov.au/", official: true },
+      { label: "WA FOI", url: "https://www.oic.wa.gov.au/", official: true },
+      { label: "SA FOI (State Records of South Australia)", url: "https://archives.sa.gov.au/", official: true },
+      { label: "APP 12 access request template (Citizen's Companion)", url: "doc.html?d=citizens-companion", official: true }
+    ],
+    steps: [
+      "Decide what you want. A specific document is easier than 'everything'. The Citizen's Companion has templates.",
+      "Identify the right body. Federal? Use Right to Know. State agency? Use that state's portal. Private company? Use APP 12.",
+      "Use the template. Be specific. Date range. Document type. Topic.",
+      "Lodge. Federal FOI is free; small charges may apply for very large requests. APP 12 is free.",
+      "Wait. Federal FOI must respond in 30 days. APP 12 is 30 days. Most states are 20-25 working days.",
+      "If refused, you have a right to internal review and then external (OAIC, OVIC, etc) review. Free."
+    ],
+    deeper: [
+      { label: "The Citizen's Companion - ready-to-use templates for every pathway", url: "doc.html?d=citizens-companion" },
+      { label: "Legal Framework - the Privacy Act and APPs", url: "doc.html?d=legal-framework" },
+      { label: "AustLII Guide - looking up FOI/GIPA/RTI Acts directly", url: "doc.html?d=austlii-guide" },
+      { label: "Political Mechanics - using Parliamentary Questions on Notice for documents", url: "doc.html?d=political-mechanics" }
+    ],
+    safety: "Right to Know (righttoknow.org.au) is run by the Open Australia Foundation - free, community-run, very effective for federal requests. The OAIC pathway is also free. Be specific in what you ask for - 'everything about me since 2020' will be refused as too broad."
+  },
+
+  'bank-charge': {
+    urgent: false,
+    eyebrow: "My bank or super fund charged me unfairly",
+    title: "IDR first. Then AFCA. Free. Binding on the firm.",
+    intro: "Every financial firm must have an internal dispute resolution (IDR) process. They have 30 days (45 for super, 21 for credit hardship) to respond. If they fail or refuse, AFCA decides for free. Determinations are binding on the firm.",
+    phones: [
+      { label: "AFCA (free, independent)", number: "1800 931 678", tel: "1800931678" },
+      { label: "ASIC Moneysmart", number: "1300 300 630", tel: "1300300630" },
+      { label: "National Debt Helpline", number: "1800 007 007", tel: "1800007007" }
+    ],
+    forms: [
+      { label: "Lodge an AFCA complaint (free, online)", url: "https://www.afca.org.au/make-a-complaint", official: true },
+      { label: "Search the ASIC Financial Adviser Register", url: "https://moneysmart.gov.au/financial-advice/financial-advisers-register", official: true },
+      { label: "Check AFCA's published decisions database", url: "https://www.afca.org.au/what-to-expect/search-published-decisions", official: true },
+      { label: "Compensation Scheme of Last Resort (if firm insolvent)", url: "https://cslr.org.au/", official: true }
+    ],
+    steps: [
+      "Email the firm. Use the word 'complaint'. State the issue, the date, the amount, what you want as outcome.",
+      "Wait for the IDR response - 30 days standard, 45 for super, 21 for credit hardship.",
+      "If they miss the deadline or you are not satisfied, lodge with AFCA online. Free.",
+      "Provide your records: statements, emails, contracts, statements of advice. AFCA will work with both sides.",
+      "AFCA will often try to broker a settlement. You can accept or refuse.",
+      "If no settlement, AFCA issues a determination. Up to $1.235m binding on the firm.",
+      "If the firm cannot pay because it is insolvent, the Compensation Scheme of Last Resort may cover up to $150,000."
+    ],
+    deeper: [
+      { label: "Dispute Processes - the full AFCA pathway with template wording", url: "doc.html?d=dispute-processes" },
+      { label: "Australian Banking History - the post-Royal Commission landscape", url: "doc.html?d=banking" },
+      { label: "First Guardian and Shield - if super was involved", url: "doc.html?d=first-guardian-shield" },
+      { label: "RBA and Government Spending - the rate-rises context", url: "doc.html?d=rba-government-spending" }
+    ],
+    safety: "AFCA is FREE. You do not need a lawyer. You do not pay any fee. The firm pays AFCA's fees. Anyone offering 'AFCA representation' for a fee is a paid agent - you do not need them for most matters."
+  },
+
+  'energy-bill': {
+    urgent: false,
+    eyebrow: "My energy or water bill is unaffordable",
+    title: "Concessions, hardship plans, and the Ombudsman. All free.",
+    intro: "Every energy retailer in Australia must offer a hardship program. Every state has free concessions for eligible recipients. Every state has a free Energy and Water Ombudsman. The Energy Bill Relief Fund still applies on top.",
+    phones: [
+      { label: "Energy and Water Ombudsman NSW (EWON)", number: "1800 246 545", tel: "1800246545" },
+      { label: "Energy and Water Ombudsman Victoria", number: "1800 500 509", tel: "1800500509" },
+      { label: "Energy and Water Ombudsman Queensland", number: "1800 662 837", tel: "1800662837" },
+      { label: "Energy and Water Ombudsman WA", number: "1800 754 004", tel: "1800754004" },
+      { label: "Energy and Water Ombudsman SA", number: "1800 665 565", tel: "1800665565" },
+      { label: "Ombudsman Tasmania", number: "1800 001 170", tel: "1800001170" },
+      { label: "National Debt Helpline", number: "1800 007 007", tel: "1800007007" }
+    ],
+    forms: [
+      { label: "Apply for hardship with your retailer (every retailer must offer this)", url: "https://www.energy.gov.au/households", official: true },
+      { label: "Energy Bill Relief Fund eligibility (DCCEEW)", url: "https://www.dcceew.gov.au/", official: true },
+      { label: "Find your state's concessions", url: "https://www.energy.gov.au/rebates", official: true },
+      { label: "Energy Made Easy (compare offers - federal site)", url: "https://www.energymadeeasy.gov.au/", official: true },
+      { label: "Victorian Energy Compare", url: "https://compare.energy.vic.gov.au/", official: true }
+    ],
+    steps: [
+      "Call your retailer and ask for the hardship team. They must put you on a payment plan that you can afford. They cannot disconnect you while you are engaging with hardship.",
+      "Check what concessions you are entitled to - your state has a low-income card concession, often $200-400 per year on top of bills.",
+      "The Energy Bill Relief Fund payment is automatically applied to most household bills - check your bill to confirm.",
+      "If your retailer refuses fair hardship arrangements, lodge with your state Energy and Water Ombudsman. Free, independent, binding.",
+      "Compare offers on Energy Made Easy (federal) or Victorian Energy Compare. Switching is free and can save $200-500 a year.",
+      "If you are in deep hardship, the National Debt Helpline (1800 007 007) can advocate on your behalf."
+    ],
+    deeper: [
+      { label: "Energy Grid Telemetry - the bigger picture on meters and data", url: "doc.html?d=energy-grid-telemetry" },
+      { label: "Mining and Resources - the gas reservation policy and east-coast pricing", url: "doc.html?d=mining" },
+      { label: "Centrelink - low-income concession cards and rebates", url: "doc.html?d=centrelink" },
+      { label: "Dispute Processes - the Ombudsman pathway in detail", url: "doc.html?d=dispute-processes" }
+    ],
+    safety: "Your retailer CANNOT disconnect you while you are engaged with their hardship team. If they threaten to, that is reportable to the Ombudsman. Concessions and hardship plans are both free. Anyone charging a fee to 'manage' your hardship is a paid agent - you do not need them."
+  },
+
+  'adviser-misconduct': {
+    urgent: false,
+    eyebrow: "I think a financial adviser misled me",
+    title: "Check the register. Lodge with AFCA. Report to ASIC.",
+    intro: "Around 50 ASIC staff are working on industrial-scale financial advice misconduct. Banned and disqualified advisers are listed publicly. AFCA decisions are binding on licensees up to defined caps. The Compensation Scheme of Last Resort covers personal advice complaints where the firm cannot pay.",
+    phones: [
+      { label: "AFCA (free, binding)", number: "1800 931 678", tel: "1800931678" },
+      { label: "ASIC Moneysmart", number: "1300 300 630", tel: "1300300630" },
+      { label: "National Debt Helpline", number: "1800 007 007", tel: "1800007007" }
+    ],
+    forms: [
+      { label: "Search the ASIC Financial Adviser Register (FAR)", url: "https://moneysmart.gov.au/financial-advice/financial-advisers-register", official: true },
+      { label: "ASIC banned and disqualified persons list", url: "https://asic.gov.au/online-services/search-asic-registers/banned-and-disqualified/", official: true },
+      { label: "Report misconduct to ASIC", url: "https://asic.gov.au/about-asic/contact-us/how-to-complain/", official: true },
+      { label: "Lodge an AFCA complaint", url: "https://www.afca.org.au/make-a-complaint", official: true },
+      { label: "Compensation Scheme of Last Resort", url: "https://cslr.org.au/", official: true }
+    ],
+    steps: [
+      "Search the ASIC Financial Adviser Register for the adviser. Note their licensee, their authorised products, and any bans.",
+      "Gather every document - statement of advice, fund statements, emails, file notes of calls. Save copies somewhere safe.",
+      "Lodge an IDR complaint with the adviser's licensee in writing. Use the word 'complaint'. The licensee has 30 days (45 if super).",
+      "If unresolved, lodge with AFCA. Free. Up to $1.235m binding on the licensee.",
+      "Report the adviser to ASIC via their misconduct form. This builds the regulator's case even if you do not hear back.",
+      "If the firm is insolvent, the Compensation Scheme of Last Resort may cover up to $150,000 per eligible AFCA determination.",
+      "If you are owed a lot, get independent legal advice - many lawyers act no-win-no-fee for strong cases."
+    ],
+    deeper: [
+      { label: "First Guardian and Shield - the dominant current case", url: "doc.html?d=first-guardian-shield" },
+      { label: "Dispute Processes - AFCA, ASIC, APRA, CSLR pathway in full", url: "doc.html?d=dispute-processes" },
+      { label: "Australian Banking History - the post-Hayne reform architecture", url: "doc.html?d=banking" },
+      { label: "Identity - the Financial Adviser Register and identity checks", url: "doc.html?d=identity" }
+    ],
+    safety: "If a 'recovery agent' contacts you offering to get back what you lost for a fee, it is almost certainly a second scam. ASIC, AFCA, and the CSLR are all free. Real lawyers act on no-win-no-fee, but they will tell you up front what you might recover."
+  },
+
+  'lost-job': {
+    eyebrow: "I just lost my job",
+    title: "First steps for income, rights, and what comes next.",
+    intro: "Whether you were made redundant, dismissed, or your contract ended, the first weeks matter. There is short-term income through Centrelink, your rights at the workplace through Fair Work, and decisions about your super, leave, and tax. Move on the income piece first.",
+    phones: [
+      { label: "Services Australia - JobSeeker / Employment Services", number: "132 850", tel: "132850" },
+      { label: "Fair Work Infoline - your rights at work", number: "13 13 94", tel: "131394" },
+      { label: "National Debt Helpline - if you cannot meet payments", number: "1800 007 007", tel: "1800007007" },
+      { label: "Australian Tax Office - tax on termination payments", number: "13 28 61", tel: "132861" }
+    ],
+    forms: [
+      { label: "Claim JobSeeker Payment via myGov", url: "https://www.servicesaustralia.gov.au/jobseeker-payment", official: true },
+      { label: "Fair Work - dismissals and unfair dismissal", url: "https://www.fairwork.gov.au/ending-employment", official: true },
+      { label: "Find your superannuation", url: "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/finding-and-managing-your-super", official: true },
+      { label: "Crisis Payment via Centrelink (eligible circumstances)", url: "https://www.servicesaustralia.gov.au/crisis-payment", official: true }
+    ],
+    steps: [
+      "If you do not already have a myGov account linked to Centrelink, set this up first. Without it, claiming JobSeeker takes much longer.",
+      "Claim JobSeeker Payment online via myGov. There is a one week waiting period for most people. Start now, not later.",
+      "Look at your final pay slip. Confirm leave entitlements, unpaid wages, and termination payment were all paid correctly. Fair Work can help.",
+      "If you believe the dismissal was unfair, you have 21 days from termination to lodge with the Fair Work Commission. This deadline is strict.",
+      "Track down your super. If you had multiple employers, you may have multiple funds. The ATO has a free search via myGov.",
+      "If you cannot pay a bill (rent, mortgage, utility, credit card), call each provider and ask for hardship support. They have formal processes."
+    ],
+    deeper: [
+      { label: "Fair Work - awards, EAs, unfair dismissal in depth", url: "doc.html?d=fair-work" },
+      { label: "Centrelink - the full guide", url: "doc.html?d=centrelink" },
+      { label: "Tax Returns - termination payment tax", url: "doc.html?d=tax-returns" },
+      { label: "Discrimination Law - if the dismissal was discriminatory", url: "doc.html?d=discrimination-law" },
+      { label: "Whistleblower Protections - if you raised concerns first", url: "doc.html?d=whistleblower" },
+      { label: "Mortgages and Credit - hardship arrangements", url: "doc.html?d=mortgages-credit" },
+      { label: "Legal Aid - free legal help options", url: "doc.html?d=legal-aid" }
+    ],
+    safety: "If the dismissal felt sudden, discriminatory, or retaliatory (after raising a safety, bullying, or whistleblower concern), get free advice from Fair Work or a community legal centre BEFORE signing any deed of release. Some payments are conditional on giving up your right to complain."
+  },
+
+  'medical-decision': {
+    eyebrow: "I was denied care, treatment, or a medical decision",
+    title: "Complaints pathways, second opinions, and advocates.",
+    intro: "If a doctor, hospital, insurer, or government agency has denied you care or made a medical decision you believe is wrong, you have options. There are free complaint pathways, free advocates, and your right to a second opinion is real. Move now, because some pathways have time limits.",
+    phones: [
+      { label: "Healthdirect - 24/7 health advice (free)", number: "1800 022 222", tel: "1800022222" },
+      { label: "Medicare general enquiries", number: "132 011", tel: "132011" },
+      { label: "AHPRA - complaints about a registered practitioner", number: "1300 419 495", tel: "1300419495" },
+      { label: "Older Persons Advocacy Network (OPAN, free)", number: "1800 700 600", tel: "1800700600" },
+      { label: "National Disability Advocacy hotline", number: "1800 643 787", tel: "1800643787" }
+    ],
+    forms: [
+      { label: "Find your state health complaints commission", url: "https://www.ahpra.gov.au/Notifications/Concerned-about-a-health-practitioner.aspx", official: true },
+      { label: "AHPRA notification about a practitioner", url: "https://www.ahpra.gov.au/Notifications.aspx", official: true },
+      { label: "Medicare review of a benefit decision", url: "https://www.servicesaustralia.gov.au/contact-us-about-medicare", official: true },
+      { label: "Private Health Insurance Ombudsman complaint", url: "https://www.ombudsman.gov.au/complaints/private-health-insurance-complaints", official: true }
+    ],
+    steps: [
+      "Write down what happened: dates, names, what was said, what was denied. Memory fades, paper does not.",
+      "Get a copy of your medical records. Under the Privacy Act you have a right to your own records. Ask in writing.",
+      "If clinically appropriate, seek a second opinion from another GP, specialist, or telehealth provider. You do not need anyone's permission.",
+      "Lodge a formal complaint with the right body: AHPRA for the practitioner, your state health commission for the hospital or service, PHIO for private health insurance, ART for Medicare decisions.",
+      "Free advocates exist for specific groups - OPAN for older Australians, NDIS advocates for disability, mental health advocates in each state. Use them.",
+      "If the denial is causing harm right now, call Healthdirect or go to emergency. Do not wait for the complaint process."
+    ],
+    deeper: [
+      { label: "Medicare and the Safety Nets - the full guide", url: "doc.html?d=medicare" },
+      { label: "PBS and PBS Safety Net - medication costs", url: "doc.html?d=pbs" },
+      { label: "NDIS - if disability-related", url: "doc.html?d=ndis" },
+      { label: "Disability Support Pension - if work capacity affected", url: "doc.html?d=dsp" },
+      { label: "Mental Health - rights, pathways, MHTP", url: "doc.html?d=mental-health" },
+      { label: "Discrimination Law - if denial felt discriminatory", url: "doc.html?d=discrimination-law" },
+      { label: "Body Literacy - making informed clinical decisions", url: "doc.html?d=body-literacy" },
+      { label: "TGA Pharmacovigilance - reporting an adverse event", url: "doc.html?d=tga-pharmacovigilance" },
+      { label: "Aged Care - if this is aged care related", url: "doc.html?d=aged-care" }
+    ],
+    safety: "If a denial is making you despair, please call Lifeline (13 11 14) before doing anything else. The complaint and review pathways take time. Your safety is the first thing."
+  },
+
+  'parent-stress': {
+    eyebrow: "I am a new parent and the system is overwhelming",
+    title: "Income, support lines, and where to ask first.",
+    intro: "Becoming a parent triggers a quiet avalanche of paperwork, payments, and decisions. You do not have to know all of it. Start with the income and the support lines. The rest can come over the weeks.",
+    phones: [
+      { label: "Pregnancy, Birth and Baby - free 24 hour line", number: "1800 882 436", tel: "1800882436" },
+      { label: "PANDA - perinatal anxiety and depression (free)", number: "1300 726 306", tel: "1300726306" },
+      { label: "Services Australia Families line", number: "136 150", tel: "136150" },
+      { label: "Family Relationship Advice Line", number: "1800 050 321", tel: "1800050321" },
+      { label: "Karitane - parenting support (NSW, free elsewhere often)", number: "1300 227 464", tel: "1300227464" }
+    ],
+    forms: [
+      { label: "Claim Parental Leave Pay via myGov", url: "https://www.servicesaustralia.gov.au/parental-leave-pay", official: true },
+      { label: "Claim Family Tax Benefit", url: "https://www.servicesaustralia.gov.au/family-tax-benefit", official: true },
+      { label: "Claim Newborn Upfront Payment and Supplement", url: "https://www.servicesaustralia.gov.au/newborn-upfront-payment-and-newborn-supplement", official: true },
+      { label: "Find a child and family health nurse near you", url: "https://www.pregnancybirthbaby.org.au/child-and-family-health-nurse", official: true }
+    ],
+    steps: [
+      "Register the birth at your state's Births, Deaths and Marriages registry. This unlocks the Medicare card, the baby's Centrelink Customer Reference Number, and the payment pathway.",
+      "Claim Parental Leave Pay via myGov. You can claim up to 3 months before the birth. The earlier, the smoother.",
+      "Add the baby to Medicare. You can do this online once you have the birth registration.",
+      "Claim Family Tax Benefit if eligible. Annual reconciliation happens at tax time, so estimate income carefully.",
+      "Find your local child and family health nurse. They are free, walk-in for most appointments, and trained for exactly this.",
+      "If you are struggling emotionally, call PANDA or Pregnancy Birth Baby. Both are free. Postnatal depression and anxiety are common and treatable."
+    ],
+    deeper: [
+      { label: "Centrelink - the full guide", url: "doc.html?d=centrelink" },
+      { label: "Carer Payment and Allowance - if you are giving up work", url: "doc.html?d=carer-payment" },
+      { label: "Child Support - if separated from the other parent", url: "doc.html?d=child-support" },
+      { label: "Family Law - parenting orders if separated", url: "doc.html?d=family-law" },
+      { label: "Medicare - bulk billing and baby's card", url: "doc.html?d=medicare" },
+      { label: "Education - childcare subsidy", url: "doc.html?d=education" },
+      { label: "Foundations - early childhood and parenting fundamentals", url: "doc.html?d=foundations" },
+      { label: "Mental Health - perinatal mental health and access", url: "doc.html?d=mental-health" },
+      { label: "Practical Skills - what nobody teaches you", url: "doc.html?d=kids-skills" }
+    ],
+    safety: "If you ever feel like hurting yourself or the baby, please call Lifeline (13 11 14) or PANDA (1300 726 306) immediately. Postnatal distress is medical, not moral. There is real help and it is free."
+  }
+
+};
+
+// ============================================================
+// Render
+// ============================================================
+
+const params = new URLSearchParams(window.location.search);
+const slug = (params.get('s') || params.get('situation') || '').trim();
+const sit = SITUATIONS[slug];
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function renderSituation(s) {
+  const root = document.getElementById('actionPage');
+  const urgentClass = s.urgent ? 'urgent' : '';
+
+  let html = `
+    <a href="index.html" class="back-to-home">← BACK TO HOME</a>
+    <div class="action-eyebrow">${escapeHtml(s.eyebrow)}</div>
+    <h1 class="action-title">${escapeHtml(s.title)}</h1>
+    <p class="action-intro">${escapeHtml(s.intro)}</p>
+  `;
+
+  if (s.phones && s.phones.length) {
+    html += `<div class="action-block ${urgentClass}">
+      <div class="action-block-label">Who to call</div>`;
+    for (const p of s.phones) {
+      const tel = p.tel ? `<a href="tel:${escapeHtml(p.tel)}" class="phone-num">${escapeHtml(p.number)}</a>` :
+                          `<span class="phone-num">${escapeHtml(p.number)}</span>`;
+      html += `<div class="phone-line">
+        <span class="phone-label">${escapeHtml(p.label)}</span>
+        ${tel}
+      </div>`;
+    }
+    html += `</div>`;
+  }
+
+  if (s.forms && s.forms.length) {
+    html += `<div class="action-block">
+      <div class="action-block-label">Official forms and pages</div>`;
+    for (const f of s.forms) {
+      const isExternal = /^https?:\/\//.test(f.url);
+      const badge = f.official && isExternal ? `<span class="official-badge">Official</span>` : '';
+      const target = isExternal ? ' target="_blank" rel="noopener"' : '';
+      html += `<div class="form-line">
+        <a class="form-link" href="${escapeHtml(f.url)}"${target}>${escapeHtml(f.label)}</a>
+        ${badge}
+      </div>`;
+    }
+    html += `</div>`;
+  }
+
+  if (s.steps && s.steps.length) {
+    html += `<div class="action-block">
+      <div class="action-block-label">What to do, in order</div>
+      <ol class="steps-list">`;
+    for (const step of s.steps) {
+      html += `<li>${escapeHtml(step)}</li>`;
+    }
+    html += `</ol></div>`;
+  }
+
+  if (s.deeper && s.deeper.length) {
+    html += `<div class="action-block">
+      <div class="action-block-label">Read more</div>
+      <ul class="deeper-list">`;
+    for (const d of s.deeper) {
+      html += `<li><a href="${escapeHtml(d.url)}">
+        <span>${escapeHtml(d.label)}</span>
+        <span class="doc-arrow">→</span>
+      </a></li>`;
+    }
+    html += `</ul></div>`;
+  }
+
+  if (s.safety) {
+    html += `<div class="safety-callout">${escapeHtml(s.safety)}</div>`;
+  }
+
+  html += `<a href="index.html" class="back-to-home">← BACK TO HOME</a>`;
+
+  root.innerHTML = html;
+  document.title = s.title.replace(/\.$/, '') + ' - Roots Grow in the Dark';
+}
+
+// When the URL has no ?s= slug, render the full index of situations as a
+// grid of cards (the same set that used to live on the homepage). Urgent
+// ones surface first; the rest pick up an auto-numbered card-num badge.
+function renderIndex() {
+  const entries = Object.entries(SITUATIONS);
+  const urgent = entries.filter(([_, s]) => s.urgent);
+  const regular = entries.filter(([_, s]) => !s.urgent);
+
+  function shortBlurb(s) {
+    // Prefer a one-line summary derived from intro; falls back to the title.
+    if (!s.intro) return s.title || '';
+    const firstSentence = s.intro.split(/(?<=\.) /)[0];
+    return firstSentence.length > 140 ? firstSentence.slice(0, 137) + '…' : firstSentence;
+  }
+
+  const urgentCards = urgent.map(([slug, s]) => `
+    <a class="situation-card urgent" href="action.html?s=${slug}">
+      <span class="card-tag">${escapeHtml(s.eyebrow || '')}</span>
+      <h3>${escapeHtml(s.title || '')}</h3>
+      <p>${escapeHtml(shortBlurb(s))}</p>
+    </a>`).join('');
+
+  const regularCards = regular.map(([slug, s], i) => `
+    <a class="situation-card" href="action.html?s=${slug}">
+      <span class="card-num">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${escapeHtml(s.eyebrow || s.title || '')}</h3>
+      <p>${escapeHtml(shortBlurb(s))}</p>
+    </a>`).join('');
+
+  document.getElementById('actionPage').innerHTML = `
+    <a href="index.html" class="back-to-home">← BACK TO HOME</a>
+    <div class="action-first" id="start-here">
+      <div class="action-first-eyebrow">START HERE</div>
+      <h1 class="action-first-title">What just happened?</h1>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: var(--ink-soft); text-align: center; max-width: 540px; margin: 8px auto 16px; line-height: 1.6;">Take a breath. You don't have to know which one yet.</p>
+      <p class="action-first-subhead">Tap the closest one. We'll tell you who to call, what to fill in, and what to do first. If something is on fire right now, the two cards at the top are first.</p>
+      <div class="urgent-row">${urgentCards}</div>
+      <div class="situations-grid">${regularCards}</div>
+    </div>
+  `;
+}
+
+if (sit) renderSituation(sit); else renderIndex();
+</script>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+<script src="safety.js"></script>
+</body>
+</html>

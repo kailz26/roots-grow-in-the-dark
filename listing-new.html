@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post a listing - Roots Grow in the Dark</title>
+<meta name="description" content="Offer or ask for skills, tools, food, hours. Two minutes to post.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .lp-wrap { max-width: 720px; margin: 36px auto; padding: 0 24px; }
+  .lp-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); text-align: center; margin-bottom: 8px; }
+  .lp-title { font-family: 'Cinzel', serif; font-size: 28px; letter-spacing: 3px; color: var(--ink); text-align: center; margin: 0 0 10px; font-weight: 500; }
+  .lp-sub { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); text-align: center; line-height: 1.6; max-width: 540px; margin: 0 auto 32px; font-style: italic; }
+  .lp-form { background: rgba(15, 13, 11, 0.5); border: 1px solid var(--gold-soft); border-radius: 3px; padding: 28px 30px; }
+  .lp-field { margin-bottom: 20px; }
+  .lp-field label { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--ink-soft); margin-bottom: 8px; }
+  .lp-field input, .lp-field select, .lp-field textarea { width: 100%; padding: 11px 14px; background: transparent; border: 1px solid var(--gold-soft); border-radius: 2px; color: var(--ink); font-family: 'Cormorant Garamond', serif; font-size: 16px; box-sizing: border-box; }
+  .lp-field input:focus, .lp-field select:focus, .lp-field textarea:focus { outline: none; border-color: var(--gold); }
+  .lp-field textarea { resize: vertical; min-height: 90px; }
+  .lp-hint { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--ink-mute); margin-top: 6px; font-style: italic; line-height: 1.5; }
+  .lp-cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .lp-cat-option { display: flex; align-items: flex-start; gap: 9px; padding: 12px 14px; background: rgba(15, 13, 11, 0.4); border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; transition: border-color 0.15s; }
+  .lp-cat-option:hover { border-color: var(--gold-soft); }
+  .lp-cat-option input { width: 14px !important; margin: 5px 0 0 !important; padding: 0 !important; accent-color: var(--gold); }
+  .lp-cat-option .label { display: block; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink); line-height: 1.3; }
+  .lp-cat-option .label small { display: block; color: var(--ink-mute); font-size: 12px; margin-top: 2px; font-style: italic; }
+  .lp-cat-option.selected { border-color: var(--gold); background: rgba(201, 169, 97, 0.06); }
+  .lp-cat-option.sensitive .label small { color: #c97a7a; }
+  .lp-state-suburb { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lp-actions { display: flex; gap: 12px; align-items: center; margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(138, 122, 92, 0.3); }
+  .lp-submit { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 12px 28px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; cursor: pointer; border-radius: 2px; }
+  .lp-submit:hover { background: rgba(201, 169, 97, 0.08); }
+  .lp-submit:disabled { opacity: 0.4; cursor: default; }
+  .lp-cancel { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); }
+  .lp-status { flex: 1; text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-mute); }
+  .lp-gate { margin: 24px 0; padding: 20px 22px; background: rgba(92, 26, 26, 0.10); border-left: 3px solid var(--oxblood-bright); }
+  .lp-gate-title { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--oxblood-bright); margin-bottom: 6px; }
+  .lp-gate-body { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+  .lp-gate-body a { color: var(--gold); }
+  .lp-loading { text-align: center; padding: 80px 0; color: var(--ink-mute); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .lp-checklist { margin: 26px 0 0; padding: 20px 22px; background: rgba(15, 13, 11, 0.55); border: 1px solid var(--gold-soft); border-radius: 3px; }
+  .lp-checklist h3 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--gold); margin: 0 0 12px; font-weight: 500; }
+  .lp-checklist ul { list-style: none; padding: 0; margin: 0; }
+  .lp-checklist li { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.55; padding: 6px 0 6px 22px; position: relative; }
+  .lp-checklist li::before { content: "✓"; position: absolute; left: 0; top: 6px; color: var(--gold); font-weight: 700; }
+  .lp-checklist li b { color: var(--ink); font-weight: 500; }
+  .lp-regulated-warning { display: none; margin: 18px 0 0; padding: 16px 20px; background: rgba(92, 26, 26, 0.12); border-left: 3px solid var(--oxblood-bright); }
+  .lp-regulated-warning.active { display: block; }
+  .lp-regulated-warning h3 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--oxblood-bright); margin: 0 0 8px; font-weight: 500; }
+  .lp-regulated-warning p { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin: 0 0 6px; }
+  .lp-regulated-warning p:last-child { margin-bottom: 0; }
+  .lp-regulated-warning a { color: var(--gold); }
+  .lp-agree { display: flex !important; align-items: flex-start; gap: 12px; padding: 14px 18px; background: rgba(15, 13, 11, 0.45); border: 1px solid var(--gold-soft); border-radius: 2px; margin: 18px 0 0; }
+  .lp-agree input[type="checkbox"] { width: 18px !important; height: 18px !important; padding: 0 !important; margin: 3px 0 0 !important; background: transparent !important; flex-shrink: 0; accent-color: var(--gold); }
+  .lp-agree span { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+  .lp-agree a { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<main>
+  <div class="lp-wrap">
+    <div id="lp-loading" class="lp-loading">Loading…</div>
+
+    <div id="lp-ready" style="display: none;">
+      <div class="lp-eyebrow">POST A LISTING</div>
+      <h1 class="lp-title">WHAT ARE YOU OFFERING?</h1>
+      <p class="lp-sub">Or asking for. Either way, the rhythm is the same: a clear title, a category, what's on offer, what's wanted in return, and where you are.</p>
+
+      <div id="lp-gate-paid" class="lp-gate" style="display: none;">
+        <div class="lp-gate-title">ONE-TIME $2 CONTRIBUTION NEEDED</div>
+        <div class="lp-gate-body">Posting a listing requires a one-time $2 contribution. This keeps bots out and protects the community. <a href="pay.html?next=listing-new.html">Pay now to continue →</a></div>
+      </div>
+
+      <div style="background: rgba(92,26,26,0.10); border-left: 2px solid var(--oxblood-bright); padding: 14px 18px; margin: 0 0 22px; font-size: 14px; color: var(--ink-soft); line-height: 1.55;">
+        <strong style="color: var(--oxblood-bright); font-family: var(--font-caps); letter-spacing: 1.5px; font-size: 11px;">DO NOT PUT YOUR PHONE OR EMAIL HERE.</strong>
+        Write naturally about what you offer and want — the trade system lets you share your contact privately with anyone who's ready. That keeps your details out of search engines and scrapers, and gives YOU control over who gets your number.
+      </div>
+
+      <form id="lp-form" class="lp-form">
+        <div class="lp-field">
+          <label>Title</label>
+          <input type="text" name="title" maxlength="90" required placeholder="e.g. 6 hours of mechanic time for a sewing machine">
+          <div class="lp-hint">A clear, short summary. Max 90 characters.</div>
+        </div>
+
+        <div class="lp-field">
+          <label>Category</label>
+          <div class="lp-cat-grid" id="lp-cat-grid"></div>
+        </div>
+
+        <div class="lp-field">
+          <label>What kind of post is this?</label>
+          <input type="hidden" name="post_type" id="lp-post-type" value="swap">
+          <div class="lp-posttype-grid">
+            <button type="button" class="lp-posttype-btn" data-type="offering">
+              <span class="lp-pt-icon">↗</span>
+              <span class="lp-pt-title">I'M OFFERING</span>
+              <span class="lp-pt-sub">I have something to give — food, tools, hours, skills. Don't need anything back.</span>
+            </button>
+            <button type="button" class="lp-posttype-btn" data-type="seeking">
+              <span class="lp-pt-icon">↙</span>
+              <span class="lp-pt-title">I'M LOOKING FOR</span>
+              <span class="lp-pt-sub">I need something — to borrow, ask for, or find. Don't have to offer anything.</span>
+            </button>
+            <button type="button" class="lp-posttype-btn is-active" data-type="swap">
+              <span class="lp-pt-icon">↔</span>
+              <span class="lp-pt-title">I WANT TO SWAP</span>
+              <span class="lp-pt-sub">Trade something for something — both directions matter.</span>
+            </button>
+          </div>
+        </div>
+
+        <style>
+          .lp-posttype-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-top:8px; }
+          .lp-posttype-btn { text-align:left; padding:16px 18px; background:rgba(20,18,16,0.35); border:1px solid var(--rule); border-radius:3px; color:var(--ink-soft); cursor:pointer; display:flex; flex-direction:column; gap:8px; transition:all 0.18s ease; font-family: inherit; }
+          .lp-posttype-btn:hover { border-color: var(--gold-soft); background: rgba(30,26,20,0.5); }
+          .lp-posttype-btn.is-active { border-color: var(--gold); background: rgba(201,169,97,0.10); }
+          .lp-posttype-btn .lp-pt-icon { font-size: 22px; color: var(--gold); line-height:1; }
+          .lp-posttype-btn .lp-pt-title { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2.5px; color: var(--ink); }
+          .lp-posttype-btn.is-active .lp-pt-title { color: var(--gold); }
+          .lp-posttype-btn .lp-pt-sub { font-family: 'Cormorant Garamond', serif; font-size: 13.5px; line-height: 1.5; font-style: italic; color: var(--ink-mute); }
+        </style>
+
+        <div class="lp-field" id="lp-offer-field">
+          <label id="lp-offer-label">I'm offering</label>
+          <textarea name="i_offer" maxlength="500" placeholder="What you can give. Be specific — hours, skills, items, conditions."></textarea>
+        </div>
+
+        <div class="lp-field" id="lp-want-field">
+          <label id="lp-want-label">I'm looking for</label>
+          <textarea name="i_want" maxlength="500" placeholder="What you'd like in return. 'Open to ideas' is fine too."></textarea>
+        </div>
+
+        <script>
+          (function(){
+            const btns = document.querySelectorAll('.lp-posttype-btn');
+            const hidden = document.getElementById('lp-post-type');
+            const offerField = document.getElementById('lp-offer-field');
+            const wantField = document.getElementById('lp-want-field');
+            const offerLabel = document.getElementById('lp-offer-label');
+            const wantLabel = document.getElementById('lp-want-label');
+            const offerTa = offerField.querySelector('textarea');
+            const wantTa = wantField.querySelector('textarea');
+
+            function apply(type) {
+              hidden.value = type;
+              btns.forEach(b => b.classList.toggle('is-active', b.dataset.type === type));
+              if (type === 'offering') {
+                offerField.style.display = '';
+                wantField.style.display = 'none';
+                offerTa.required = true; wantTa.required = false; wantTa.value = '';
+                offerLabel.textContent = "What you're offering";
+              } else if (type === 'seeking') {
+                offerField.style.display = 'none';
+                wantField.style.display = '';
+                offerTa.required = false; wantTa.required = true; offerTa.value = '';
+                wantLabel.textContent = "What you're looking for";
+              } else { // swap
+                offerField.style.display = '';
+                wantField.style.display = '';
+                offerTa.required = true; wantTa.required = true;
+                offerLabel.textContent = "I'm offering";
+                wantLabel.textContent = "I'm looking for";
+              }
+            }
+            btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.type)));
+            apply('swap');
+          })();
+        </script>
+
+        <div class="lp-field">
+          <label>More detail (optional)</label>
+          <textarea name="description" maxlength="2000" placeholder="Context, conditions, timing, anything else worth knowing."></textarea>
+        </div>
+
+        <!-- Kayla 2026-06-30 Phase 1: postcode is now required so radius
+             filter can work (previously only state which was too coarse
+             for WA in particular). Lat/lng auto-fills via Nominatim on
+             blur; users can also click "USE MY LOCATION" to grab
+             coordinates from their browser. -->
+        <div class="lp-state-suburb">
+          <div class="lp-field">
+            <label>State or territory</label>
+            <select name="state" required>
+              <option value="">Choose…</option>
+              <option>ACT</option><option>NSW</option><option>NT</option>
+              <option>QLD</option><option>SA</option><option>TAS</option>
+              <option>VIC</option><option>WA</option>
+            </select>
+          </div>
+          <div class="lp-field">
+            <label>Suburb or town</label>
+            <input type="text" name="suburb" maxlength="60" placeholder="Bunbury, Rockingham...">
+          </div>
+        </div>
+        <div class="lp-state-suburb">
+          <div class="lp-field">
+            <label>Postcode <span style="color:var(--gold);">(required for nearby matching)</span></label>
+            <input type="text" name="postcode" id="lp-postcode" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 6000" required>
+            <small id="lp-postcode-status" style="display:block; margin-top:6px; font-size:12px; color:var(--ink-mute); font-style:italic;">Enter your postcode. Coordinates will look up automatically.</small>
+          </div>
+          <div class="lp-field">
+            <label>Or use current location</label>
+            <button type="button" id="lp-geo-btn" style="padding:9px 14px; background:transparent; border:1px solid var(--gold-soft); color:var(--gold); font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; cursor:pointer; margin-top:4px;">USE MY LOCATION</button>
+            <input type="hidden" name="latitude" id="lp-latitude">
+            <input type="hidden" name="longitude" id="lp-longitude">
+          </div>
+        </div>
+
+        <div class="lp-regulated-warning" id="lp-regulated-warning">
+          <h3>HEADS-UP — REGULATED WORK</h3>
+          <p>If your offer involves <b>electrical, plumbing, gas, building, legal advice, medical or financial advice, or anything regulated by AHPRA, ASIC, or a state licensing body</b>, you need to hold the licence required for that work. Include your licence number in the description. Trading licensed work without a licence is illegal regardless of whether money changes hands.</p>
+          <p>Not sure? Read <a href="terms-trade.html#regulated" target="_blank">what counts as regulated</a> before posting.</p>
+        </div>
+
+        <div class="lp-checklist">
+          <h3>BEFORE YOU POST — QUICK CHECK</h3>
+          <ul>
+            <li><b>It's true.</b> What you're offering exists, works, and you can actually deliver it. Misleading listings can breach the Australian Consumer Law even in a barter.</li>
+            <li><b>It's yours to trade.</b> The item is yours, or you have the owner's permission. Skills are your own.</li>
+            <li><b>It's not regulated work you're not licensed for.</b> Electrical, plumbing, gas, legal, medical, financial advice need the right licence — see above.</li>
+            <li><b>It's not a payment-for-service workaround.</b> If you're really running a business, declare income as the ATO requires (market value at the time of exchange).</li>
+            <li><b>It's not someone else's copyright.</b> Don't offer pirated software, ripped books, or unlicensed reproductions.</li>
+            <li><b>No alcohol, tobacco, firearms, prescription medicines, or anything illegal to trade.</b></li>
+            <li><b>Be reachable.</b> The contact-reveal system means the other person will eventually get your details. Make sure you're ready to follow through.</li>
+          </ul>
+        </div>
+
+        <label class="lp-agree">
+          <input type="checkbox" id="lp-agree-check" required>
+          <span>I've read the <a href="terms-trade.html" target="_blank">Community Trade Terms</a> and the <a href="community-guidelines.html" target="_blank">Community Guidelines</a>. What I'm posting is true, mine to offer, and not regulated work I'm unlicensed for.</span>
+        </label>
+
+        <div class="lp-actions">
+          <button type="submit" class="lp-submit" id="lp-submit" disabled>POST LISTING</button>
+          <a href="member-dashboard.html" class="lp-cancel">Cancel</a>
+          <span class="lp-status" id="lp-status"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="member-layer.js"></script>
+<script>
+(async function(){
+  const user = await window.RGITD_AUTH.requireAuth('listing-new.html');
+  if (!user) return;
+
+  const loading = document.getElementById('lp-loading');
+  const ready = document.getElementById('lp-ready');
+
+  let profile = await window.RGITD_AUTH.getProfile();
+  if (!profile) profile = {};
+
+  // Show gates if needed
+  if (!profile.paid_member) document.getElementById('lp-gate-paid').style.display = 'block';
+
+  // Load categories from Supabase
+  let categories = [];
+  try {
+    const sb = await (window.RGITD_CONFIG.IS_LIVE
+      ? (await import('https://esm.sh/@supabase/supabase-js@2.45.0')).createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } })
+      : null);
+    if (sb) {
+      const { data } = await sb.from('listing_categories').select('*').order('sort_order');
+      categories = data || [];
+    }
+  } catch (err) { console.warn('Categories load failed:', err); }
+
+  // Fallback if backend isn't ready
+  if (!categories.length) {
+    categories = [
+      {slug:'skill-swaps', label:'Skill Swaps', description:'Hours, lessons, know-how', is_sensitive:false},
+      {slug:'tool-library', label:'Tool Library', description:'Borrow, lend, share equipment', is_sensitive:false},
+      {slug:'food-growing', label:'Food & Growing', description:'Garden surplus, seeds, preserves', is_sensitive:false},
+      {slug:'community-action', label:'Community Action', description:'Working bees, projects, gatherings', is_sensitive:false},
+      {slug:'emergency-support', label:'Emergency Support', description:'Hardship help — keep responses kind', is_sensitive:true},
+      {slug:'citizens-companion', label:'Citizen’s Companion', description:'Form help, system navigation', is_sensitive:false}
+    ];
+  }
+
+  const grid = document.getElementById('lp-cat-grid');
+  let selectedCategory = '';
+  categories.forEach(c => {
+    const lbl = document.createElement('label');
+    lbl.className = 'lp-cat-option' + (c.is_sensitive ? ' sensitive' : '');
+    lbl.innerHTML = `
+      <input type="radio" name="category" value="${c.slug}" required>
+      <span class="label">${c.label}<small>${c.description || ''}</small></span>
+    `;
+    lbl.addEventListener('click', () => {
+      selectedCategory = c.slug;
+      grid.querySelectorAll('.lp-cat-option').forEach(o => o.classList.remove('selected'));
+      lbl.classList.add('selected');
+      // Show regulated-work warning for skill swaps (where licensed-trade exposure is highest)
+      const warn = document.getElementById('lp-regulated-warning');
+      const triggers = ['skill-swaps', 'citizens-companion', 'emergency-support'];
+      warn.classList.toggle('active', triggers.includes(c.slug));
+    });
+    grid.appendChild(lbl);
+  });
+
+  // ToS checkbox gates the submit button
+  const agree = document.getElementById('lp-agree-check');
+  const submitBtn = document.getElementById('lp-submit');
+  agree.addEventListener('change', () => { submitBtn.disabled = !agree.checked; });
+
+  // Pre-fill state/suburb/postcode from profile
+  document.querySelector('[name="state"]').value = profile.state || '';
+  document.querySelector('[name="suburb"]').value = profile.suburb || '';
+  const pcInput = document.getElementById('lp-postcode');
+  const latInput = document.getElementById('lp-latitude');
+  const lngInput = document.getElementById('lp-longitude');
+  const pcStatus = document.getElementById('lp-postcode-status');
+  if (profile.postcode) pcInput.value = profile.postcode;
+  if (profile.latitude != null) latInput.value = profile.latitude;
+  if (profile.longitude != null) lngInput.value = profile.longitude;
+  if (profile.latitude != null && profile.longitude != null) {
+    pcStatus.textContent = `Coordinates from your profile: ${Number(profile.latitude).toFixed(3)}, ${Number(profile.longitude).toFixed(3)}`;
+    pcStatus.style.color = 'var(--gold)';
+  }
+
+  // Nominatim (OpenStreetMap) postcode lookup on blur. Free, no key needed,
+  // ~1 req/sec rate limit which is fine for user-triggered lookups.
+  pcInput.addEventListener('blur', async () => {
+    const pc = pcInput.value.trim();
+    if (!/^\d{4}$/.test(pc)) return;
+    pcStatus.textContent = 'Looking up coordinates...';
+    pcStatus.style.color = 'var(--ink-mute)';
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?postalcode=${encodeURIComponent(pc)}&country=Australia&format=json&limit=1`);
+      const data = await r.json();
+      if (data && data.length) {
+        latInput.value = data[0].lat;
+        lngInput.value = data[0].lon;
+        const suburb = (data[0].display_name || '').split(',')[0];
+        if (suburb && !document.querySelector('[name="suburb"]').value) {
+          document.querySelector('[name="suburb"]').value = suburb;
+        }
+        pcStatus.textContent = `Found: ${Number(data[0].lat).toFixed(3)}, ${Number(data[0].lon).toFixed(3)}`;
+        pcStatus.style.color = 'var(--gold)';
+      } else {
+        pcStatus.textContent = 'Postcode not found in OpenStreetMap. Try "USE MY LOCATION" instead.';
+        pcStatus.style.color = 'var(--oxblood-bright)';
+      }
+    } catch (e) {
+      pcStatus.textContent = 'Lookup failed (network?). Try "USE MY LOCATION" instead.';
+      pcStatus.style.color = 'var(--oxblood-bright)';
+    }
+  });
+
+  // "USE MY LOCATION" button - browser geolocation.
+  document.getElementById('lp-geo-btn').addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      pcStatus.textContent = 'Your browser does not support geolocation.';
+      return;
+    }
+    pcStatus.textContent = 'Waiting for browser permission...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        latInput.value = pos.coords.latitude;
+        lngInput.value = pos.coords.longitude;
+        pcStatus.textContent = `Got location: ${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)}`;
+        pcStatus.style.color = 'var(--gold)';
+      },
+      (err) => {
+        pcStatus.textContent = `Location denied or failed: ${err.message}. Enter your postcode instead.`;
+        pcStatus.style.color = 'var(--oxblood-bright)';
+      },
+      { timeout: 8000, enableHighAccuracy: false }
+    );
+  });
+
+  loading.style.display = 'none';
+  ready.style.display = 'block';
+
+  document.getElementById('lp-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!profile.paid_member) {
+      document.getElementById('lp-status').textContent = 'Complete the $2 contribution first.';
+      return;
+    }
+    const form = e.target;
+    const submit = document.getElementById('lp-submit');
+    const status = document.getElementById('lp-status');
+    const cat = form.querySelector('[name="category"]:checked');
+    const postType = form.post_type.value || 'swap';
+    const payload = {
+      user_id: user.id,
+      title: form.title.value.trim(),
+      post_type: postType,
+      i_offer: postType === 'seeking' ? '' : form.i_offer.value.trim(),
+      i_want: postType === 'offering' ? '' : form.i_want.value.trim(),
+      description: form.description.value.trim() || null,
+      category: cat ? cat.value : null,
+      state: form.state.value,
+      suburb: form.suburb.value.trim() || null,
+      postcode: form.postcode.value.trim() || null,
+      latitude: form.latitude.value ? Number(form.latitude.value) : null,
+      longitude: form.longitude.value ? Number(form.longitude.value) : null,
+      contact_method: 'comments',
+      status: 'open',
+      sensitive: cat && categories.find(c => c.slug === cat.value)?.is_sensitive || false
+    };
+    submit.disabled = true;
+    status.textContent = 'Posting…';
+
+    if (!window.RGITD_CONFIG.IS_LIVE) {
+      console.log('[Listing - backend not live]', payload);
+      status.textContent = 'Saved locally (backend not live yet).';
+      submit.disabled = false;
+      return;
+    }
+
+    try {
+      const sb = (await import('https://esm.sh/@supabase/supabase-js@2.45.0')).createClient(window.RGITD_CONFIG.SUPABASE_URL, window.RGITD_CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'rgitd-auth', flowType: 'pkce' } });
+      const { data, error } = await sb.from('trade_offers').insert(payload).select().single();
+      if (error) throw error;
+      status.textContent = 'Posted.';
+      setTimeout(() => location.href = 'listing.html?id=' + data.id, 600);
+    } catch (err) {
+      console.error(err);
+      status.textContent = 'Could not post. ' + (err.message || 'Please try again.');
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
+<script src="safety.js"></script>
+</body>
+</html>

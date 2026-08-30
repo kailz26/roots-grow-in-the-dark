@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Paths - Roots Grow in the Dark</title>
+<meta name="description" content="Curated sequences of docs for specific life moments. When you don't know where to start, start here.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .pa-wrap { max-width: 900px; margin: 0 auto; padding: 28px 22px 80px; }
+  .pa-back { display: inline-block; margin-bottom: 18px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); text-decoration: none; }
+  .pa-back:hover { color: var(--ink); }
+  .pa-top { text-align: center; margin-bottom: 30px; }
+  .pa-eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  .pa-h1 { font-family: 'Cinzel', serif; font-size: 30px; letter-spacing: 3px; color: var(--ink); margin: 0 0 14px; font-weight: 500; line-height: 1.2; }
+  .pa-intro { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--ink-mute); line-height: 1.55; max-width: 620px; margin: 0 auto; font-style: italic; }
+
+  .pa-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+  @media (min-width: 700px) { .pa-grid { grid-template-columns: 1fr 1fr; } }
+
+  .pa-card {
+    padding: 22px 24px;
+    background: rgba(15,13,11,0.45);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .pa-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .pa-card h3 { font-family: 'Cinzel', serif; font-size: 17px; letter-spacing: 2px; color: var(--ink); margin: 0 0 6px; font-weight: 500; line-height: 1.3; }
+  .pa-card .pa-sub { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold); margin-bottom: 10px; }
+  .pa-card p { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); line-height: 1.55; margin: 0; }
+  .pa-card .pa-count { display: inline-block; margin-top: 10px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); }
+
+  .pa-detail { display: none; margin-top: 24px; padding: 26px 28px; background: rgba(15,13,11,0.5); border: 1px solid var(--gold-soft); border-radius: 3px; }
+  .pa-detail.active { display: block; }
+  .pa-detail-back { background: none; border: none; cursor: pointer; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); padding: 0; margin-bottom: 14px; }
+  .pa-detail-back:hover { color: var(--ink); }
+  .pa-detail h2 { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: 2px; color: var(--ink); margin: 0 0 6px; font-weight: 500; line-height: 1.2; }
+  .pa-detail .sub { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--gold); margin: 0 0 14px; }
+  .pa-detail .pa-detail-intro { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 24px; font-style: italic; }
+
+  .pa-step {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px dashed rgba(138, 122, 92, 0.3);
+  }
+  .pa-step:last-child { border-bottom: none; }
+  .pa-step-num { font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold); letter-spacing: 1px; padding-top: 2px; }
+  .pa-step-body h4 { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2px; color: var(--ink); margin: 0 0 4px; font-weight: 500; }
+  .pa-step-body h4 a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--gold-soft); }
+  .pa-step-body h4 a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .pa-step-body .why { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 4px 0 0; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+<div class="pa-wrap">
+
+  <a href="index.html" class="pa-back">&larr; HOME</a>
+
+  <div class="pa-top">
+    <div class="pa-eyebrow">READING PATHS</div>
+    <h1 class="pa-h1">When you don't know where to start, start here</h1>
+    <p class="pa-intro">
+      Ten common life moments. For each one, an ordered sequence of docs that takes you from "I don't know what I'm doing" to "I know what to do next."
+    </p>
+  </div>
+
+  <div class="pa-grid" id="pa-grid"></div>
+  <div class="pa-detail" id="pa-detail"></div>
+
+</div>
+
+<script src="safety.js"></script>
+<script>
+(async function(){
+  const data = await (await fetch('content/reading-paths.json')).json();
+  const grid = document.getElementById('pa-grid');
+  const detail = document.getElementById('pa-detail');
+
+  data.paths.forEach(p => {
+    const card = document.createElement('button');
+    card.className = 'pa-card';
+    card.innerHTML = `
+      <h3>${p.title}</h3>
+      <div class="pa-sub">${p.subtitle || ''}</div>
+      <p>${p.intro}</p>
+      <span class="pa-count">${p.steps.length} STEPS &rarr;</span>
+    `;
+    card.addEventListener('click', () => show(p));
+    grid.appendChild(card);
+  });
+
+  function show(p) {
+    const steps = p.steps.map((s, i) => `
+      <div class="pa-step">
+        <div class="pa-step-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="pa-step-body">
+          <h4><a href="doc.html?d=${s.slug}">${s.slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</a></h4>
+          <p class="why">${s.why}</p>
+        </div>
+      </div>
+    `).join('');
+    detail.innerHTML = `
+      <button class="pa-detail-back" id="pa-detail-back">&larr; All paths</button>
+      <h2>${p.title}</h2>
+      <div class="sub">${p.subtitle || ''}</div>
+      <p class="pa-detail-intro">${p.intro}</p>
+      ${steps}
+    `;
+    detail.classList.add('active');
+    grid.style.display = 'none';
+    document.getElementById('pa-detail-back').addEventListener('click', () => {
+      detail.classList.remove('active');
+      grid.style.display = '';
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+    window.scrollTo({top: detail.offsetTop - 20, behavior: 'smooth'});
+  }
+})();
+</script>
+</body>
+</html>

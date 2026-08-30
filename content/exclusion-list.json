@@ -1,0 +1,89 @@
+{
+  "_meta": {
+    "title": "Australian Business Directory — Exclusion List",
+    "purpose": "Companies excluded from the Roots Grow in the Dark Australian Business Directory because of documented regulatory findings.",
+    "evidence_standard": "Only companies named in an Australian regulator's published findings (ACCC, ASIC, AUSTRAC, APRA, OAIC), a Royal Commission report, a court judgment, or a DFAT autonomous sanctions listing.",
+    "what_is_not_included": "Allegations not yet tested. Media reports without regulator confirmation. Personal opinions about lawful business activity. Foreign ownership (legal). Political donations (legal). Industry membership (legal).",
+    "review_cadence": "Quarterly",
+    "last_reviewed": "2026-06-24",
+    "appeals_contact": "hello@rootsgrowinthedark.org — companies may request review with evidence of: sale, restructure, remediation, or successful appeal against the finding."
+  },
+  "categories": [
+    {
+      "name": "Banking Royal Commission findings",
+      "description": "Companies named in the 2017–19 Royal Commission into Misconduct in the Banking, Superannuation and Financial Services Industry (Hayne Royal Commission). Inclusion is for entities where the Commission made specific adverse findings of misconduct, not merely those who appeared as witnesses."
+    },
+    {
+      "name": "AUSTRAC enforcement actions",
+      "description": "Companies that have agreed to civil penalty orders or settlement with AUSTRAC for breaches of the Anti-Money Laundering and Counter-Terrorism Financing Act 2006."
+    },
+    {
+      "name": "Casino Royal Commissions / Inquiries",
+      "description": "Casino operators found 'not suitable' to hold a casino licence by a state-empaneled inquiry or Royal Commission."
+    },
+    {
+      "name": "Modern Slavery findings",
+      "description": "Companies that have been formally identified in published findings of forced labour, modern slavery, or systemic worker exploitation."
+    },
+    {
+      "name": "DFAT autonomous sanctions",
+      "description": "Companies listed under the Autonomous Sanctions Act 2011 or Charter of the United Nations Act 1945 — Australian-law sanctions register."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Crown Resorts Limited (and subsidiaries Crown Melbourne, Crown Sydney, Crown Perth)",
+      "category": "Casino Royal Commissions / Inquiries",
+      "finding": "Found 'not suitable' to hold a casino licence by three separate state inquiries.",
+      "sources": [
+        {"label": "NSW Bergin Report 2021", "url": "https://www.parliament.nsw.gov.au/tp/files/76538/Crown%20Inquiry%20-%20Volume%201.pdf"},
+        {"label": "Victorian Finkelstein Royal Commission 2021", "url": "https://www.parliament.vic.gov.au/file_uploads/Royal_Commission_into_the_Casino_Operator_and_Licence_2021_Volume_1_HJtRYrxR.pdf"},
+        {"label": "WA Perth Casino Royal Commission 2022", "url": "https://www.parliament.wa.gov.au/Parliament/commit.nsf/(Report+Lookup+by+Com+ID)/E37A66F1A9DE83DD482587D6002DCC09/$file/Final+Report+-+Volume+1.pdf"},
+        {"label": "AUSTRAC v Crown civil penalty 2023 — $450M", "url": "https://www.austrac.gov.au/news-and-media/media-release/austrac-and-crown-resorts-agree-450m-civil-penalty"}
+      ],
+      "review_status": "Under continuing licence supervision. Will be reviewed if special manager arrangements are lifted and licences are reinstated in full."
+    },
+    {
+      "name": "The Star Entertainment Group Limited",
+      "category": "Casino Royal Commissions / Inquiries",
+      "finding": "Found 'not suitable' to hold a casino licence in NSW (Bell Inquiry 2022, Bell Two 2024) and Queensland.",
+      "sources": [
+        {"label": "NSW Bell Report 2022", "url": "https://www.iclrnsw.nsw.gov.au/wp-content/uploads/2022/09/Bell-Report-Volume-1.pdf"},
+        {"label": "NSW Bell Two Report 2024", "url": "https://www.nicc.nsw.gov.au/about/bell-two-review"},
+        {"label": "QLD Gotterson Review 2022", "url": "https://www.justice.qld.gov.au/__data/assets/pdf_file/0006/734253/star-review-report.pdf"},
+        {"label": "AUSTRAC v Star Entertainment civil penalty 2024", "url": "https://www.austrac.gov.au/news-and-media/media-release/star-pay-300-million-penalty-anti-money-laundering-breaches"}
+      ],
+      "review_status": "Under continuing licence supervision."
+    },
+    {
+      "name": "Westpac Banking Corporation",
+      "category": "AUSTRAC enforcement actions",
+      "finding": "Agreed to a $1.3 billion civil penalty for 23 million breaches of the Anti-Money Laundering and Counter-Terrorism Financing Act 2006, including transactions linked to child exploitation.",
+      "sources": [
+        {"label": "AUSTRAC v Westpac penalty 2020", "url": "https://www.austrac.gov.au/news-and-media/media-release/court-orders-westpac-pay-13-billion-penalty"},
+        {"label": "Federal Court orders (Westpac Banking Corporation)", "url": "https://www.fedcourt.gov.au/digital-law-library/judgments/jurisprudence-by-subject/financial-services"}
+      ],
+      "review_status": "Banking activity continues under remediation obligations. Will be reviewed after AUSTRAC compliance certification."
+    },
+    {
+      "name": "Commonwealth Bank of Australia",
+      "category": "AUSTRAC enforcement actions",
+      "finding": "Agreed to a $700 million civil penalty for over 53,000 breaches of the AML/CTF Act 2006.",
+      "sources": [
+        {"label": "AUSTRAC v CBA penalty 2018", "url": "https://www.austrac.gov.au/news-and-media/media-release/cba-and-austrac-agree-700m-penalty"},
+        {"label": "APRA Prudential Inquiry into CBA 2018", "url": "https://www.apra.gov.au/sites/default/files/CBA-Prudential-Inquiry_Final-Report_30042018.pdf"}
+      ],
+      "review_status": "Continues under enhanced supervision."
+    },
+    {
+      "name": "AMP Limited",
+      "category": "Banking Royal Commission findings",
+      "finding": "Specific adverse findings on fees-for-no-service. Multiple ASIC enforcement actions and civil proceedings.",
+      "sources": [
+        {"label": "Hayne Royal Commission Final Report Vol. 2 (AMP entries)", "url": "https://www.royalcommission.gov.au/banking/final-report"},
+        {"label": "ASIC v AMP Financial Planning — Federal Court", "url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2022-releases/22-141mr-amp-financial-planning-ordered-to-pay-145-million-for-fees-for-no-service/"}
+      ],
+      "review_status": "Under continuing remediation obligations."
+    }
+  ]
+}

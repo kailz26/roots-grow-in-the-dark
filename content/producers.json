@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "title": "Local Farmers and Producers Directory",
+    "description": "Australian-owned, locally operated farmers and small food producers. Submitted by community, vetted before listing. No paid placement.",
+    "last_updated": "2026-06-24",
+    "next_review": "2026-09-24",
+    "vetting_status_legend": {
+      "submitted": "Community-submitted, awaiting full vetting",
+      "verified": "ABN active, Australian-owned confirmed, website live",
+      "vetted-plus": "Verified + verified ethical/regenerative practice claims"
+    }
+  },
+  "categories": [
+    {"slug": "eggs", "label": "Eggs", "description": "Pastured, free-range, backyard producers"},
+    {"slug": "meats", "label": "Meats & Smallgoods", "description": "Local butchers, paddock-to-plate, regenerative beef/lamb/pork/poultry"},
+    {"slug": "vegetables", "label": "Vegetables & Greens", "description": "Market gardens, CSA boxes, farm gates, food co-ops"},
+    {"slug": "fruits", "label": "Fruits", "description": "Orchards, berry farms, citrus, stone fruit"},
+    {"slug": "honey", "label": "Honey", "description": "Apiarists, hive products, local honey"},
+    {"slug": "dairy", "label": "Dairy", "description": "Milk, cheese, yoghurt, butter — small-scale and regional"},
+    {"slug": "herbs-spices", "label": "Herbs & Spices", "description": "Fresh and dried herbs, native bushfood"},
+    {"slug": "fish-seafood", "label": "Fish & Seafood", "description": "Local fishers, aquaculture, sustainable wild-catch"},
+    {"slug": "grains-flour", "label": "Grains, Flour & Bread", "description": "Stone-milled flour, sourdough bakers, grain-direct"},
+    {"slug": "preserves-pantry", "label": "Preserves & Pantry", "description": "Jams, ferments, sauces, oils, vinegars"}
+  ],
+  "producers": [
+    {
+      "name": "Fremantle Egg Company",
+      "category": "eggs",
+      "state": "WA",
+      "suburb": "Fremantle area",
+      "what": "Free-range egg supplier. Locally owned and operated in WA.",
+      "website": "https://www.fremantleeggcompany.com.au/",
+      "tags": ["free-range", "WA-local"],
+      "vetting_status": "submitted",
+      "added": "2026-06-24"
+    },
+    {
+      "name": "The People's Produce",
+      "category": "vegetables",
+      "state": "WA",
+      "suburb": "WA",
+      "what": "Australian vegetable supplier focused on local and ethical produce.",
+      "website": "https://thepeoplesproduce.com.au/",
+      "tags": ["local", "WA"],
+      "vetting_status": "submitted",
+      "added": "2026-06-24"
+    },
+    {
+      "name": "Swan Valley Honey",
+      "category": "honey",
+      "state": "WA",
+      "suburb": "Swan Valley",
+      "what": "Honey producer in Perth's Swan Valley. Local apiary, locally produced honey.",
+      "website": "https://swanvalleyhoney.com.au/",
+      "tags": ["WA", "local-apiary"],
+      "vetting_status": "submitted",
+      "added": "2026-06-24"
+    }
+  ]
+}

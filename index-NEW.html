@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roots Grow in the Dark</title>
+<meta name="description" content="The roots are the people. Find good Australian businesses, swap with neighbours, navigate the systems above. Plain language. Free. Cross-referenced.">
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:300,400,500,600|cinzel:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* --- NEW HOMEPAGE: roots-as-people reframe --- */
+
+  .roots-hero {
+    position: relative;
+    margin: 0 -32px 36px;
+    padding: 60px 32px 50px;
+    background: radial-gradient(ellipse at center top, rgba(28,24,20,0.85) 0%, rgba(10,9,8,1) 70%);
+    overflow: hidden;
+    text-align: center;
+  }
+  .roots-hero-image {
+    width: 100%;
+    max-width: 980px;
+    height: auto;
+    margin: 0 auto 4px;
+    display: block;
+    aspect-ratio: 1500 / 1000;
+    object-fit: contain;
+  }
+  .roots-hero-eyebrow {
+    font-family: var(--font-caps);
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .roots-hero-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(34px, 6vw, 64px);
+    letter-spacing: clamp(3px, 0.8vw, 8px);
+    color: var(--ink);
+    margin: 0 0 14px;
+    line-height: 1.05;
+  }
+  .roots-hero-tag {
+    font-family: var(--font-caps);
+    font-size: clamp(11px, 1.4vw, 14px);
+    letter-spacing: clamp(4px, 1vw, 9px);
+    color: var(--gold);
+    margin: 18px 0 0;
+  }
+  .roots-hero-tag span { color: var(--ink-mute); margin: 0 6px; }
+  .roots-hero-sub {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(16px, 1.9vw, 20px);
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin: 22px auto 0;
+    line-height: 1.6;
+  }
+
+  /* Three primary doors */
+  .three-doors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 30px 0 60px;
+  }
+  .door {
+    display: block;
+    padding: 30px 28px;
+    border: 1px solid rgba(138,122,92,0.35);
+    border-radius: 4px;
+    background: rgba(28,24,20,0.5);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .door:hover {
+    border-color: var(--gold);
+    background: rgba(28,24,20,0.85);
+    transform: translateY(-3px);
+  }
+  .door-num {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .door-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--ink);
+    margin: 0 0 10px;
+    font-weight: 400;
+  }
+  .door-plain {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+    line-height: 1.6;
+  }
+  .door-cta {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+  }
+  .door.door-roots {
+    background: linear-gradient(135deg, rgba(28,24,20,0.7) 0%, rgba(92,26,26,0.12) 100%);
+    border-color: rgba(201,169,97,0.5);
+  }
+  .door.door-roots:hover {
+    background: linear-gradient(135deg, rgba(28,24,20,0.9) 0%, rgba(92,26,26,0.2) 100%);
+  }
+
+  /* Category strip */
+  .cat-strip-label {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .cat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+    margin-bottom: 50px;
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cat-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 10px;
+    border: 1px solid rgba(138,122,92,0.22);
+    border-radius: 4px;
+    background: rgba(28,24,20,0.3);
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .cat-tile:hover {
+    border-color: var(--gold);
+    color: var(--ink);
+    background: rgba(28,24,20,0.6);
+  }
+  .cat-tile-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+    color: var(--gold);
+  }
+  .cat-tile-icon svg { width: 100%; height: 100%; }
+  .cat-tile-label {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  /* The systems map demotion */
+  .systems-demote {
+    margin: 30px 0 50px;
+    padding: 26px 28px;
+    border: 1px dashed rgba(138,122,92,0.3);
+    border-radius: 4px;
+    background: rgba(10,9,8,0.4);
+    text-align: center;
+  }
+  .systems-demote-label {
+    font-family: var(--font-caps);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .systems-demote-text {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+    line-height: 1.55;
+  }
+  .systems-demote-link {
+    font-family: var(--font-caps);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,169,97,0.4);
+    padding-bottom: 2px;
+  }
+  .systems-demote-link:hover {
+    border-bottom-color: var(--gold);
+  }
+
+  @media (max-width: 700px) {
+    .roots-hero { margin: 0 -16px 24px; padding: 40px 20px 36px; }
+    .three-doors { gap: 12px; margin: 24px 0 40px; }
+    .door { padding: 22px 20px; }
+    .cat-strip { grid-template-columns: repeat(4, 1fr); }
+    .cat-tile-label { font-size: 9px; letter-spacing: 1.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="crisis-strip" role="region" aria-label="Crisis support contacts">
+  <a href="tel:000" class="crisis-link"><span class="crisis-label">In danger</span>000</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131444" class="crisis-link"><span class="crisis-label">Police</span>131 444</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:131114" class="crisis-link"><span class="crisis-label">Mental health</span>Lifeline 13 11 14</a>
+  <span class="crisis-sep">&middot;</span>
+  <a href="tel:1800737732" class="crisis-link"><span class="crisis-label">Family violence</span>1800 737 732</a>
+</div>
+
+
+<div class="app">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="sidebar">
+    <a href="index.html" class="logo" aria-label="Home">
+      <img src="images/community/home-tile.webp" alt="" style="width:100%; height:auto; display:block;">
+      <span class="logo-label">HOME</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index-NEW.html" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 12 L12 4 L21 12 M5 10 V20 H19 V10"/></svg>Home</a>
+      <a href="about.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8 V8.01 M12 12 V17"/></svg>About</a>
+      <a href="library.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 4 H18 V20 H6 Z M9 8 H15 M9 12 H15 M9 16 H13"/></svg>Library</a>
+      <a href="system-maps.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M7 7 L11 13 M17 7 L13 13 M11 15 L7 19 M13 15 L17 19"/></svg>System Maps</a>
+      <a href="merch.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 8 H18 V20 H6 Z M9 8 V6 Q9 4 12 4 Q15 4 15 6 V8"/></svg>Merch</a>
+    </nav>
+
+    <div class="sidebar-quote">
+      <p>The roots are the people.<br>The systems are what we hold up.</p>
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main>
+
+    <div class="topbar">
+      <div class="mantra">Stay soft. Stay informed. Stay here.</div>
+      <a href="signup.html" class="btn">
+        <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20 Q3 14 8 14 Q13 14 13 20 M11 20 Q11 14 16 14 Q21 14 21 20"/></svg>
+        Join the Roots
+      </a>
+    </div>
+
+    <!-- =========================================================
+         HERO: the golden roots image. The metaphor flips here.
+         The roots are the people. The systems are above.
+         ========================================================= -->
+    <section class="roots-hero">
+      <img class="roots-hero-image"
+           src="images/community/australia-roots-people.webp"
+           alt="Australia made of golden lights, with silhouettes of people holding hands in a circle below it. The people are what holds the country up. The roots are the people.">
+
+      <div class="roots-hero-eyebrow">ROOTS GROW IN THE DARK</div>
+      <h1 class="roots-hero-title">The roots are the people.</h1>
+      <div class="roots-hero-tag">
+        VETTED <span>·</span> LOCAL <span>·</span> INDEPENDENT
+      </div>
+      <p class="roots-hero-sub">
+        Australian businesses, neighbours swapping help, communities holding each other up.
+        This is what the systems above rest on. Find them here. Suggest the ones we're missing.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         THREE DOORS. Named in the language someone actually has.
+         ========================================================= -->
+    <div class="three-doors">
+
+      <a class="door door-roots" href="businesses.html">
+        <div class="door-num">01 · THE ROOTS</div>
+        <div class="door-title">Connect</div>
+        <p class="door-plain">
+          Vetted Australian businesses. Community Trade. Mutual aid. Local councils.
+          The living layer.
+        </p>
+        <span class="door-cta">Browse the directory &rarr;</span>
+      </a>
+
+      <a class="door" href="library.html">
+        <div class="door-num">02 · THE LIBRARY</div>
+        <div class="door-title">Understand</div>
+        <p class="door-plain">
+          194 plain-language guides to Australian civic systems. Free.
+          Cross-referenced. Verified.
+        </p>
+        <span class="door-cta">Open the library &rarr;</span>
+      </a>
+
+      <a class="door" href="#start-here">
+        <div class="door-num">03 · WHEN THINGS GO WRONG</div>
+        <div class="door-title">Navigate</div>
+        <p class="door-plain">
+          Something happened. Centrelink, landlord, scammer, hospital, court.
+          We'll tell you who to call first.
+        </p>
+        <span class="door-cta">What just happened? &rarr;</span>
+      </a>
+
+    </div>
+
+    <!-- =========================================================
+         SEARCH (moved up from bottom — reachable in 1 scroll).
+         ========================================================= -->
+    <div class="search-row" style="margin: 6px 0 36px;">
+      <form class="search-wrap" onsubmit="return false;">
+        <div class="search-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16 L21 21"/></svg>
+        </div>
+        <input class="search-input" type="text" placeholder="Search the library, find a business, or just look around...">
+        <button class="search-submit">Search</button>
+      </form>
+      <a href="random.html" class="btn">
+        <svg viewBox="0 0 24 24"><path d="M4 4 H20 V20 H4 Z M8 8 H8.01 M16 8 H16.01 M12 12 H12.01 M8 16 H8.01 M16 16 H16.01"/></svg>
+        Random
+      </a>
+    </div>
+
+    <!-- =========================================================
+         CATEGORY STRIP. The eight icons from the hero image,
+         each linking into the business directory pre-filtered.
+         ========================================================= -->
+    <div class="cat-strip-label">BROWSE BY WHAT YOU NEED</div>
+    <div class="cat-strip">
+
+      <a class="cat-tile" href="businesses.html?cat=trades" title="Trades: electricians, plumbers, carpenters, builders, painters, roofers, landscapers">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 V11 L12 5 L20 11 V20 Z"/><path d="M9 20 V14 H15 V20"/></svg></div>
+        <div class="cat-tile-label">HOME &amp;<br>TRADES</div>
+      </a>
+
+      <a class="cat-tile" href="businesses.html?cat=services" title="Services: mechanics, cleaners, repair, locksmiths, removalists">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a1.4 1.4 0 0 0 2 2l6-6a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg></div>
+        <div class="cat-tile-label">SERVICES</div>
+      </a>
+
+      <a class="cat-tile" href="businesses.html?cat=food" title="Food and growing: farms, fruit and veg, bakers, butchers, cafes, breweries">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 V11"/><path d="M12 11 C8 11 6 8 7 4 C11 4 13 7 12 11"/><path d="M12 11 C16 11 18 8 17 4 C13 4 11 7 12 11"/></svg></div>
+        <div class="cat-tile-label">FOOD &amp;<br>GROWING</div>
+      </a>
+
+      <a class="cat-tile" href="businesses.html?cat=health" title="Health: GPs, dentists, physios, naturopaths, allied health, mental health">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 V10 A5 5 0 0 0 16 10 V3"/><path d="M4 3 H8 M14 3 H18"/><circle cx="18" cy="16" r="2"/><path d="M11 12 V14 A4 4 0 0 0 16 18"/></svg></div>
+        <div class="cat-tile-label">HEALTH</div>
+      </a>
+
+      <a class="cat-tile" href="businesses.html?cat=education" title="Education: tutors, music teachers, driving schools, TAFE, courses">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5 H10 A2 2 0 0 1 12 7 V20 A2 2 0 0 0 10 18 H3 Z"/><path d="M21 5 H14 A2 2 0 0 0 12 7 V20 A2 2 0 0 1 14 18 H21 Z"/></svg></div>
+        <div class="cat-tile-label">EDUCATION</div>
+      </a>
+
+      <a class="cat-tile" href="businesses.html?cat=hospitality" title="Hospitality: cafes, restaurants, bakeries, caterers, breweries, wineries">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10 H17 V16 A4 4 0 0 1 13 20 H9 A4 4 0 0 1 5 16 Z"/><path d="M17 11 H19 A2 2 0 0 1 21 13 V14 A2 2 0 0 1 19 16 H17"/><path d="M8 7 C8 5 9 4 9 3"/><path d="M11 7 C11 5 12 4 12 3"/><path d="M14 7 C14 5 15 4 15 3"/></svg></div>
+        <div class="cat-tile-label">CAFES &amp;<br>FOOD VENUES</div>
+      </a>
+
+      <a class="cat-tile" href="businesses.html?cat=digital" title="Digital and creative: web design, photography, copywriting, graphic design">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17 H13"/></svg></div>
+        <div class="cat-tile-label">DIGITAL &amp;<br>CREATIVE</div>
+      </a>
+
+      <a class="cat-tile" href="businesses.html?cat=recent" title="Recent: businesses added this month, rotating spotlight">
+        <div class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L14.2 9 H20.6 L15.4 12.9 L17.4 19 L12 15.3 L6.6 19 L8.6 12.9 L3.4 9 H9.8 Z"/></svg></div>
+        <div class="cat-tile-label">RECENT</div>
+      </a>
+
+    </div>
+
+    <!-- =========================================================
+         SYSTEMS MAP — demoted. Still here, just no longer the door.
+         ========================================================= -->
+    <div class="systems-demote">
+      <div class="systems-demote-label">OR, IF YOU CAME HERE TO NAVIGATE THE SYSTEMS</div>
+      <p class="systems-demote-text">
+        The big map of Australian civic systems — government, law, finance, surveillance, infrastructure — lives on its own page now.
+        It's the canopy. The roots below are what hold it up.
+      </p>
+      <a class="systems-demote-link" href="system-maps.html">VIEW THE SYSTEMS MAP &rarr;</a>
+    </div>
+
+    <!-- =========================================================
+         ACTION-FIRST: preserved. This is the rescue layer.
+         Anyone in distress still finds the urgent cards quickly.
+         ========================================================= -->
+    <section class="action-first" id="start-here">
+      <div class="action-first-eyebrow">START HERE</div>
+      <h2 class="action-first-title">What just happened?</h2>
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: var(--ink-soft); text-align: center; max-width: 540px; margin: 8px auto 16px; line-height: 1.6;">Take a breath. You don't have to know which one yet.</p>
+      <p class="action-first-subhead">Tap the closest one. We'll tell you who to call, what to fill in, and what to do first. If something is on fire right now, the two cards at the top are first.</p>
+
+      <div class="urgent-row">
+        <a class="situation-card urgent" href="action.html?s=immediate-danger">
+          <span class="card-tag">If you are in danger right now</span>
+          <h3>Call 000 (police, ambulance, fire)</h3>
+          <p>1800RESPECT 1800 737 732 for family or domestic violence. Free, 24 hours.</p>
+        </a>
+        <a class="situation-card urgent" href="action.html?s=mental-health-crisis">
+          <span class="card-tag">Mental health crisis</span>
+          <h3>Lifeline 13 11 14 (24 hours, free)</h3>
+          <p>13YARN 13 92 76 for Aboriginal and Torres Strait Islander callers.</p>
+        </a>
+      </div>
+
+      <div class="situations-grid">
+        <a class="situation-card" href="action.html?s=scammed"><span class="card-num">01</span><h3>I think I've been scammed</h3><p>Where to report it, how to stop the money, what to do next.</p></a>
+        <a class="situation-card" href="action.html?s=lost-super"><span class="card-num">02</span><h3>I lost super money or got a letter from my fund</h3><p>The First Guardian / Shield collapse. Where to complain, how to track recovery.</p></a>
+        <a class="situation-card" href="action.html?s=centrelink-decision"><span class="card-num">03</span><h3>I disagree with a Centrelink decision</h3><p>ARO review, then ART tribunal. Free. The 13 week rule.</p></a>
+        <a class="situation-card" href="action.html?s=loved-one-died"><span class="card-num">04</span><h3>Someone I love has died</h3><p>The first 7 days. Probate, super death benefits, who to notify.</p></a>
+        <a class="situation-card" href="action.html?s=landlord-repair"><span class="card-num">05</span><h3>My landlord won't fix something</h3><p>Urgent vs non-urgent repairs. State tribunal pathways.</p></a>
+        <a class="situation-card" href="action.html?s=privacy-complaint"><span class="card-num">06</span><h3>I want to make a privacy complaint</h3><p>The 30 day rule. OAIC pathway. Template wording.</p></a>
+        <a class="situation-card" href="action.html?s=data-breach"><span class="card-num">07</span><h3>My data was leaked or my account was hacked</h3><p>The first 24 hours. Account lockdown, ID Care, credit watch.</p></a>
+        <a class="situation-card" href="action.html?s=financial-hardship"><span class="card-num">08</span><h3>I am in financial hardship</h3><p>National Debt Helpline. Mortgage hardship. Credit hardship.</p></a>
+        <a class="situation-card" href="action.html?s=request-records"><span class="card-num">09</span><h3>I want my own records from a company or government</h3><p>FOI, GIPA, RTI, APP 12. Templates ready to use.</p></a>
+        <a class="situation-card" href="action.html?s=bank-charge"><span class="card-num">10</span><h3>My bank or super fund charged me unfairly</h3><p>IDR then AFCA. Free, binding. Up to $1.235m caps.</p></a>
+        <a class="situation-card" href="action.html?s=energy-bill"><span class="card-num">11</span><h3>My energy or water bill is unaffordable</h3><p>Energy Bill Relief. Concessions. Energy and Water Ombudsman.</p></a>
+        <a class="situation-card" href="action.html?s=adviser-misconduct"><span class="card-num">12</span><h3>I think a financial adviser misled me</h3><p>Adviser register check. AFCA. Compensation Scheme of Last Resort.</p></a>
+        <a class="situation-card" href="action.html?s=lost-job"><span class="card-num">13</span><h3>I just lost my job</h3><p>JobSeeker steps, Fair Work check, super carry-over, hardship help.</p></a>
+        <a class="situation-card" href="action.html?s=medical-decision"><span class="card-num">14</span><h3>A medical decision was denied or I am being refused care</h3><p>Health Care Complaints, Medicare review, second opinions, advocate pathways.</p></a>
+        <a class="situation-card" href="action.html?s=parent-stress"><span class="card-num">15</span><h3>I am a new parent and the system is overwhelming</h3><p>Pregnancy, Birth and Baby line. Parental Leave Pay. Family Tax Benefit. Find a child health nurse.</p></a>
+        <a class="situation-card" href="library.html"><span class="card-num">16</span><h3>Nothing is wrong, I just want to understand</h3><p>Browse the library. The system map. Read at your own pace.</p></a>
+      </div>
+
+      <p class="action-first-foot">
+        None of these fit? Use the <a href="system-maps.html">systems map</a>, or
+        <a href="library.html">browse all documents</a>.
+      </p>
+    </section>
+
+    <footer>
+      <div class="footer-meta">
+        <span>The roots are the people. The systems are what we hold up.</span>
+        <span>This project is non-profit and reader-supported.</span>
+        <a href="about.html">Learn more</a>
+      </div>
+      <div class="footer-icons">
+        <a href="mailto:hello@rootsgrowinthedark.org" aria-label="Email">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><path d="M3 6 L12 14 L21 6"/></svg>
+        </a>
+        <a href="support.html" aria-label="Grow the Roots">
+          <svg viewBox="0 0 24 24"><path d="M12 21 C 6 17, 3 13, 3 9 A 4 4 0 0 1 12 7 A 4 4 0 0 1 21 9 C 21 13, 18 17, 12 21 Z"/></svg>
+        </a>
+      </div>
+          <div class="footer-legal">
+        <a href="privacy.html">Privacy</a> &middot; <a href="terms-trade.html">Community Trade Terms</a> &middot; <a href="community-guidelines.html">Community Guidelines</a><br>
+        <span class="footer-disclaimer">General information only. Not legal, medical or financial advice.</span>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="config.js"></script>
+<script src="member-layer.js" defer></script>
+<script src="search.js" defer></script>
+<script src="accessibility.js" defer></script>
+
+<script>
+  // Homepage arrival ritual. Runs once per browser session.
+  (function(){
+    try {
+      if (sessionStorage.getItem('rgitd_seen_intro')) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('rgitd_seen_intro', '1');
+        return;
+      }
+      document.body.classList.add('intro-anim');
+      sessionStorage.setItem('rgitd_seen_intro', '1');
+      setTimeout(function(){ document.body.classList.remove('intro-anim'); }, 5500);
+    } catch (e) {}
+  })();
+</script>
+<script src="safety.js"></script>
+</body>
+</html>
