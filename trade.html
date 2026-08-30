@@ -18,7 +18,10 @@
   .tr-post-btn { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 11px 22px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; text-decoration: none; border-radius: 2px; }
   .tr-post-btn:hover { background: rgba(201, 169, 97, 0.08); }
   .tr-filters { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 20px; background: rgba(15, 13, 11, 0.4); border: 1px solid var(--gold-soft); border-radius: 3px; margin-bottom: 22px; }
-  .tr-filter-group { display: flex; align-items: center; gap: 8px; }
+  /* flex-wrap is essential: without it the filter pills sit on one unwrapping
+     row (~772px) and force the whole page to 841px on a 375px phone, clipping
+     search and filters offscreen. */
+  .tr-filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .tr-filter-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); }
   .tr-filter-pill { padding: 6px 14px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--ink-soft); background: transparent; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; transition: all 0.15s; position: relative; }
   .tr-filter-pill:hover { border-color: var(--gold-soft); color: var(--ink); }

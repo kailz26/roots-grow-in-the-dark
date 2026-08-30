@@ -967,7 +967,12 @@ body.page-bg footer {
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 700px) {
-  .app { grid-template-columns: 1fr; }
+  /* minmax(0, 1fr) and min-width:0 are both required. A grid item defaults to
+     min-width:auto, so it refuses to shrink below its content width: the nav
+     strip expanded to ~499px on a 375px phone and dragged the whole page
+     sideways, clipping search and content offscreen. With these, the sidebar
+     scrolls horizontally on its own as intended and the page does not. */
+  .app { grid-template-columns: minmax(0, 1fr); }
   .sidebar {
     flex-direction: row;
     height: auto;
@@ -975,6 +980,8 @@ body.page-bg footer {
     padding: 16px 24px;
     gap: 20px;
     overflow-x: auto;
+    min-width: 0;
+    max-width: 100vw;
   }
   .nav { flex-direction: row; gap: 18px; padding: 0; }
   /* Kayla 2026-06-30 evening: on mobile, make the Community Trade logo tile
@@ -993,7 +1000,10 @@ body.page-bg footer {
   .logo img { width: 64px !important; height: 38px !important; object-fit: cover; border-radius: 2px; border: 1px solid var(--rule-mid); display: block !important; }
   .logo-label { font-size: 9px; letter-spacing: 1.5px; line-height: 1.25; }
   .sidebar-quote { display: none; }
-  main { padding: 20px 24px 0; }
+  /* min-width:0 for the same reason as .sidebar above: without it, one wide
+     child (a table, a long word, a code span) can force the whole page wider
+     than the phone screen. */
+  main { padding: 20px 24px 0; min-width: 0; }
   h1.hero-title { letter-spacing: 4px; }
 
   /* Wide tables become horizontally scrollable on small screens
