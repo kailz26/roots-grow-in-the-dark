@@ -653,8 +653,9 @@
           });
           const data = await r.json();
           if (data && data.length) {
-            latInput.value = data[0].lat;
-            lngInput.value = data[0].lon;
+            // SAFETY: round to about 1 km. See the geolocation handler below.
+            latInput.value = Number(data[0].lat).toFixed(2);
+            lngInput.value = Number(data[0].lon).toFixed(2);
             locStatus.textContent = '✓ Location saved.';
             locStatus.style.color = 'var(--gold)';
           } else {
@@ -683,9 +684,12 @@
         locStatus.style.color = 'var(--ink-mute)';
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            latInput.value = pos.coords.latitude.toFixed(6);
-            lngInput.value = pos.coords.longitude.toFixed(6);
-            locStatus.textContent = '✓ Using your device location.';
+            // SAFETY: 6 decimal places is roughly 11 cm, which would pinpoint a
+            // home. Listings are public, so we store 2 decimal places (about
+            // 1 km): enough for radius filtering, useless for finding someone.
+            latInput.value = pos.coords.latitude.toFixed(2);
+            lngInput.value = pos.coords.longitude.toFixed(2);
+            locStatus.textContent = '✓ Using your general area. Your exact location is never saved.';
             locStatus.style.color = 'var(--gold)';
           },
           (err) => {

@@ -327,6 +327,16 @@
   const latInput = document.getElementById('lp-latitude');
   const lngInput = document.getElementById('lp-longitude');
   const pcStatus = document.getElementById('lp-postcode-status');
+
+  // SAFETY: listings are public, so coordinates must never be precise enough to
+  // find a person. Round to 2 decimal places (roughly 1 km). That is plenty for
+  // "listings near me" radius filtering and useless for locating a household.
+  // Some of the people this site is built for are hiding from someone.
+  function coarse(v) {
+    if (v === null || v === undefined || v === '') return '';
+    const n = Number(v);
+    return Number.isFinite(n) ? n.toFixed(2) : '';
+  }
   if (profile.postcode) pcInput.value = profile.postcode;
   if (profile.latitude != null) latInput.value = profile.latitude;
   if (profile.longitude != null) lngInput.value = profile.longitude;
@@ -346,8 +356,8 @@
       const r = await fetch(`https://nominatim.openstreetmap.org/search?postalcode=${encodeURIComponent(pc)}&country=Australia&format=json&limit=1`);
       const data = await r.json();
       if (data && data.length) {
-        latInput.value = data[0].lat;
-        lngInput.value = data[0].lon;
+        latInput.value = coarse(data[0].lat);
+        lngInput.value = coarse(data[0].lon);
         const suburb = (data[0].display_name || '').split(',')[0];
         if (suburb && !document.querySelector('[name="suburb"]').value) {
           document.querySelector('[name="suburb"]').value = suburb;
@@ -373,9 +383,13 @@
     pcStatus.textContent = 'Waiting for browser permission...';
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        latInput.value = pos.coords.latitude;
-        lngInput.value = pos.coords.longitude;
-        pcStatus.textContent = `Got location: ${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)}`;
+        // SAFETY: never store a precise device position. Listings are public,
+        // so a raw GPS fix would publish where the person actually is. We round
+        // to 2 decimal places (about 1 km), which is ample for radius filtering
+        // and useless for locating a household.
+        latInput.value = coarse(pos.coords.latitude);
+        lngInput.value = coarse(pos.coords.longitude);
+        pcStatus.textContent = 'Got your general area. Your exact location is never saved or shown.';
         pcStatus.style.color = 'var(--gold)';
       },
       (err) => {
