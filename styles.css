@@ -707,6 +707,10 @@ footer a:hover { color: var(--ink-soft); }
   display: flex;
   align-items: baseline;
   gap: 16px;
+  /* Must wrap. The row holds the cluster name, the document count and the
+     "SEE AS ROOT MAP" pill; without this the pill cannot drop to a new line
+     and pushes the whole page wider than a phone screen. */
+  flex-wrap: wrap;
   margin-bottom: 20px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
