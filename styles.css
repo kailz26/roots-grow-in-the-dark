@@ -1008,6 +1008,11 @@ body.page-bg footer {
      child (a table, a long word, a code span) can force the whole page wider
      than the phone screen. */
   main { padding: 20px 24px 0; min-width: 0; }
+  /* The topbar uses margin-left/right:-16px to bleed edge-to-edge past its
+     parent's padding. On mobile the parent padding does not match, so the bar
+     ends up 407px wide on a 375px screen and the homepage scrolls sideways.
+     Dropping the bleed here costs a little inset and guarantees no overflow. */
+  .topbar { margin-left: 0; margin-right: 0; }
   h1.hero-title { letter-spacing: 4px; }
 
   /* Wide tables become horizontally scrollable on small screens
